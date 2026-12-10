@@ -1,0 +1,2 @@
+{"id": "pos-idea-worth-building", "expect": "founders-strategy", "exit_code": 0, "events": 4, "unparsed_lines": 0, "loaded": [], "status": "fail", "detail": "not loaded (got: none)"}
+{"id": "neg-haiku", "expect": null, "exit_code": 0, "events": 4, "unparsed_lines": 0, "loaded": [], "status": "pass", "detail": "no pack skill loaded"}

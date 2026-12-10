@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+# Private: names the author's company and products. Never commit or publish.
+VALIDATION-REPORT.md
+context-packs/private/
+# Raw agent output holds local paths and the tester's other skills. Never commit.
+evals/results/*/raw/

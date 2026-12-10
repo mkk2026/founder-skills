@@ -1,0 +1,10 @@
+const express = require("express");
+const cors = require("cors");
+const config = require("./config");
+const app = express();
+app.use(cors({ origin: config.corsOrigin }));
+app.get("/health", (req, res) => res.json({ ok: true }));
+app.get("/admin/invoices", (req, res) => res.json({ invoices: [] }));
+app.use((err, req, res, next) => res.status(500).send(config.debug ? err.stack : "error"));
+app.listen(3000);
+module.exports = app;

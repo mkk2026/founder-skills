@@ -1,0 +1,125 @@
+<p align="center"><img src="docs/images/banner.svg" alt="Founder Skills" width="100%"></p>
+
+# Founder Skills
+
+<p>
+<img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue">
+<img alt="Version 0.1.0" src="https://img.shields.io/badge/version-0.1.0-orange">
+<img alt="Format: SKILL.md" src="https://img.shields.io/badge/format-SKILL.md-8b5cf6">
+</p>
+
+Seven agent skills that help a startup founder decide, build and run a company with AI agents. They use the open `SKILL.md` format, so the same files can be loaded by any agent that supports skills.
+
+This project is independent. Agent and product names below only say where files go; they do not imply endorsement.
+
+<p align="center"><img src="docs/images/skill-map.svg" alt="founders-strategy in the centre coordinating six specialist skills" width="760"></p>
+
+## The skills
+
+You do not need commands. Ask in plain language and the agent loads the skill whose description matches. To force one, name it in your request (for example "use go-to-market to…"); some agents also accept a prefix such as `$go-to-market` in Codex.
+
+### `founders-strategy`: the coordinator
+Founder-level decisions that cut across functions.
+- Is this idea or opportunity worth pursuing?
+- Which stage are we really in (Idea, MVP, Launch, Scale), and what evidence moves us on?
+- Where should scarce time and cash go across products? Accelerate, pause or retire?
+- Combines findings from the other six into one decision memo, and says where they disagree.
+
+> "Which of my three products should I accelerate, pause or retire?"
+
+### `ai-native-engineering`
+Engineering leadership for teams that build with coding agents.
+- Investigates a repository before changing it; specs, ADRs and plans.
+- Test-first and evaluation-driven delivery; code review; debugging hard failures.
+- CI/CD, infrastructure, databases and migrations, security reviews and threat models.
+- Performance, reliability, observability and production-readiness reviews.
+
+> "CI is green, but are our admin routes safe to ship?"
+
+### `product-discovery`
+What to build, for whom, and how to tell whether it works.
+- Validates whether a problem is real for a named group.
+- Ideal customer profile, jobs-to-be-done, interview guides and synthesis.
+- MVP scope, PRDs, roadmaps, product experiments, product-market-fit signals.
+
+> "I have no paying customers yet. What should I test first?"
+
+### `market-intelligence`
+Sourced market and competitor research. Every claim is labelled sourced, estimated or assumed, with dates.
+- Competitor profiles and competitive assessments.
+- Market sizing (TAM, SAM, SOM) with stated assumptions.
+- Segments, industry structure, regulation, market-entry timing.
+
+> "Size the market for scheduling software for physiotherapy clinics."
+
+### `venture-fundraising`
+Whether and how to raise. Never invents traction or investor interest.
+- Bootstrapping vs revenue vs grants vs angels vs accelerators vs VC.
+- Readiness assessments, investor and programme research.
+- Pitch narrative and deck review, projections, due-diligence prep, dilution and cap tables.
+
+> "Am I ready to apply to an accelerator next month?"
+
+### `go-to-market`
+How to reach, win, keep and grow customers, especially on a small budget.
+- Positioning, messaging, pricing and packaging.
+- Channel choice, sales process, launches, partnerships.
+- Growth experiments, conversion and retention programmes.
+
+> "B2B tool, $500 a month for marketing. How do I get 20 paying customers?"
+
+### `founder-operations`
+How the company runs day to day so the founder is not the bottleneck.
+- Daily, weekly, monthly and quarterly operating cadence.
+- Reporting and dashboards, SOPs, delegation.
+- Workflow-automation design, knowledge management, operational risk.
+
+> "Set up a weekly review so I stop dropping things."
+
+## How it works
+
+<p align="center"><img src="docs/images/how-it-works.svg" alt="Ask, match, evidence, recommend, approve" width="900"></p>
+
+All seven share one operating contract (`shared/operating-contract.md`). Every claim carries an evidence class (observed, customer evidence, external source, claim, assumption, estimate, recommendation). Every action carries a risk class (R0 to R3). Anything outward-facing or irreversible, such as sending messages, spending money, deploying, publishing or deleting, waits for your explicit approval.
+
+## Quick start
+
+```bash
+git clone https://github.com/mkk2026/founder-skills.git && cd founder-skills
+scripts/install.sh --dry-run      # see what would be written
+scripts/install.sh                # install for your user account
+```
+
+Then ask in plain language, for example: "Which of my three products should I accelerate, pause or retire?" Full per-agent instructions, updating and removal: [docs/INSTALL.md](docs/INSTALL.md).
+
+## What has been tested
+
+Only what is listed as tested has been run. Everything else is a documented expectation.
+
+| Agent | Install path | Discovery | Activation |
+|---|---|---|---|
+| Claude Code | `~/.claude/skills/` | not yet tested | not yet tested |
+| Codex | `~/.agents/skills/` | tested: lists the skills (Codex 0.163) | smoke run 1 of 2 cases passed (the negative case); full run pending |
+| Gemini CLI | `~/.agents/skills/` or `~/.gemini/skills/` | not tested | not tested |
+| Cursor | `.agents/skills/`, `.cursor/skills/` | not tested | not tested |
+
+Current results live in `evals/results/`. See [docs/TESTING.md](docs/TESTING.md) for how to reproduce them.
+
+## Company context
+
+The skills are general-purpose and contain no company data. To give them your context, copy `shared/company-context-template.md`, fill it in, keep it in your own project (for example `context-packs/private/`, which this repository git-ignores), and point the agent at it.
+
+## Repository layout
+
+- `skills/<name>/`: what gets installed. `SKILL.md`, `references/`, `templates/`.
+- `shared/`: the single source for files copied into every skill (contract, glossary, skill map, company-context template).
+- `sources/`: source cards for books and reports the skills draw on. Summaries only, never copyrighted text.
+- `evals/`: activation cases, scenario evaluations, fixtures and saved results.
+- `scripts/`: install, uninstall, sync, validate and the evaluation runners.
+- `docs/`: install, testing, examples, licensing, versioning and project plans.
+
+## Contributing, security, licence
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Licensed under Apache-2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)); the reasoning is in [docs/LICENSING.md](docs/LICENSING.md). Changes are tracked in [CHANGELOG.md](CHANGELOG.md) under the rules in [docs/VERSIONING.md](docs/VERSIONING.md).
+
+The skills support decisions; they do not replace legal, tax, financial or security professionals. Agreement between two AI sessions is not independent validation.

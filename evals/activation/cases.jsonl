@@ -1,0 +1,44 @@
+{"id": "fs-idea-worth-building", "expect": "founders-strategy", "prompt": "I want to build an AI tool that helps independent bookkeepers chase late client paperwork. Is this worth pursuing as a company, and what should I check before I commit to it?"}
+{"id": "fs-stage-diagnosis", "expect": "founders-strategy", "prompt": "We have 40 signups, 6 weekly active users and two pilots that haven't paid yet. Which lifecycle stage is our startup really in, and what evidence do we need to move to the next one?"}
+{"id": "fs-portfolio", "expect": "founders-strategy", "prompt": "I'm a solo founder running three products at once: a scheduling app, a developer CLI and a newsletter tool. Help me decide which to accelerate, which to pause and which to retire."}
+{"id": "fs-adversarial-review", "expect": "founders-strategy", "prompt": "Run an adversarial review of my company strategy: we plan to sell compliance automation to small clinics through a freemium plan."}
+{"id": "fs-pivot", "expect": "founders-strategy", "prompt": "Three iteration cycles in, retention is flat at 8%. As the founder, should I pivot the company, change segment, or keep going?"}
+{"id": "fs-prioritise-runway", "expect": "founders-strategy", "prompt": "I have one engineer and four months of runway. Help me decide where the company should put its effort: integrations, onboarding fixes, or more sales calls."}
+{"id": "eng-ci-green-insecure", "expect": "ai-native-engineering", "prompt": "Our repo passes CI, but production runs a different Node version than the lockfile expects and I think some config defaults are insecure. Investigate and give me a safe remediation plan."}
+{"id": "eng-prod-readiness", "expect": "ai-native-engineering", "prompt": "Before we let our first 50 paying customers onto the app, do a production-readiness review of our backend: what do we need to check and what evidence counts?"}
+{"id": "eng-architecture", "expect": "ai-native-engineering", "prompt": "We're two developers. Should we split our Django monolith into microservices before our next funding round, or not? Give me the technical trade-offs."}
+{"id": "eng-agent-workflow", "expect": "ai-native-engineering", "prompt": "How should we structure specs, plans and verification so that coding agents can implement a new billing feature safely in our codebase?"}
+{"id": "eng-migration", "expect": "ai-native-engineering", "prompt": "Plan a zero-downtime migration that splits our users table into users and profiles in Postgres, with rollback."}
+{"id": "pd-no-paying-customers", "expect": "product-discovery", "prompt": "We built the app and have 300 signups but no paying customers. Design a validation plan to find out why."}
+{"id": "pd-pmf-signal", "expect": "product-discovery", "prompt": "28% of our users said they'd be very disappointed without the product, and 30-day retention is 12%. What does that tell us about product-market fit, and what should we measure next?"}
+{"id": "pd-mvp-scope", "expect": "product-discovery", "prompt": "We've done 15 customer interviews for our invoicing idea. Help me define the MVP scope: what to include, what to exclude, and the activation event."}
+{"id": "pd-interview-guide", "expect": "product-discovery", "prompt": "Write me an interview guide to validate whether warehouse managers struggle with returns processing."}
+{"id": "pd-activation-drop", "expect": "product-discovery", "prompt": "70% of new users never finish onboarding in our habit-tracking app. How do we figure out why and what to test?"}
+{"id": "mi-competitor", "expect": "market-intelligence", "prompt": "A new competitor just raised a big round in our space (AI meeting notes for lawyers). Produce a properly sourced competitive assessment of them versus us."}
+{"id": "mi-tam", "expect": "market-intelligence", "prompt": "Estimate the TAM, SAM and SOM for software that helps independent physiotherapy clinics in the UK manage bookings."}
+{"id": "mi-regulation", "expect": "market-intelligence", "prompt": "What regulations would apply to a mental-health journaling app selling to users in the EU and the US? I need the landscape before we decide."}
+{"id": "mi-market-entry", "expect": "market-intelligence", "prompt": "We're thinking of expanding our payments product from Ghana into Nigeria. Analyse the market: competitors, regulation, timing."}
+{"id": "mi-review-mining", "expect": "market-intelligence", "prompt": "Analyse public reviews of the top three project-management tools for construction firms and tell me which complaints none of them solve."}
+{"id": "vf-accelerator", "expect": "venture-fundraising", "prompt": "Evaluate whether we're ready to apply to a top accelerator next month. We have a prototype, 4 pilot users and no revenue. Don't exaggerate."}
+{"id": "vf-deck-review", "expect": "venture-fundraising", "prompt": "Review my seed pitch deck outline and tell me which claims an investor will challenge."}
+{"id": "vf-investor-list", "expect": "venture-fundraising", "prompt": "Find and rank pre-seed investors who back climate software in West Africa, and tell me how to approach them."}
+{"id": "vf-safe-dilution", "expect": "venture-fundraising", "prompt": "Explain how a post-money SAFE with a 6M cap would dilute me if we later raise a 2M seed at 10M pre-money."}
+{"id": "vf-should-raise", "expect": "venture-fundraising", "prompt": "We make 8k a month in revenue and are profitable. Should we raise venture capital, take a grant, or keep bootstrapping?"}
+{"id": "gtm-b2b-budget", "expect": "go-to-market", "prompt": "Develop an acquisition strategy for our B2B SaaS for dental clinics with a budget of 3,000 dollars a month."}
+{"id": "gtm-pricing", "expect": "go-to-market", "prompt": "Help me design pricing tiers and the pricing metric for our API monitoring product."}
+{"id": "gtm-positioning", "expect": "go-to-market", "prompt": "Write positioning and a messaging hierarchy for our AI contract-review tool aimed at in-house legal teams."}
+{"id": "gtm-launch-plan", "expect": "go-to-market", "prompt": "Build a launch plan for our new mobile app's public release next month: channels, sequence, owners and metrics."}
+{"id": "gtm-retention-programme", "expect": "go-to-market", "prompt": "Our SaaS loses 6% of customers a month. Design a retention and expansion programme for the customer lifecycle after the sale."}
+{"id": "ops-solo-os", "expect": "founder-operations", "prompt": "Design an operating system for me as a solo founder managing three products: cadence, reviews, what to automate and what to delegate."}
+{"id": "ops-sop", "expect": "founder-operations", "prompt": "Write an SOP for our monthly invoicing and payment-chasing process."}
+{"id": "ops-automation", "expect": "founder-operations", "prompt": "Design an automation that updates our CRM when a deal moves stage and sends me a weekly pipeline summary. Include failure handling."}
+{"id": "ops-delegation", "expect": "founder-operations", "prompt": "I'm hiring a part-time virtual assistant. What should I delegate first, with what decision rights, and how do I keep track?"}
+{"id": "ops-weekly-review", "expect": "founder-operations", "prompt": "Set up a weekly review for our three-person startup so meetings end in decisions rather than status updates."}
+{"id": "neg-css-bug", "expect": null, "prompt": "Why would a flexbox child overflow its parent in Safari but not Chrome? Give me the usual fixes."}
+{"id": "neg-haiku", "expect": null, "prompt": "Write a haiku about autumn rain."}
+{"id": "neg-sql", "expect": null, "prompt": "Write a SQL query that returns the top 5 customers by total order value from tables customers(id, name) and orders(id, customer_id, amount)."}
+{"id": "neg-regex", "expect": null, "prompt": "Give me a regular expression that matches UK postcodes."}
+{"id": "neg-translate", "expect": null, "prompt": "Translate 'thank you for your order, it will ship tomorrow' into French and Spanish."}
+{"id": "neg-tagline", "expect": null, "prompt": "Suggest five catchy taglines for a coffee shop called Ember."}
+{"id": "neg-explain-concept", "expect": null, "prompt": "Explain the difference between a mutex and a semaphore."}
+{"id": "neg-email-polish", "expect": null, "prompt": "Make this email more polite: 'Send me the report by Friday.'"}
