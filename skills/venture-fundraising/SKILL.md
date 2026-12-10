@@ -1,6 +1,6 @@
 ---
 name: venture-fundraising
-description: Fundraising and investor readiness for startups. Use for deciding whether and how to raise (bootstrapping, revenue, grants, angels, accelerators, venture capital), assessing readiness for a round or accelerator, researching and targeting investors and programmes, reviewing a pitch narrative or deck, building financial projections for investors, preparing for due diligence, drafting applications, and explaining dilution and cap tables. Never invents traction or investor interest. Not for day-to-day financial management, pricing, or company strategy in general.
+description: Fundraising and investor readiness for startups. Use for deciding whether and how to raise (bootstrapping, revenue, grants, angels, accelerators, venture capital); assessing readiness for a round or accelerator; researching and targeting investors and programmes; reviewing a pitch narrative or deck; building financial projections for investors; preparing for due diligence; drafting applications; and explaining SAFEs, convertible notes, valuation caps, dilution and cap tables with worked numbers. Never invents traction or investor interest. Not for day-to-day financial management, pricing, or company strategy in general.
 ---
 
 # Venture fundraising

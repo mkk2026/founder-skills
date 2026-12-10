@@ -1,6 +1,6 @@
 ---
 name: product-discovery
-description: Customer discovery and product definition for startups. Use for validating whether a problem is real for a named group, defining the ideal customer profile and jobs-to-be-done, writing interview guides and synthesising interviews, scoping an MVP, writing product requirements and roadmaps, designing product experiments, reading activation, retention and product-market-fit evidence, and prioritising features. Use when the question is what to build, for whom, and how to tell whether it works. Not for market sizing or competitor research, pricing or customer acquisition, or engineering.
+description: Customer discovery and product definition for startups. Use for validating whether a problem is real for a named group; defining the ideal customer profile and jobs-to-be-done; writing customer interview guides and synthesising interviews; scoping an MVP; writing product requirements and roadmaps; designing product experiments; reading activation, retention, 'very disappointed' survey scores and other product-market-fit signals and choosing what to measure next; and prioritising features. Use when the question is what to build, for whom, and how to tell whether it works. Not for market sizing or competitor research, pricing or customer acquisition, or engineering.
 ---
 
 # Product discovery

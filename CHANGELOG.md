@@ -4,6 +4,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: `doc
 
 ## [Unreleased]
 
+### Changed
+- Sharpened six skill descriptions after activation tests missed prompts about pivots, architecture, migrations, product-market-fit signals, market sizing, regulation, review mining, SAFE dilution and automation design.
+- Evaluation runners give Codex an isolated home (only a link to the login), save agent errors in scenario transcripts, and validate once per run.
+
+### Added
+- First real test results for Claude Code and Codex (`evals/results/`), and first-pass scenario grades.
+
 ## [0.1.0] - not yet released
 
 ### Added

@@ -1,6 +1,6 @@
 ---
 name: ai-native-engineering
-description: Technical leadership and engineering execution for teams that build with AI coding agents. Use for investigating a repository before changing it, architecture and technical decisions, writing specs and plans, test-first or evaluation-driven delivery, code review, debugging hard failures, CI/CD, infrastructure and deployment, databases and migrations, security reviews and threat models, performance, reliability, observability, disaster recovery, technical debt and production-readiness reviews. Not for quick syntax questions or one-line snippets, and not for deciding whether a product is worth building.
+description: Technical leadership and engineering execution for teams that build with AI coding agents. Use for investigating a repository before changing it; architecture and technical trade-offs (for example monolith versus microservices); specs and plans; test-first or evaluation-driven delivery; code review; debugging hard failures; CI/CD and environment mismatches between CI and production; infrastructure and deployment; databases, schema changes and zero-downtime migrations with rollback; security reviews, insecure configuration defaults and threat models; performance, reliability, observability, disaster recovery, technical debt and production-readiness reviews. Not for quick syntax questions or one-line snippets, and not for deciding whether a product is worth building.
 ---
 
 # AI-native engineering

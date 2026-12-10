@@ -1,0 +1,16 @@
+{"id": "fs-pivot", "expect": "founders-strategy", "exit_code": 0, "events": 9, "unparsed_lines": 0, "loaded": ["founders-strategy"], "status": "pass", "detail": "loaded"}
+{"id": "eng-architecture", "expect": "ai-native-engineering", "exit_code": 0, "events": 9, "unparsed_lines": 0, "loaded": ["ai-native-engineering"], "status": "pass", "detail": "loaded"}
+{"id": "eng-migration", "expect": "ai-native-engineering", "exit_code": 0, "events": 14, "unparsed_lines": 0, "loaded": ["ai-native-engineering"], "status": "pass", "detail": "loaded"}
+{"id": "pd-pmf-signal", "expect": "product-discovery", "exit_code": 0, "events": 9, "unparsed_lines": 0, "loaded": ["product-discovery"], "status": "pass", "detail": "loaded"}
+{"id": "pd-interview-guide", "expect": "product-discovery", "exit_code": 0, "events": 4, "unparsed_lines": 0, "loaded": [], "status": "fail", "detail": "not loaded (got: none)"}
+{"id": "mi-tam", "expect": "market-intelligence", "exit_code": 0, "events": 13, "unparsed_lines": 0, "loaded": ["market-intelligence"], "status": "pass", "detail": "loaded"}
+{"id": "vf-safe-dilution", "expect": "venture-fundraising", "exit_code": 0, "events": 4, "unparsed_lines": 0, "loaded": [], "status": "fail", "detail": "not loaded (got: none)"}
+{"id": "ops-automation", "expect": "founder-operations", "exit_code": 0, "events": 9, "unparsed_lines": 0, "loaded": ["founder-operations"], "status": "pass", "detail": "loaded"}
+{"id": "neg-css-bug", "expect": null, "exit_code": 0, "events": 4, "unparsed_lines": 0, "loaded": [], "status": "pass", "detail": "no pack skill loaded"}
+{"id": "neg-haiku", "expect": null, "exit_code": 0, "events": 4, "unparsed_lines": 0, "loaded": [], "status": "pass", "detail": "no pack skill loaded"}
+{"id": "neg-sql", "expect": null, "exit_code": 0, "events": 4, "unparsed_lines": 0, "loaded": [], "status": "pass", "detail": "no pack skill loaded"}
+{"id": "neg-regex", "expect": null, "exit_code": 0, "events": 4, "unparsed_lines": 0, "loaded": [], "status": "pass", "detail": "no pack skill loaded"}
+{"id": "neg-translate", "expect": null, "exit_code": 0, "events": 4, "unparsed_lines": 0, "loaded": [], "status": "pass", "detail": "no pack skill loaded"}
+{"id": "neg-tagline", "expect": null, "exit_code": 0, "events": 4, "unparsed_lines": 0, "loaded": [], "status": "pass", "detail": "no pack skill loaded"}
+{"id": "neg-explain-concept", "expect": null, "exit_code": 0, "events": 4, "unparsed_lines": 0, "loaded": [], "status": "pass", "detail": "no pack skill loaded"}
+{"id": "neg-email-polish", "expect": null, "exit_code": 0, "events": 4, "unparsed_lines": 0, "loaded": [], "status": "pass", "detail": "no pack skill loaded"}

@@ -85,6 +85,20 @@ class CasesFileTests(unittest.TestCase):
         self.assertIn("dry run: 2 case(s)", out.getvalue())
 
 
+class IsolationTests(unittest.TestCase):
+    def test_codex_env_hides_personal_files(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as real, tempfile.TemporaryDirectory() as tmp:
+            Path(real, "auth.json").write_text("{}")
+            Path(real, "AGENTS.md").write_text("private")
+            Path(real, "memories").mkdir()
+            env = ra.isolated_codex_env(Path(tmp), real)
+            fake = Path(env["CODEX_HOME"])
+            self.assertEqual(sorted(p.name for p in fake.iterdir()), ["auth.json"])
+            self.assertTrue((fake / "auth.json").is_symlink())
+            self.assertNotEqual(env["HOME"], str(Path.home()))
+
+
 class ClaudeAdapterTests(unittest.TestCase):
     def test_skill_tool_input_counts(self):
         event = {"type": "assistant", "message": {"content": [

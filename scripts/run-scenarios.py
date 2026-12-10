@@ -141,14 +141,16 @@ def main(argv: list[str] | None = None) -> int:
                 cmd = [binary, "exec", "--skip-git-repo-check", "--ephemeral", "--sandbox", "read-only",
                        "-C", str(workspace)] + (["--model", model] if model else []) + [prompt]
             try:
+                env = ra.isolated_codex_env(tmp, codex_home) if args.agent == "codex" else None
                 proc = subprocess.run(cmd, capture_output=True, text=True, timeout=args.timeout,
-                                      stdin=subprocess.DEVNULL, cwd=workspace)
-                answer, code = proc.stdout, proc.returncode
+                                      stdin=subprocess.DEVNULL, cwd=workspace, env=env)
+                answer, code, err = proc.stdout, proc.returncode, proc.stderr
             except subprocess.TimeoutExpired:
-                answer, code = "", "timeout"
+                answer, code, err = "", "timeout", ""
         name = s["id"].replace("/", "__")
         (out_dir / f"{name}.transcript.md").write_text(
-            f"# {s['id']}\n\nAgent: {args.agent} · model: {model or 'default'} · exit: {code}\n\n## Prompt sent\n\n{prompt}\n\n## Answer\n\n{answer}\n",
+            f"# {s['id']}\n\nAgent: {args.agent} · model: {model or 'default'} · exit: {code}\n\n## Prompt sent\n\n{prompt}\n\n## Answer\n\n{answer}\n"
+            + (f"\n## Agent errors (last 40 lines)\n\n```\n{chr(10).join(err.splitlines()[-40:])}\n```\n" if code != 0 and err else ""),
             encoding="utf-8")
         (out_dir / f"{name}.score.md").write_text(score_sheet(s, args.agent, model, bool(s["if_asked"])), encoding="utf-8")
         ok = code == 0 and answer.strip()

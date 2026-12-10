@@ -22,8 +22,9 @@ Agents supported now:
 
 Isolation (default): HOME points at an empty temp folder, so only this pack's
 skills are visible, and `--ignore-user-config` keeps your MCP servers and
-settings out. CODEX_HOME still points at your real Codex folder so your login
-works, and the model is taken from the top-level `model =` line of
+settings out. CODEX_HOME points at a temp folder holding only a link to your
+real auth.json, so your login works but your personal AGENTS.md and memories
+stay out. The model is taken from the top-level `model =` line of your real
 $CODEX_HOME/config.toml (override with --model), because the built-in default
 model may not be available on your account. `--full-install` instead keeps your real HOME, to measure collisions
 with every other skill you have installed.
@@ -181,6 +182,25 @@ def user_skill_collisions(skills: list[str]) -> list[str]:
     return clashes
 
 
+def isolated_codex_env(tmp: Path, codex_home: str) -> dict:
+    """Environment with a throwaway HOME and CODEX_HOME that holds only a link to the login.
+
+    The real Codex folder also holds personal instructions (AGENTS.md) and memories,
+    which would leak the tester's own projects into results and skew them.
+    """
+    env = dict(os.environ)
+    home = tmp / "home"
+    fake_codex = tmp / "codex-home"
+    home.mkdir(exist_ok=True)
+    fake_codex.mkdir(exist_ok=True)
+    auth = Path(codex_home) / "auth.json"
+    if auth.exists():
+        (fake_codex / "auth.json").symlink_to(auth)
+    env["HOME"] = str(home)
+    env["CODEX_HOME"] = str(fake_codex)
+    return env
+
+
 def validate_pack() -> None:
     """Validate once before any agent call; workspaces then install with --skip-validate."""
     proc = subprocess.run([sys.executable, str(REPO_ROOT / "scripts" / "validate.py")], capture_output=True, text=True)
@@ -278,10 +298,7 @@ def main(argv: list[str] | None = None) -> int:
             tmp = Path(tmp_name)
             env = dict(os.environ)
             if not args.full_install and args.agent == "codex":
-                fake_home = tmp / "home"
-                fake_home.mkdir()
-                env["HOME"] = str(fake_home)
-                env["CODEX_HOME"] = codex_home
+                env = isolated_codex_env(tmp, codex_home)
             record = {"id": case["id"], "expect": case["expect"]}
             try:
                 workspace = prepare_workspace(tmp, "claude" if args.agent == "claude" else "agents")

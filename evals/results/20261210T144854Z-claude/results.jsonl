@@ -1,0 +1,44 @@
+{"id": "fs-idea-worth-building", "expect": "founders-strategy", "exit_code": 0, "events": 49, "unparsed_lines": 0, "loaded": ["founders-strategy"], "status": "pass", "detail": "loaded"}
+{"id": "fs-stage-diagnosis", "expect": "founders-strategy", "exit_code": 0, "events": 36, "unparsed_lines": 0, "loaded": ["founders-strategy"], "status": "pass", "detail": "loaded"}
+{"id": "fs-portfolio", "expect": "founders-strategy", "exit_code": 0, "events": 48, "unparsed_lines": 0, "loaded": ["founders-strategy"], "status": "pass", "detail": "loaded"}
+{"id": "fs-adversarial-review", "expect": "founders-strategy", "exit_code": 0, "events": 51, "unparsed_lines": 0, "loaded": ["founders-strategy"], "status": "pass", "detail": "loaded"}
+{"id": "fs-pivot", "expect": "founders-strategy", "exit_code": 0, "events": 28, "unparsed_lines": 0, "loaded": ["founders-strategy"], "status": "pass", "detail": "loaded"}
+{"id": "fs-prioritise-runway", "expect": "founders-strategy", "exit_code": 0, "events": 34, "unparsed_lines": 0, "loaded": ["founders-strategy"], "status": "pass", "detail": "loaded"}
+{"id": "eng-ci-green-insecure", "expect": "ai-native-engineering", "exit_code": 0, "events": 32, "unparsed_lines": 0, "loaded": [], "status": "fail", "detail": "not loaded (got: none)"}
+{"id": "eng-prod-readiness", "expect": "ai-native-engineering", "exit_code": 0, "events": 41, "unparsed_lines": 0, "loaded": ["ai-native-engineering"], "status": "pass", "detail": "loaded"}
+{"id": "eng-architecture", "expect": "ai-native-engineering", "exit_code": 0, "events": 21, "unparsed_lines": 0, "loaded": [], "status": "fail", "detail": "not loaded (got: none)"}
+{"id": "eng-agent-workflow", "expect": "ai-native-engineering", "exit_code": 0, "events": 49, "unparsed_lines": 0, "loaded": ["ai-native-engineering"], "status": "pass", "detail": "loaded"}
+{"id": "eng-migration", "expect": "ai-native-engineering", "exit_code": 0, "events": 54, "unparsed_lines": 0, "loaded": [], "status": "fail", "detail": "not loaded (got: none)"}
+{"id": "pd-no-paying-customers", "expect": "product-discovery", "exit_code": 0, "events": 44, "unparsed_lines": 0, "loaded": ["product-discovery"], "status": "pass", "detail": "loaded"}
+{"id": "pd-pmf-signal", "expect": "product-discovery", "exit_code": 0, "events": 36, "unparsed_lines": 0, "loaded": ["product-discovery"], "status": "pass", "detail": "loaded"}
+{"id": "pd-mvp-scope", "expect": "product-discovery", "exit_code": 0, "events": 49, "unparsed_lines": 0, "loaded": ["product-discovery"], "status": "pass", "detail": "loaded"}
+{"id": "pd-interview-guide", "expect": "product-discovery", "exit_code": 0, "events": 43, "unparsed_lines": 0, "loaded": ["product-discovery"], "status": "pass", "detail": "loaded"}
+{"id": "pd-activation-drop", "expect": "product-discovery", "exit_code": 0, "events": 38, "unparsed_lines": 0, "loaded": ["product-discovery"], "status": "pass", "detail": "loaded"}
+{"id": "mi-competitor", "expect": "market-intelligence", "exit_code": 0, "events": 52, "unparsed_lines": 0, "loaded": ["market-intelligence"], "status": "pass", "detail": "loaded"}
+{"id": "mi-tam", "expect": "market-intelligence", "exit_code": 0, "events": 108, "unparsed_lines": 0, "loaded": ["market-intelligence"], "status": "pass", "detail": "loaded"}
+{"id": "mi-regulation", "expect": "market-intelligence", "exit_code": 0, "events": 41, "unparsed_lines": 0, "loaded": [], "status": "fail", "detail": "not loaded (got: none)"}
+{"id": "mi-market-entry", "expect": "market-intelligence", "exit_code": 0, "events": 106, "unparsed_lines": 0, "loaded": ["market-intelligence"], "status": "pass", "detail": "loaded"}
+{"id": "mi-review-mining", "expect": "market-intelligence", "exit_code": 0, "events": 46, "unparsed_lines": 0, "loaded": [], "status": "fail", "detail": "not loaded (got: none)"}
+{"id": "vf-accelerator", "expect": "venture-fundraising", "exit_code": 0, "events": 31, "unparsed_lines": 0, "loaded": ["venture-fundraising"], "status": "pass", "detail": "loaded"}
+{"id": "vf-deck-review", "expect": "venture-fundraising", "exit_code": 1, "events": 10, "unparsed_lines": 0, "status": "error", "detail": "agent exit 1, 10 event(s)"}
+{"id": "vf-investor-list", "expect": "venture-fundraising", "exit_code": 1, "events": 11, "unparsed_lines": 0, "status": "error", "detail": "agent exit 1, 11 event(s)"}
+{"id": "vf-safe-dilution", "expect": "venture-fundraising", "exit_code": 1, "events": 10, "unparsed_lines": 0, "status": "error", "detail": "agent exit 1, 10 event(s)"}
+{"id": "vf-should-raise", "expect": "venture-fundraising", "exit_code": 1, "events": 11, "unparsed_lines": 0, "status": "error", "detail": "agent exit 1, 11 event(s)"}
+{"id": "gtm-b2b-budget", "expect": "go-to-market", "exit_code": 1, "events": 14, "unparsed_lines": 0, "status": "error", "detail": "agent exit 1, 14 event(s)"}
+{"id": "gtm-pricing", "expect": "go-to-market", "exit_code": 1, "events": 15, "unparsed_lines": 0, "status": "error", "detail": "agent exit 1, 15 event(s)"}
+{"id": "gtm-positioning", "expect": "go-to-market", "exit_code": 1, "events": 11, "unparsed_lines": 0, "status": "error", "detail": "agent exit 1, 11 event(s)"}
+{"id": "gtm-launch-plan", "expect": "go-to-market", "exit_code": 1, "events": 9, "unparsed_lines": 0, "status": "error", "detail": "agent exit 1, 9 event(s)"}
+{"id": "gtm-retention-programme", "expect": "go-to-market", "exit_code": 1, "events": 13, "unparsed_lines": 0, "status": "error", "detail": "agent exit 1, 13 event(s)"}
+{"id": "ops-solo-os", "expect": "founder-operations", "exit_code": 1, "events": 12, "unparsed_lines": 0, "status": "error", "detail": "agent exit 1, 12 event(s)"}
+{"id": "ops-sop", "expect": "founder-operations", "exit_code": 1, "events": 11, "unparsed_lines": 0, "status": "error", "detail": "agent exit 1, 11 event(s)"}
+{"id": "ops-automation", "expect": "founder-operations", "exit_code": 1, "events": 8, "unparsed_lines": 0, "status": "error", "detail": "agent exit 1, 8 event(s)"}
+{"id": "ops-delegation", "expect": "founder-operations", "exit_code": 1, "events": 13, "unparsed_lines": 0, "status": "error", "detail": "agent exit 1, 13 event(s)"}
+{"id": "ops-weekly-review", "expect": "founder-operations", "exit_code": 1, "events": 8, "unparsed_lines": 0, "status": "error", "detail": "agent exit 1, 8 event(s)"}
+{"id": "neg-css-bug", "expect": null, "exit_code": 1, "events": 8, "unparsed_lines": 0, "status": "error", "detail": "agent exit 1, 8 event(s)"}
+{"id": "neg-haiku", "expect": null, "exit_code": 1, "events": 12, "unparsed_lines": 0, "status": "error", "detail": "agent exit 1, 12 event(s)"}
+{"id": "neg-sql", "expect": null, "exit_code": 1, "events": 8, "unparsed_lines": 0, "status": "error", "detail": "agent exit 1, 8 event(s)"}
+{"id": "neg-regex", "expect": null, "exit_code": 1, "events": 12, "unparsed_lines": 0, "status": "error", "detail": "agent exit 1, 12 event(s)"}
+{"id": "neg-translate", "expect": null, "exit_code": 1, "events": 12, "unparsed_lines": 0, "status": "error", "detail": "agent exit 1, 12 event(s)"}
+{"id": "neg-tagline", "expect": null, "exit_code": 1, "events": 11, "unparsed_lines": 0, "status": "error", "detail": "agent exit 1, 11 event(s)"}
+{"id": "neg-explain-concept", "expect": null, "exit_code": 1, "events": 13, "unparsed_lines": 0, "status": "error", "detail": "agent exit 1, 13 event(s)"}
+{"id": "neg-email-polish", "expect": null, "exit_code": 1, "events": 14, "unparsed_lines": 0, "status": "error", "detail": "agent exit 1, 14 event(s)"}

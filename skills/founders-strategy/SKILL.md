@@ -1,6 +1,6 @@
 ---
 name: founders-strategy
-description: Founder-level strategy and cross-functional decisions for startups. Use when deciding whether an idea or opportunity is worth pursuing, which lifecycle stage a venture is really in (Idea, MVP, Launch, Scale) and what evidence moves it on, how to prioritise or allocate scarce time and cash across products, reviewing a business model or company strategy, or combining engineering, product, market, fundraising, go-to-market and operations findings into one decision. Not for work inside a single function; the other founder skills own those.
+description: Founder-level strategy and cross-functional decisions for startups. Use when deciding whether an idea or opportunity is worth pursuing; whether to pivot, change segment or persevere when growth or retention stalls; which lifecycle stage a venture is really in (Idea, MVP, Launch, Scale) and what evidence moves it on; how to prioritise or allocate scarce time, runway and cash across products; reviewing a business model or company strategy; or combining engineering, product, market, fundraising, go-to-market and operations findings into one decision. Not for work inside a single function; the other founder skills own those.
 ---
 
 # Founders strategy (coordinator)

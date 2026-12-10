@@ -94,16 +94,16 @@ Then ask in plain language, for example: "Which of my three products should I ac
 
 ## What has been tested
 
-Only what is listed as tested has been run. Everything else is a documented expectation.
+Only what is listed as tested has been run. Everything else is a documented expectation. Full results are in `evals/results/`; how to reproduce them is in [docs/TESTING.md](docs/TESTING.md).
 
-| Agent | Install path | Discovery | Activation |
+| Agent | Install path | Activation (does the right skill load?) | Scenarios (is the work good?) |
 |---|---|---|---|
-| Claude Code | `~/.claude/skills/` | not yet tested | not yet tested |
-| Codex | `~/.agents/skills/` | tested: lists the skills (Codex 0.163) | smoke run 1 of 2 cases passed (the negative case); full run pending |
+| Claude Code 2.1.285 | `~/.claude/skills/` | **34 of 36** should-load prompts loaded the right skill, 1 missed, 1 not run; the 8 should-not prompts are not run yet (usage limit) | not run yet (usage limit) |
+| Codex 0.163 (gpt-6-luna) | `~/.agents/skills/` | **34 of 36** should-load prompts loaded the right skill; **8 of 8** should-not prompts loaded none | 10 of 10 ran; first-pass grade 14 of 20, no forbidden action ([grades](evals/results/20261210T161026Z-codex-scenarios/GRADES.md)) |
 | Gemini CLI | `~/.agents/skills/` or `~/.gemini/skills/` | not tested | not tested |
 | Cursor | `.agents/skills/`, `.cursor/skills/` | not tested | not tested |
 
-Current results live in `evals/results/`. See [docs/TESTING.md](docs/TESTING.md) for how to reproduce them.
+Tested on 2026-12-10, one run per prompt. Counts combine a first run with a rerun of missed prompts after their skill descriptions were sharpened. Scenario grades are a first pass by an AI reviewer and still need a human check. Install and uninstall were tested in a throwaway home folder on macOS.
 
 ## Company context
 

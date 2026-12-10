@@ -1,6 +1,6 @@
 ---
 name: market-intelligence
-description: Sourced market and competitor research for startups. Use for competitor profiles and competitive assessments, market sizing (TAM, SAM, SOM) with stated assumptions, customer segmentation from outside data, industry structure and trends, regulatory landscape research, market-entry and timing analysis, and spotting strategic openings. Every claim is labelled as sourced, estimated or assumed, with dates. Not for interviewing customers, writing positioning or messaging, or preparing fundraising materials.
+description: Sourced market and competitor research for startups. Use for competitor profiles and competitive assessments; mining public reviews and complaints about competing products to find unmet needs; market sizing and TAM, SAM and SOM estimates with stated assumptions; customer segmentation from outside data; industry structure and trends; the regulatory landscape for a product in given countries or regions; market-entry and timing analysis; and spotting strategic openings. Every claim is labelled as sourced, estimated or assumed, with dates. Not for interviewing customers, writing positioning or messaging, or preparing fundraising materials.
 ---
 
 # Market intelligence

@@ -1,6 +1,6 @@
 ---
 name: founder-operations
-description: Founder operating systems for solo founders and small startup teams. Use for designing an operating cadence (daily, weekly, monthly, quarterly reviews), reporting and dashboards, SOPs and business processes, delegation, workflow automation design, team workflows, knowledge management, execution tracking, and operational risk. Use when the question is how the company runs day to day so the founder is not the bottleneck. Not for choosing company strategy or priorities, engineering infrastructure, or sales and marketing plans.
+description: Founder operating systems for solo founders and small startup teams. Use for designing an operating cadence (daily, weekly, monthly, quarterly reviews); reporting, dashboards and recurring summaries; SOPs and business processes; delegation; designing workflow automations between business tools (for example CRM updates and scheduled reports) including failure handling; team workflows; knowledge management; execution tracking; and operational risk. Use when the question is how the company runs day to day so the founder is not the bottleneck. Not for choosing company strategy or priorities, engineering infrastructure, or sales and marketing plans.
 ---
 
 # Founder operations
