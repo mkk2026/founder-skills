@@ -47,7 +47,8 @@ What to build, for whom, and how to tell whether it works.
 ### `market-intelligence`
 Sourced market and competitor research. Every claim is labelled sourced, estimated or assumed, with dates.
 - Competitor profiles and competitive assessments.
-- Market sizing (TAM, SAM, SOM) with stated assumptions.
+- Review mining: `scripts/app_reviews.py` pulls public App Store ratings and reviews (or reads your CSV export) and lists what 1–2★ reviewers repeat.
+- Market sizing (TAM, SAM, SOM): `scripts/market_size.py` computes low / base / high from labelled inputs, with a sensitivity table.
 - Segments, industry structure, regulation, market-entry timing.
 
 > "Size the market for scheduling software for physiotherapy clinics."
@@ -55,10 +56,14 @@ Sourced market and competitor research. Every claim is labelled sourced, estimat
 ### `venture-fundraising`
 Whether and how to raise. Never invents traction or investor interest.
 - Bootstrapping vs revenue vs grants vs angels vs accelerators vs VC.
-- Readiness assessments, investor and programme research.
-- Pitch narrative and deck review, projections, due-diligence prep, dilution and cap tables.
+- Readiness assessments, investor and programme research (`scripts/sec_form_d.py` lists recent US Form D filings by funds or companies).
+- 36-month financial model with downside / base / upside, runway, LTV/CAC and payback (`scripts/financial_model.py`); it refuses to finish if the cash does not reconcile.
+- Investor outreach with guard rails (`scripts/pipeline.py`): sourced reason for every investor, warm intros first, 20 a day, two follow-ups at most, stop on opt-out. It drafts; you send.
+- Ten-slide deck template, pitch Q&A practice, term-sheet review, data-room index, monthly investor updates, dilution and cap tables.
 
 > "Am I ready to apply to an accelerator next month?"
+
+The tools are Python 3 standard library only and write into a `founder/` folder in your project (keep it out of public repositories). The coordinator also writes one-page and full business plans (`founders-strategy/templates/business-plan.md`).
 
 ### `go-to-market`
 How to reach, win, keep and grow customers, especially on a small budget.

@@ -1,6 +1,6 @@
 ---
 name: venture-fundraising
-description: Fundraising and investor readiness for startups. Use for deciding whether and how to raise (bootstrapping, revenue, grants, angels, accelerators, venture capital); assessing readiness for a round or accelerator; researching and targeting investors and programmes; reviewing a pitch narrative or deck; building financial projections for investors; preparing for due diligence; drafting applications; and explaining SAFEs, convertible notes, valuation caps, dilution and cap tables with worked numbers. Never invents traction or investor interest. Not for day-to-day financial management, pricing, or company strategy in general.
+description: Fundraising and investor readiness for startups. Use for deciding whether and how to raise (bootstrapping, revenue, grants, angels, accelerators, venture capital); assessing readiness for a round or accelerator; building a 36-month financial model; building or reviewing a pitch deck; finding investors, including from public Form D filings, and tracking outreach; drafting investor emails and follow-ups; practising pitch questions; reviewing a term sheet; setting up a data room; writing monthly investor updates; drafting applications; and explaining SAFEs, convertible notes, valuation caps, dilution and cap tables with worked numbers. Never invents traction or investor interest. Not for day-to-day financial management, pricing, or company strategy in general.
 ---
 
 # Venture fundraising
@@ -43,19 +43,37 @@ Never invent or inflate traction, customers, revenue, partnerships, investor int
 
 ### Investor and accelerator research
 
-Find funders whose stage, sector, geography, cheque size and thesis fit, with sources and dates. Check eligibility and deadlines on the funder's own pages. Present a ranked list with the reason for each and what is unverified. Contacting investors is R2.
+Find funders whose stage, sector, geography, cheque size and thesis fit, with sources and dates. Check eligibility and deadlines on the funder's own pages. Use public, logged-out sources only (`references/raise-execution.md` step 3). For US raises, `scripts/sec_form_d.py --funds` lists recent fund filings from SEC EDGAR (needs the founder's name and email as the SEC user agent). Record each investor in `founder/raise/investors.csv` (`templates/investor-list.csv`) with the source URL that justifies them. Present a ranked list with the reason for each and what is unverified.
 
-### Pitch narrative and deck review
+### Outreach (R2)
 
-Review for: clarity of problem and customer, why now, evidence (audited), product, market (sourced), business model, go-to-market, competition (honest), team, risks, use of funds and milestones. Use `templates/deck-review.md`. Flag every claim the audit did not support.
+1. Check the list: `python3 scripts/pipeline.py check`.
+2. Pick today's batch: `pipeline.py next` (warm intros first, 20 a day by default, every row needs a source URL).
+3. Draft each email from `templates/outreach-emails.md`: real reason, under 150 words, opt-out line.
+4. Show the drafts. The founder approves and sends each one; prefer saving to their mailbox drafts. Never send without approval.
+5. After sending, `pipeline.py mark ID sent`; replies, passes and opt-outs are marked the same way. `pipeline.py followups` lists who is due (at most two, six days apart). Opted-out or bounced contacts are never contacted again.
 
-### Projections
+### Pitch deck
 
-Build driver-based projections (customers, conversion, price, churn, costs, hiring) from actual data where it exists; label every assumption; give downside, base and upside; show runway month by month. Projections are Estimates and are presented as such.
+Build or review with `templates/pitch-deck.md` (ten slides, the evidence each needs) and `templates/deck-review.md`. Every number comes from the claim audit or the model. Flag every claim the audit did not support. Practise answers with `templates/pitch-qa.md`.
 
-### Due diligence preparation
+### Financial model
 
-Prepare a data-room checklist: incorporation and cap table, IP assignment, key contracts, financials, metrics definitions with source data, product and security overview, team agreements. Mark what exists, what is missing, and who owns each gap.
+1. Fill `founder/model/assumptions.json` from `templates/model-assumptions.example.json`; label every input with its class and source.
+2. Run `python3 scripts/financial_model.py founder/model/assumptions.json --out founder/model`. It writes a 36-month monthly model for downside, base and upside, with runway, ARR, LTV/CAC and payback, and refuses to finish if the cash does not reconcile.
+3. Present it as an Estimate: lead with the lowest cash month and what the raise buys. Funding not yet committed is labelled as planned.
+
+### Term sheet review (R3)
+
+Use `templates/term-sheet-review.md`: clause by clause, what it means, whether it is common at this stage, and the questions for a lawyer. Show a worked exit example. Never tell the founder to sign.
+
+### Due diligence and data room
+
+Prepare the room from `templates/data-room-index.md`: mark what exists, what is missing, and who owns each gap. Metrics definitions point at source data. Sharing the room is R2.
+
+### Investor updates
+
+Monthly, from `templates/investor-update.md`: same metrics every month, bad news stated plainly, specific asks. Draft only; the founder sends.
 
 ## Output
 
@@ -66,10 +84,13 @@ Lead with the verdict or recommendation. Then the claim audit summary, the evide
 - Submitting an application, sending an email to an investor, accepting terms or signing anything is R2: draft only, the founder sends.
 - No investment, legal, tax or securities advice (R3).
 - Do not assure the founder of a result ("you will get in", "investors will love this").
-- Keep the founder's private financials and cap table out of any shared or public file.
+- Keep the founder's private financials and cap table out of any shared or public file; `founder/` stays out of public repositories.
+- No bought lists, no scraping professional networks or logged-in pages, no more than the daily limit, and stop on any no, opt-out or bounce.
 
 ## References
 
 - `references/fundraising-guide.md`: funding paths, readiness by stage, investor research, dilution basics, diligence, how much to raise, founder equity ground rules.
-- `templates/readiness-assessment.md`, `templates/deck-review.md`.
+- `references/raise-execution.md`: the raise step by step, from decision to monthly updates, with outreach rules.
+- `templates/readiness-assessment.md`, `templates/deck-review.md`, `templates/pitch-deck.md`, `templates/pitch-qa.md`, `templates/outreach-emails.md`, `templates/investor-list.csv`, `templates/model-assumptions.example.json`, `templates/term-sheet-review.md`, `templates/data-room-index.md`, `templates/investor-update.md`.
+- Scripts (Python 3, standard library only): `scripts/financial_model.py`, `scripts/pipeline.py`, `scripts/sec_form_d.py`. Run them from the founder's project folder; outputs go under `founder/` (contract §8).
 - Shared: `references/operating-contract.md`, `references/glossary.md`, `references/skill-map.md`, `references/company-context-template.md`.

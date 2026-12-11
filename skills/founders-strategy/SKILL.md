@@ -1,6 +1,6 @@
 ---
 name: founders-strategy
-description: Founder-level strategy and cross-functional decisions for startups. Use when deciding whether an idea or opportunity is worth pursuing; whether to pivot, change segment or persevere when growth or retention stalls; which lifecycle stage a venture is really in (Idea, MVP, Launch, Scale) and what evidence moves it on; how to prioritise or allocate scarce time, runway and cash across products; reviewing a business model or company strategy; or combining engineering, product, market, fundraising, go-to-market and operations findings into one decision. Not for work inside a single function; the other founder skills own those.
+description: Founder-level strategy and cross-functional decisions for startups. Use when deciding whether an idea or opportunity is worth pursuing; whether to pivot, change segment or persevere when growth or retention stalls; which lifecycle stage a venture is really in (Idea, MVP, Launch, Scale) and what evidence moves it on; how to prioritise or allocate scarce time, runway and cash across products; reviewing a business model or company strategy; writing a one-page or full business plan; or combining engineering, product, market, fundraising, go-to-market and operations findings into one decision. Not for work inside a single function; the other founder skills own those.
 ---
 
 # Founders strategy (coordinator)
@@ -39,7 +39,7 @@ State the decision in one sentence, who makes it and by when. If the request is 
 
 ### 2. Establish minimum context
 
-Use what the user has given and any context pack they point to (`references/company-context-template.md`; contract §6). Ask for at most one missing fact that would change the answer. Otherwise proceed and list the assumptions you made.
+Use what the user has given, the shared `founder/` workspace if it exists (contract §8), and any context pack they point to (`references/company-context-template.md`; contract §6). Ask for at most one missing fact that would change the answer. Otherwise proceed and list the assumptions you made.
 
 You need, at most: the venture and product, the user and buyer, the problem and current workaround, the evidence so far (with denominators and as-of dates), the business model, team, cash and runway, and constraints.
 
@@ -80,6 +80,10 @@ Use the decision tools in `references/decision-tools.md` at the depth the stakes
 
 A recommendation always includes what would change it and the next action with an owner and a date.
 
+### Business plan
+
+When the founder needs a plan (for themselves, a lender, a programme or investors), use `templates/business-plan.md`: the one-page version first, the full plan only if a reader needs it. Pull numbers from `founder/model/` and `founder/research/` rather than retyping them, keep each claim's evidence class, and save it to `founder/plan/`. A plan states what is unproven and how it will be tested; it is not a forecast dressed as fact.
+
 ## Output
 
 Lead with the recommendation and the main reason. Then, as the stakes require:
@@ -113,3 +117,4 @@ Use a table when comparing options or products. Keep a quick answer short.
 - `references/founder-playbook-framework.md`: summary of the source playbook and how this skill extends it.
 - `references/operating-contract.md`, `references/glossary.md`, `references/skill-map.md`, `references/company-context-template.md`: shared by all seven skills.
 - `templates/decision-memo.md`: written decision record.
+- `templates/business-plan.md`: one-page and full business plan.

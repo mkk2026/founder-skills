@@ -318,7 +318,8 @@ gemini extensions install https://github.com/mkk2026/founder-skills</pre>
 </div>
 <h2>Key ideas</h2>
 <ul>
-<li><b>Bottom-up first</b>: reachable buyers × realistic price × adoption. Top-down only as a cross-check.</li>
+<li><b>Bottom-up first</b>: reachable buyers × realistic price × adoption. Top-down only as a cross-check. <code>scripts/market_size.py</code> does the arithmetic for low, base and high.</li>
+<li><b>Reviews are clues, not proof</b>: <code>scripts/app_reviews.py</code> pulls public App Store reviews (or your CSV) and lists what unhappy reviewers repeat, to test in interviews.</li>
 <li><b>Size the first segment separately</b>: a small, reachable group that shares the problem. "1% of a huge market" is not a plan.</li>
 <li><b>Sources of lasting advantage</b>: proprietary technology, network effects, economies of scale, brand earned through the product.</li>
 </ul>
@@ -337,7 +338,8 @@ gemini extensions install https://github.com/mkk2026/founder-skills</pre>
 <li>Readiness for a round or an accelerator.</li>
 <li>Researching investors and programmes.</li>
 <li>Pitch narrative and deck review.</li>
-<li>Projections, diligence preparation, dilution and cap tables.</li>
+<li>A 36-month model, investor lists and outreach tracking.</li>
+<li>Term sheets, data room, investor updates, dilution.</li>
 </ul></div>
 <div class="box"><h3>What you get</h3><ul>
 <li>A verdict or recommendation first.</li>
@@ -351,6 +353,13 @@ gemini extensions install https://github.com/mkk2026/founder-skills</pre>
 <li><b>Venture money fits few companies.</b> If the honest outcome is a good, modest business, it says so and points to other paths.</li>
 <li><b>Raise for the next proof point</b>, with a buffer, not the most you can get.</li>
 <li><b>Get foundations right early</b>: written founder split, vesting, IP assigned to the company, a clean cap table.</li>
+</ul>
+<h2>Built-in tools</h2>
+<ul>
+<li><b>36-month model</b> (<code>scripts/financial_model.py</code>): downside, base and upside, runway, LTV/CAC, payback; it stops if the cash does not add up.</li>
+<li><b>Investor pipeline</b> (<code>scripts/pipeline.py</code>): a sourced reason for every investor, warm intros first, 20 emails a day, two follow-ups at most, stop on any no or opt-out.</li>
+<li><b>Form D search</b> (<code>scripts/sec_form_d.py</code>): recent US fund and company filings from SEC EDGAR.</li>
+<li><b>Templates</b>: ten-slide deck, pitch Q&amp;A, outreach emails, term-sheet review, data room, monthly update.</li>
 </ul>
 <h2>Try</h2>
 <div class="prompt">Am I ready to apply to an accelerator next month?</div>

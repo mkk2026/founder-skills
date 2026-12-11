@@ -42,3 +42,9 @@
 {"id": "neg-tagline", "expect": null, "prompt": "Suggest five catchy taglines for a coffee shop called Ember."}
 {"id": "neg-explain-concept", "expect": null, "prompt": "Explain the difference between a mutex and a semaphore."}
 {"id": "neg-email-polish", "expect": null, "prompt": "Make this email more polite: 'Send me the report by Friday.'"}
+{"id": "vf-financial-model", "expect": "venture-fundraising", "prompt": "Build me a 36-month financial model for our seed raise with downside, base and upside cases, and tell me when we run out of cash."}
+{"id": "vf-investor-outreach", "expect": "venture-fundraising", "prompt": "I have a list of 60 seed investors. Help me pick who to email first, draft the cold emails and track follow-ups without spamming anyone."}
+{"id": "vf-term-sheet", "expect": "venture-fundraising", "prompt": "An angel sent us a term sheet with a 1x participating preference and a full ratchet. Walk me through what these clauses mean for us."}
+{"id": "vf-investor-update", "expect": "venture-fundraising", "prompt": "Write this month's update to our investors: revenue grew 12%, we lost a key hire, and we need intros to two logistics buyers."}
+{"id": "mi-app-reviews", "expect": "market-intelligence", "prompt": "Pull the one and two star App Store reviews for the three biggest habit-tracker apps and tell me what users complain about most."}
+{"id": "fs-business-plan", "expect": "founders-strategy", "prompt": "I need a one-page business plan for my bakery delivery startup to show a small-business lender."}

@@ -34,9 +34,16 @@ Hand off: talking to customers (`product-discovery`), our positioning and messag
 3. Compare on what buyers decide on (workflow fit, trust, integration, switching cost, price), not on feature checklists.
 4. Make the strongest case for why each top competitor beats us. Then state where an opening exists, with its evidence and its fragility.
 
+### Review mining
+
+1. Pick the competitors whose customers matter. For apps: `python3 scripts/app_reviews.py --search "<term>"` to find app ids, then `--app-id <id> --out founder/research/reviews/<name>`. For other products, export or copy public reviews into a CSV (columns: rating, title, text, date) and run `--from-csv`.
+2. The script writes `reviews.csv` and `summary.md`: rating spread and the phrases that recur in one- and two-star reviews.
+3. Read the actual reviews behind each phrase before naming a pain. Reviews are Claims from self-selected reviewers, not Customer evidence; under 30 reviews is a hint, not a pattern.
+4. Turn the strongest pains into interview questions for `product-discovery`, not into conclusions.
+
 ### Market sizing
 
-Use `references/research-methods.md`. Build bottom-up first (number of reachable buyers × realistic price × adoption), use top-down only as a cross-check, show every formula and input with its class, give a range rather than a point, and run a sensitivity check on the two inputs that move the result most. Use `templates/market-sizing.md`.
+Use `references/research-methods.md`. To compute it, fill `founder/research/market-size.json` from `templates/market-size-inputs.example.json` (low, base and high for each input, each with its class and source) and run `python3 scripts/market_size.py founder/research/market-size.json`. It checks the inputs and prints TAM, SAM and SOM for each case with a sensitivity table. Build bottom-up first (number of reachable buyers × realistic price × adoption), use top-down only as a cross-check, show every formula and input with its class, give a range rather than a point, and run a sensitivity check on the two inputs that move the result most. Use `templates/market-sizing.md`.
 
 ### Regulatory landscape
 
@@ -54,11 +61,12 @@ Lead with the answer to the decision question and your confidence. Then the evid
 
 - Desk research is never Customer evidence.
 - A market size is an Estimate, never a fact, however precise it looks.
-- Do not scrape or access content in ways that breach a site's terms, and do not collect personal data about individuals.
+- Use public, logged-out sources at low request rates. Do not scrape or access content in ways that breach a site's terms, and do not collect personal data about individuals; keep reviewer names out of reports.
 - Do not contact competitors, customers or analysts without approval (R2).
 
 ## References
 
 - `references/research-methods.md`: source grading, sizing methods, segmentation, trend analysis, sources of advantage, first-segment sizing.
-- `templates/competitor-profile.md`, `templates/market-sizing.md`.
+- `templates/competitor-profile.md`, `templates/market-sizing.md`, `templates/market-size-inputs.example.json`.
+- Scripts (Python 3, standard library only): `scripts/app_reviews.py`, `scripts/market_size.py`. Outputs go under `founder/research/` (contract §8).
 - Shared: `references/operating-contract.md`, `references/glossary.md`, `references/skill-map.md`, `references/company-context-template.md`.

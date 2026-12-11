@@ -1,0 +1,11 @@
+{
+  "market": "Scheduling software for independent physiotherapy clinics (example)",
+  "currency": "USD",
+  "as_of": "YYYY-MM-DD",
+  "som_period": "3 years",
+  "accounts": {"low": 8000, "base": 10000, "high": 12000, "class": "Assumption", "source": "[replace with a dated count from a registry or association]"},
+  "share_with_problem": {"low": 0.3, "base": 0.45, "high": 0.6, "class": "Assumption", "source": "[replace with interview share from product-discovery]"},
+  "annual_price": {"low": 600, "base": 900, "high": 1200, "class": "Assumption", "source": "[replace with competitor pricing pages, dated]"},
+  "serviceable_share": {"low": 0.4, "base": 0.5, "high": 0.6, "class": "Assumption", "source": "[your geography and channel]"},
+  "obtainable_share": {"low": 0.01, "base": 0.03, "high": 0.05, "class": "Assumption", "source": "[reason you can win this share]"}
+}

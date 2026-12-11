@@ -4,6 +4,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: `doc
 
 ## [Unreleased]
 
+### Added (raise and research toolkit)
+- Shared `founder/` workspace (operating contract v1.2, §8): every skill reads and writes the same files.
+- `market-intelligence`: `scripts/app_reviews.py` (App Store search, ratings and reviews, or CSV import; recurring complaints) and `scripts/market_size.py` (TAM/SAM/SOM, low/base/high, sensitivity, input checks).
+- `venture-fundraising`: `scripts/financial_model.py` (36-month model, three scenarios, runway, LTV/CAC, payback, reconciliation checks), `scripts/pipeline.py` (investor list checks, daily batch limit, follow-up rules, status tracking), `scripts/sec_form_d.py` (SEC EDGAR Form D search; needs your name and email as the SEC user agent), `references/raise-execution.md`, and templates for the deck, pitch Q&A, outreach emails, investor list, term-sheet review, data room and investor updates.
+- `founders-strategy`: one-page and full business plan template.
+- 24 offline tests for the tools (`tests/test_tools.py`) and six new activation prompts.
+
 ### Changed
 - `docs/INSTALL.md` status lines now match the tested results.
 - Sharpened six skill descriptions after activation tests missed prompts about pivots, architecture, migrations, product-market-fit signals, market sizing, regulation, review mining, SAFE dilution and automation design.

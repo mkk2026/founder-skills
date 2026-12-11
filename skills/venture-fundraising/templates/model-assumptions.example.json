@@ -1,0 +1,38 @@
+{
+  "company": "Example Co (replace)",
+  "currency": "USD",
+  "as_of": "YYYY-MM-DD",
+  "starting_cash": 150000,
+  "starting_customers": 20,
+  "price_per_customer_month": 99,
+  "yearly_price_increase": 0.05,
+  "gross_margin": 0.8,
+  "monthly_churn": 0.03,
+  "marketing_per_month": 3000,
+  "marketing_growth_per_month": 0.03,
+  "cac": 400,
+  "organic_new_per_month": 3,
+  "organic_growth_per_month": 0.02,
+  "team_cost_per_month": 12000,
+  "other_costs_per_month": 2000,
+  "other_costs_growth_per_month": 0.01,
+  "hires": [
+    {"role": "Engineer", "month": 4, "monthly_cost": 8000},
+    {"role": "Sales", "month": 9, "monthly_cost": 6000}
+  ],
+  "funding": [
+    {"month": 6, "amount": 500000, "note": "planned seed round, not committed"}
+  ],
+  "scenarios": {
+    "downside": {"growth_factor": 0.6, "churn_factor": 1.5},
+    "base": {"growth_factor": 1.0, "churn_factor": 1.0},
+    "upside": {"growth_factor": 1.4, "churn_factor": 0.75}
+  },
+  "sources": {
+    "starting_customers": {"class": "Observed", "source": "[billing system export, date]"},
+    "price_per_customer_month": {"class": "Observed", "source": "[average revenue per customer, last 3 months]"},
+    "monthly_churn": {"class": "Assumption", "source": "[replace with your cohort data]"},
+    "cac": {"class": "Assumption", "source": "[replace with spend ÷ new paid customers, last 3 months]"},
+    "gross_margin": {"class": "Estimate", "source": "[hosting + support + payment fees ÷ revenue]"}
+  }
+}

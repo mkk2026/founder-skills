@@ -1,0 +1,250 @@
+"""Offline tests for the Python tools shipped inside the skills (no network)."""
+from __future__ import annotations
+
+import csv
+import importlib.util
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+FIX = Path(__file__).resolve().parent / "fixtures" / "tools"
+MI = ROOT / "skills" / "market-intelligence"
+VF = ROOT / "skills" / "venture-fundraising"
+
+
+def load(path: Path):
+    spec = importlib.util.spec_from_file_location(path.stem, path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[path.stem] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+ms = load(MI / "scripts" / "market_size.py")
+ar = load(MI / "scripts" / "app_reviews.py")
+fm = load(VF / "scripts" / "financial_model.py")
+pl = load(VF / "scripts" / "pipeline.py")
+sd = load(VF / "scripts" / "sec_form_d.py")
+
+
+def run(script: Path, *args: str, cwd: Path | None = None, env: dict | None = None):
+    return subprocess.run([sys.executable, str(script), *args], capture_output=True, text=True, cwd=cwd,
+                          env={**os.environ, **(env or {})}, timeout=60)
+
+
+class MarketSize(unittest.TestCase):
+    def setUp(self):
+        self.inputs = json.loads((MI / "templates" / "market-size-inputs.example.json").read_text())
+
+    def test_example_is_valid(self):
+        self.assertEqual(ms.validate(self.inputs), [])
+
+    def test_math(self):
+        r = ms.compute({"accounts": 1000, "share_with_problem": 0.5, "annual_price": 100,
+                        "serviceable_share": 0.4, "obtainable_share": 0.1})
+        self.assertAlmostEqual(r["TAM"], 50000)
+        self.assertAlmostEqual(r["SAM"], 20000)
+        self.assertAlmostEqual(r["SOM"], 2000)
+
+    def test_low_le_base_le_high(self):
+        lo, base, hi = (ms.scenario(self.inputs, k)["SOM"] for k in ("low", "base", "high"))
+        self.assertLessEqual(lo, base)
+        self.assertLessEqual(base, hi)
+
+    def test_rejects_bad_inputs(self):
+        bad = json.loads(json.dumps(self.inputs))
+        bad["serviceable_share"].update(low=0.2, base=1.5, high=2)
+        bad["accounts"]["class"] = "Vibes"
+        bad["annual_price"].update({"class": "External source", "source": ""})
+        errs = " | ".join(ms.validate(bad))
+        self.assertIn("serviceable_share", errs)
+        self.assertIn("accounts: class", errs)
+        self.assertIn("annual_price: a sourced input needs its source", errs)
+
+    def test_cli(self):
+        p = run(MI / "scripts" / "market_size.py", str(MI / "templates" / "market-size-inputs.example.json"))
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("SOM", p.stdout)
+
+
+class FinancialModel(unittest.TestCase):
+    def setUp(self):
+        self.a = json.loads((VF / "templates" / "model-assumptions.example.json").read_text())
+
+    def test_example_valid_and_reconciles(self):
+        self.assertEqual(fm.validate(self.a), [])
+        rows = fm.run(self.a, {"growth_factor": 1, "churn_factor": 1})
+        self.assertEqual(len(rows), 36)
+        self.assertEqual(fm.checks(self.a, rows), [])
+
+    def test_metrics(self):
+        a = dict(self.a, price_per_customer_month=100, gross_margin=0.8, monthly_churn=0.04, cac=400)
+        m = fm.metrics(a, fm.run(a, {"growth_factor": 1, "churn_factor": 1}))
+        self.assertAlmostEqual(m["ltv"], 2000)
+        self.assertAlmostEqual(m["ltv_cac"], 5)
+        self.assertAlmostEqual(m["payback_months"], 5)
+
+    def test_downside_not_better_than_upside(self):
+        down = fm.metrics(self.a, fm.run(self.a, {"growth_factor": 0.6, "churn_factor": 1.5}))
+        up = fm.metrics(self.a, fm.run(self.a, {"growth_factor": 1.4, "churn_factor": 0.75}))
+        self.assertLess(down["arr_m36"], up["arr_m36"])
+        self.assertLess(down["min_cash"], up["min_cash"])
+
+    def test_missing_key_rejected(self):
+        a = dict(self.a)
+        a.pop("cac")
+        self.assertTrue(any("cac" in e for e in fm.validate(a)))
+
+    def test_cli_writes_outputs(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = run(VF / "scripts" / "financial_model.py",
+                    str(VF / "templates" / "model-assumptions.example.json"), "--out", d)
+            self.assertEqual(p.returncode, 0, p.stderr)
+            names = sorted(x.name for x in Path(d).iterdir())
+            self.assertIn("summary.md", names)
+            self.assertIn("model-base.csv", names)
+
+
+def inv(i, **kw):
+    row = {c: "" for c in pl.COLUMNS}
+    row.update(id=str(i), name=f"Investor {i}", email=f"i{i}@example.com",
+               source_url="https://example.com/fit", status="new")
+    row.update(kw)
+    return row
+
+
+class Pipeline(unittest.TestCase):
+    DAY = "2026-12-11"
+
+    def test_check_flags_missing_source_and_bad_status(self):
+        rows = [inv(1, source_url=""), inv(2, status="spammed"), inv(2)]
+        probs = " | ".join(pl.check(rows))
+        self.assertIn("no source link", probs)
+        self.assertIn("unknown status", probs)
+        self.assertIn("duplicate id", probs)
+
+    def test_daily_limit_counts_sent_today(self):
+        rows = [inv(i) for i in range(1, 31)] + [inv(100 + i, status="sent", first_sent=self.DAY) for i in range(5)]
+        self.assertEqual(len(pl.next_batch(rows, 20, self.DAY)), 15)
+
+    def test_warm_intros_first_and_unsourced_skipped(self):
+        rows = [inv(1), inv(2, warm_intro="yes"), inv(3, source_url=""), inv(4, email="")]
+        ids = [r["id"] for r in pl.next_batch(rows, 20, self.DAY)]
+        self.assertEqual(ids, ["2", "1"])
+
+    def test_closed_never_returned(self):
+        rows = [inv(1, status="opted_out"), inv(2, status="bounced"), inv(3, status="passed")]
+        self.assertEqual(pl.next_batch(rows, 20, self.DAY), [])
+        self.assertEqual(pl.followups_due(rows, 6, self.DAY), [])
+
+    def test_followups_gap_and_cap(self):
+        rows = [inv(1, status="sent", first_sent="2026-12-01", last_sent="2026-12-01"),
+                inv(2, status="sent", first_sent="2026-12-09", last_sent="2026-12-09"),
+                inv(3, status="sent", first_sent="2026-11-01", last_sent="2026-11-20", followups="2"),
+                inv(4, status="sent", first_sent="2026-12-01", replied="yes")]
+        self.assertEqual([r["id"] for r in pl.followups_due(rows, 6, self.DAY)], ["1"])
+        with self.assertRaises(SystemExit):
+            pl.mark(rows, "3", "followup", self.DAY)
+
+    def test_mark_sent_and_reply(self):
+        rows = [inv(1)]
+        pl.mark(rows, "1", "sent", self.DAY)
+        self.assertEqual((rows[0]["status"], rows[0]["first_sent"]), ("sent", self.DAY))
+        pl.mark(rows, "1", "meeting", self.DAY)
+        self.assertEqual(rows[0]["replied"], "yes")
+        with self.assertRaises(SystemExit):
+            pl.mark(rows, "1", "nonsense", self.DAY)
+
+    def test_template_header_matches(self):
+        with (VF / "templates" / "investor-list.csv").open(newline="") as f:
+            self.assertEqual(next(csv.reader(f)), pl.COLUMNS)
+
+
+class AppReviews(unittest.TestCase):
+    def test_parse_rss_skips_app_entry(self):
+        payload = {"feed": {"entry": [
+            {"title": {"label": "The app"}},
+            {"im:rating": {"label": "1"}, "title": {"label": "Crashes"}, "content": {"label": "Crashes on login"},
+             "updated": {"label": "2026-12-01T10:00:00-07:00"}, "im:version": {"label": "2.1"}}]}}
+        rows = ar.parse_rss(payload)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual((rows[0]["rating"], rows[0]["date"]), (1, "2026-12-01"))
+
+    def test_parse_store_page(self):
+        data = {"data": [{"data": {"shelf": {"$kind": "Ratings", "ratingCounts": [50, 10, 5, 3, 7],
+                                             "ratingAverage": 4.2},
+                                   "items": [{"review": {"$kind": "Review", "id": "1", "rating": 2, "title": "Slow",
+                                                         "contents": "Sync is slow", "reviewerName": "x",
+                                                         "date": "2026-11-30T00:00:00Z"}},
+                                             {"review": {"$kind": "Review", "id": "1", "rating": 2, "title": "Slow",
+                                                         "contents": "Sync is slow", "reviewerName": "x",
+                                                         "date": "2026-11-30T00:00:00Z"}}]}}]}
+        html = ('<html><script type="application/json" id="serialized-server-data">'
+                + json.dumps(data) + "</script></html>")
+        counts, reviews = ar.parse_store_page(html)
+        self.assertEqual(counts, [50, 10, 5, 3, 7])
+        self.assertEqual(len(reviews), 1)
+        self.assertNotIn("reviewerName", reviews[0])
+        self.assertEqual(ar.parse_store_page("<html></html>"), (None, []))
+
+    def test_phrases_counted_once_per_review(self):
+        texts = ["sync keeps failing, sync keeps failing", "sync keeps failing again", "love it"]
+        top = dict(ar.phrases(texts))
+        self.assertEqual(top.get("keeps failing"), 2)
+
+    def test_csv_mode_offline(self):
+        with tempfile.TemporaryDirectory() as d:
+            src = Path(d) / "in.csv"
+            src.write_text("rating,title,text,date\n1,Bad,export keeps crashing,2026-12-01\n"
+                           "2,Meh,export keeps crashing sometimes,2026-12-02\n5,Great,works,2026-12-03\n"
+                           "x,skip,not a rating,\n", encoding="utf-8")
+            out = Path(d) / "out"
+            p = run(MI / "scripts" / "app_reviews.py", "--from-csv", str(src), "--out", str(out))
+            self.assertEqual(p.returncode, 0, p.stderr)
+            summary = (out / "summary.md").read_text()
+            self.assertIn("keeps crashing", summary)
+            self.assertIn("Claim", summary)
+
+
+class FormD(unittest.TestCase):
+    def test_hit_summary(self):
+        hit = {"_source": {"ciks": ["0001234567"], "display_names": ["Example Seed Fund I, L.P.  (CIK 0001234567)"],
+                           "adsh": "0001234567-26-000001", "form": "D", "file_date": "2026-12-01",
+                           "biz_locations": ["Austin, TX"]}}
+        s = sd.hit_summary(hit)
+        self.assertEqual(s["name"], "Example Seed Fund I, L.P.")
+        self.assertEqual(s["cik"], "1234567")
+        self.assertTrue(s["filing_url"].endswith("/1234567/000123456726000001/primary_doc.xml"))
+
+    def test_parse_form_d(self):
+        row = sd.parse_form_d((FIX / "form_d.xml").read_bytes())
+        self.assertEqual(row["entity"], "Example Seed Fund I, L.P.")
+        self.assertEqual(row["fund_type"], "Venture Capital Fund")
+        self.assertEqual(row["total_offering"], "25000000")
+        self.assertEqual(row["investors_so_far"], "31")
+        self.assertIn("Alex Example (Executive Officer, Promoter)", row["related_persons"])
+        self.assertTrue(sd.is_fund(row))
+
+    def test_user_agent_required(self):
+        with tempfile.TemporaryDirectory() as d:
+            cfg = Path(d) / "config.json"
+            old = os.environ.pop("SEC_USER_AGENT", None)
+            try:
+                with self.assertRaises(SystemExit):
+                    sd.user_agent(None, cfg)
+                with self.assertRaises(SystemExit):
+                    sd.user_agent("just a name", cfg)
+                cfg.write_text(json.dumps({"sec_user_agent": "Test Person test@example.com"}))
+                self.assertIn("@", sd.user_agent(None, cfg))
+            finally:
+                if old is not None:
+                    os.environ["SEC_USER_AGENT"] = old
+
+
+if __name__ == "__main__":
+    unittest.main()
