@@ -84,6 +84,10 @@ A recommendation always includes what would change it and the next action with a
 
 When the founder needs a plan (for themselves, a lender, a programme or investors), use `templates/business-plan.md`: the one-page version first, the full plan only if a reader needs it. Pull numbers from `founder/model/` and `founder/research/` rather than retyping them, keep each claim's evidence class, and save it to `founder/plan/`. A plan states what is unproven and how it will be tested; it is not a forecast dressed as fact.
 
+### Founder dashboard
+
+For a board pack, an investor meeting or a monthly review, run `python3 scripts/founder_report.py` from the founder's project folder. It reads `founder/` and writes `founder/dashboard.html`, skipping sections with no data, labelling each figure's evidence class. Point out the two or three things on it that matter for the decision at hand; the page is support, not the recommendation.
+
 ## Output
 
 Lead with the recommendation and the main reason. Then, as the stakes require:
@@ -118,3 +122,4 @@ Use a table when comparing options or products. Keep a quick answer short.
 - `references/operating-contract.md`, `references/glossary.md`, `references/skill-map.md`, `references/company-context-template.md`: shared by all seven skills.
 - `templates/decision-memo.md`: written decision record.
 - `templates/business-plan.md`: one-page and full business plan.
+- `scripts/founder_report.py`: one printable HTML dashboard (runway, ARR, market size and sensitivity, competitor weakness map, round size, investor pipeline) from whatever is in `founder/`. Python 3, standard library only.

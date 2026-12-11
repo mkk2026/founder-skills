@@ -31,7 +31,7 @@ Never invent or inflate traction, customers, revenue, partnerships, investor int
 
 1. What is the constraint capital would remove, and what milestone would the money reach?
 2. Compare paths: revenue, bootstrapping, grants and non-dilutive programmes, angels, accelerators, venture capital, strategic partners. Match to the venture's market size, capital intensity, growth profile, geography and the founder's goals (`references/fundraising-guide.md`).
-3. Model runway and dilution under each path; state the cost of raising too early or too much.
+3. Model runway and dilution under each path; state the cost of raising too early or too much. With a model in place, `python3 scripts/raise_plan.py founder/model/assumptions.json --out founder/raise/raise-plan` sizes the round for 18 and 24 months of runway plus a buffer in each scenario, shows what the company looks like when the money runs out, and the dilution at several pre-money valuations. Recommend a range tied to the next proof point, not the largest number.
 4. Recommend a path, or not raising, and the evidence that would change it.
 
 ### Readiness assessment (round or accelerator)
@@ -92,5 +92,5 @@ Lead with the verdict or recommendation. Then the claim audit summary, the evide
 - `references/fundraising-guide.md`: funding paths, readiness by stage, investor research, dilution basics, diligence, how much to raise, founder equity ground rules.
 - `references/raise-execution.md`: the raise step by step, from decision to monthly updates, with outreach rules.
 - `templates/readiness-assessment.md`, `templates/deck-review.md`, `templates/pitch-deck.md`, `templates/pitch-qa.md`, `templates/outreach-emails.md`, `templates/investor-list.csv`, `templates/model-assumptions.example.json`, `templates/term-sheet-review.md`, `templates/data-room-index.md`, `templates/investor-update.md`.
-- Scripts (Python 3, standard library only): `scripts/financial_model.py`, `scripts/pipeline.py`, `scripts/sec_form_d.py`. Run them from the founder's project folder; outputs go under `founder/` (contract §8).
+- Scripts (Python 3, standard library only): `scripts/financial_model.py`, `scripts/raise_plan.py`, `scripts/pipeline.py`, `scripts/sec_form_d.py`. Run them from the founder's project folder; outputs go under `founder/` (contract §8).
 - Shared: `references/operating-contract.md`, `references/glossary.md`, `references/skill-map.md`, `references/company-context-template.md`.

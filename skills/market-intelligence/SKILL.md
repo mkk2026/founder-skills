@@ -43,6 +43,10 @@ Hand off: talking to customers (`product-discovery`), our positioning and messag
 5. Open the links and read the threads before naming a pain. Posts and reviews are Claims from self-selected people, not Customer evidence; under 30 is a hint, not a pattern.
 6. Turn the strongest pains into interview questions for `product-discovery`, not into conclusions.
 
+### Competitor weakness map
+
+To compare rivals, run `python3 scripts/weakness_map.py --competitor "<Name>=<search words>"` for three to five competitors (or `--folder Name=<community_pain output>`). It writes a colour-coded competitor-by-pain table (`weakness-map.html`, `.md`, `.csv`, `.json` in `founder/research/weakness-map/`), rated per 100 posts so popular products do not look worse just for being discussed, and names at most three soft spots (one rival far worse than the rest: their unhappy users are a first segment) and three shared pains (a market-wide opening). Present the openings as hypotheses with the posts behind them, never as findings.
+
 ### Market sizing
 
 Use `references/research-methods.md`. To compute it, fill `founder/research/market-size.json` from `templates/market-size-inputs.example.json` (low, base and high for each input, each with its class and source) and run `python3 scripts/market_size.py founder/research/market-size.json`. It checks the inputs and prints TAM, SAM and SOM for each case with a sensitivity table. Build bottom-up first (number of reachable buyers × realistic price × adoption), use top-down only as a cross-check, show every formula and input with its class, give a range rather than a point, and run a sensitivity check on the two inputs that move the result most. Use `templates/market-sizing.md`.
@@ -70,5 +74,5 @@ Lead with the answer to the decision question and your confidence. Then the evid
 
 - `references/research-methods.md`: source grading, sizing methods, segmentation, trend analysis, sources of advantage, first-segment sizing.
 - `templates/competitor-profile.md`, `templates/market-sizing.md`, `templates/market-size-inputs.example.json`.
-- Scripts (Python 3, standard library only): `scripts/community_pain.py`, `scripts/app_reviews.py`, `scripts/market_size.py`. Outputs go under `founder/research/` (contract §8).
+- Scripts (Python 3, standard library only): `scripts/community_pain.py`, `scripts/weakness_map.py`, `scripts/app_reviews.py`, `scripts/market_size.py`. Outputs go under `founder/research/` (contract §8).
 - Shared: `references/operating-contract.md`, `references/glossary.md`, `references/skill-map.md`, `references/company-context-template.md`.

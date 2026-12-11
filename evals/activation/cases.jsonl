@@ -49,3 +49,6 @@
 {"id": "mi-app-reviews", "expect": "market-intelligence", "prompt": "Pull the one and two star App Store reviews for the three biggest habit-tracker apps and tell me what users complain about most."}
 {"id": "fs-business-plan", "expect": "founders-strategy", "prompt": "I need a one-page business plan for my bakery delivery startup to show a small-business lender."}
 {"id": "mi-community-pain", "expect": "market-intelligence", "prompt": "Search Hacker News, Reddit and GitHub issues for what developers complain about in the big error-monitoring tools, and show me the strongest posts."}
+{"id": "mi-weakness-map", "expect": "market-intelligence", "prompt": "Compare Asana, Monday and ClickUp side by side: where does each one fail its users, and where is there an opening for us?"}
+{"id": "vf-raise-size", "expect": "venture-fundraising", "prompt": "How much should we raise in our seed round to get 18 to 24 months of runway, and how much dilution would that mean at a 5 million pre-money?"}
+{"id": "fs-dashboard", "expect": "founders-strategy", "prompt": "Put our runway, market size, competitor gaps and investor pipeline into one dashboard I can show my board on Monday."}

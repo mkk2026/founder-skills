@@ -48,6 +48,7 @@ What to build, for whom, and how to tell whether it works.
 Sourced market and competitor research. Every claim is labelled sourced, estimated or assumed, with dates.
 - Competitor profiles and competitive assessments.
 - Complaint mining: `scripts/community_pain.py` searches Hacker News, Stack Overflow, GitHub issues, Reddit (with your free API app) and dev.to for what people complain about, flags switching, price, missing-feature and workaround posts, and links the strongest ones. Review sites (G2, Capterra) via your CSV. `scripts/app_reviews.py` does the same for App Store apps.
+- Competitor weakness map: `scripts/weakness_map.py` puts 3–5 rivals side by side, competitor × pain, colour-coded per 100 posts, and names the soft spots (one rival far worse than the rest) and shared pains (a market-wide opening).
 - Market sizing (TAM, SAM, SOM): `scripts/market_size.py` computes low / base / high from labelled inputs, with a sensitivity table.
 - Segments, industry structure, regulation, market-entry timing.
 
@@ -57,13 +58,18 @@ Sourced market and competitor research. Every claim is labelled sourced, estimat
 Whether and how to raise. Never invents traction or investor interest.
 - Bootstrapping vs revenue vs grants vs angels vs accelerators vs VC.
 - Readiness assessments, investor and programme research (`scripts/sec_form_d.py` lists recent US Form D filings by funds or companies).
+- How much to raise: `scripts/raise_plan.py` sizes the round from your model for 18 and 24 months of runway plus a buffer, shows the company when the money runs out, and the dilution at several valuations.
 - 36-month financial model with downside / base / upside, runway, LTV/CAC and payback (`scripts/financial_model.py`); it refuses to finish if the cash does not reconcile.
 - Investor outreach with guard rails (`scripts/pipeline.py`): sourced reason for every investor, warm intros first, 20 a day, two follow-ups at most, stop on opt-out. It drafts; you send.
 - Ten-slide deck template, pitch Q&A practice, term-sheet review, data-room index, monthly investor updates, dilution and cap tables.
 
 > "Am I ready to apply to an accelerator next month?"
 
-The tools are Python 3 standard library only and write into a `founder/` folder in your project (keep it out of public repositories). The coordinator also writes one-page and full business plans (`founders-strategy/templates/business-plan.md`).
+The tools are Python 3 standard library only and write into a `founder/` folder in your project (keep it out of public repositories). The coordinator also writes one-page and full business plans (`founders-strategy/templates/business-plan.md`) and draws everything in `founder/` as one printable dashboard (`founders-strategy/scripts/founder_report.py`): runway and ARR by scenario, market size and what moves it, the weakness map, the round size and the investor pipeline.
+
+<p align="center"><img src="docs/images/dashboard.png" alt="Founder dashboard: KPI tiles and a cash runway chart by scenario" width="760"></p>
+<p align="center"><img src="docs/images/weakness-map.png" alt="Competitor weakness map: competitors by pain type, colour-coded, with openings" width="760"></p>
+<p align="center"><sub>Both images use the example files and made-up posts, not real companies.</sub></p>
 
 ### `go-to-market`
 How to reach, win, keep and grow customers, especially on a small budget.
@@ -131,7 +137,7 @@ Only what is listed as tested has been run. Everything else is a documented expe
 
 Tested on 2026-12-10, one run per prompt. Counts combine a first run with a rerun of missed prompts after their skill descriptions were sharpened. Scenario grades are a first pass by an AI reviewer and still need a human check. Install and uninstall were tested in a throwaway home folder on macOS.
 
-The Python tools pass 30 offline tests and were run live on macOS on 2026-12-11: App Store reviews, community complaints (Hacker News, Stack Overflow, GitHub), the financial model and market sizing. Not yet run live: SEC Form D search (needs your contact details as the SEC requires), Reddit (needs your own free Reddit API app) and dev.to. The 7 activation prompts added for the tools have not been run.
+The Python tools pass 37 offline tests and were run live on macOS on 2026-12-11: App Store reviews, community complaints (Hacker News, Stack Overflow, GitHub), the competitor weakness map, the financial model, the raise planner, market sizing and the dashboard. Not yet run live: SEC Form D search (needs your contact details as the SEC requires), Reddit (needs your own free Reddit API app) and dev.to. The 10 activation prompts added for the tools have not been run.
 
 ## Company context
 

@@ -12,11 +12,11 @@ python3 -m unittest discover -s tests    # validator, installer, runner and skil
 
 `validate.py` checks: shared-copy drift; frontmatter (`name` and `description` only); no vendor product names or slash commands in skill files (except `references/agent-notes/`); every `references/` or `templates/` path a skill mentions exists; each `SKILL.md` body at most 200 lines; no stale shared copies; no credential-shaped strings outside `tests/`; no term from your private list `context-packs/private/private-terms.txt` (one per line, git-ignored); at least one scenario and two positive activation cases per skill.
 
-`tests/test_tools.py` checks the Python tools inside the skills (`skills/*/scripts/`) with offline fixtures: market-size maths and input checks, the financial model's reconciliation and metrics, the outreach pipeline's limits, review and community-post parsing, and Form D parsing. No network calls.
+`tests/test_tools.py` checks the Python tools inside the skills (`skills/*/scripts/`) with offline fixtures: market-size maths and input checks, the financial model's reconciliation and metrics, the outreach pipeline's limits, review and community-post parsing, Form D parsing, the weakness map's openings, the raise planner's gap maths and the dashboard. No network calls.
 
 ## 2. Activation (does the right skill load?)
 
-`evals/activation/cases.jsonl`: 51 prompts, 43 that should load a named skill and 8 that should load none. The 7 prompts added on 2026-12-11 for the new tools have not been run yet.
+`evals/activation/cases.jsonl`: 54 prompts, 46 that should load a named skill and 8 that should load none. The 10 prompts added on 2026-12-11 for the new tools have not been run yet.
 
 ```bash
 python3 scripts/run-activation.py --dry-run

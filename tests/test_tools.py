@@ -28,9 +28,13 @@ def load(path: Path):
 ms = load(MI / "scripts" / "market_size.py")
 ar = load(MI / "scripts" / "app_reviews.py")
 cp = load(MI / "scripts" / "community_pain.py")
+wm = load(MI / "scripts" / "weakness_map.py")
 fm = load(VF / "scripts" / "financial_model.py")
 pl = load(VF / "scripts" / "pipeline.py")
 sd = load(VF / "scripts" / "sec_form_d.py")
+rp = load(VF / "scripts" / "raise_plan.py")
+FS = ROOT / "skills" / "founders-strategy"
+fr = load(FS / "scripts" / "founder_report.py")
 
 
 def run(script: Path, *args: str, cwd: Path | None = None, env: dict | None = None):
@@ -272,6 +276,104 @@ class CommunityPain(unittest.TestCase):
         p = run(MI / "scripts" / "community_pain.py", "--query", "x", "--sources", "hn,twitter")
         self.assertNotEqual(p.returncode, 0)
         self.assertIn("twitter", p.stderr)
+
+
+def posts_folder(root: Path, name: str, signal_rows: list[str]) -> Path:
+    d = root / name
+    d.mkdir(parents=True)
+    with (d / "posts.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(cp.COLUMNS)
+        for i, sig in enumerate(signal_rows):
+            w.writerow(["hn", "2026-11-01", f"t{i}", "x", f"https://e.com/{name}/{i}", 1, sig])
+    return d
+
+
+class WeaknessMap(unittest.TestCase):
+    def test_rates_and_openings(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            a = posts_folder(root, "a", ["price; missing feature"] * 40 + ["missing feature"] * 20 + [""] * 40)
+            b = posts_folder(root, "b", ["missing feature"] * 50 + [""] * 50)
+            c = posts_folder(root, "c", ["missing feature; reliability"] * 30 + [""] * 70)
+            table = wm.build({"A": wm.load_posts(a), "B": wm.load_posts(b), "C": wm.load_posts(c)})
+            self.assertAlmostEqual(table["A"]["rate"]["price"], 40.0)
+            opens = wm.openings(table)
+            kinds = {(o["type"], o["signal"]) for o in opens}
+            self.assertIn(("soft spot", "price"), kinds)
+            self.assertIn(("soft spot", "reliability"), kinds)
+            self.assertIn(("shared pain", "missing feature"), kinds)
+            self.assertLessEqual(len(opens), 6)
+
+    def test_cli_needs_two_and_writes_html(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            a = posts_folder(root, "a", ["price"] * 10)
+            b = posts_folder(root, "b", [""] * 10)
+            self.assertNotEqual(run(MI / "scripts" / "weakness_map.py", "--folder", f"A={a}").returncode, 0)
+            out = root / "out"
+            p = run(MI / "scripts" / "weakness_map.py", "--folder", f"A={a}", "--folder", f"B={b}", "--out", str(out))
+            self.assertEqual(p.returncode, 0, p.stderr)
+            self.assertIn("<table>", (out / "weakness-map.html").read_text())
+            self.assertIn("Thin evidence", (out / "weakness-map.md").read_text())
+
+
+class RaisePlan(unittest.TestCase):
+    def setUp(self):
+        self.a = json.loads((VF / "templates" / "model-assumptions.example.json").read_text())
+
+    def test_raise_closes_the_gap(self):
+        r = rp.need(self.a, {"growth_factor": 1, "churn_factor": 1}, 3, 18, 0.0)
+        funded = dict(self.a, funding=[{"month": 3, "amount": r["gap"] + 1}])
+        rows = fm.run(funded, {"growth_factor": 1, "churn_factor": 1}, months=36)
+        self.assertGreaterEqual(min(x["cash_end"] for x in rows[:21]), 0)
+        self.assertEqual(rp.need(self.a, {}, 3, 18, 0.2)["raise"], r["gap"] * 1.2)
+
+    def test_downside_needs_more_and_dilution(self):
+        p = rp.plan(self.a, 3, [18, 24], 0.2, [4_000_000], 50_000)
+        self.assertGreaterEqual(p["results"]["downside"][0]["raise"], p["results"]["base"][0]["raise"])
+        self.assertLessEqual(p["options"][0]["raise"], p["options"][1]["raise"])
+        self.assertAlmostEqual(rp.dilution(1_000_000, 4_000_000), 0.2)
+        self.assertEqual(p["options"][0]["raise"] % 50_000, 0)
+
+    def test_cli_writes_json(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "raise-plan"
+            p = run(VF / "scripts" / "raise_plan.py", str(VF / "templates" / "model-assumptions.example.json"), "--out", str(out))
+            self.assertEqual(p.returncode, 0, p.stderr)
+            self.assertIn("options", json.loads(out.with_suffix(".json").read_text()))
+
+
+class FounderReport(unittest.TestCase):
+    def test_empty_workspace_still_renders(self):
+        with tempfile.TemporaryDirectory() as d:
+            ws = Path(d) / "founder"
+            ws.mkdir()
+            page, shown = fr.build(ws, None)
+            self.assertEqual(shown, [])
+            self.assertIn("Nothing to show yet", page)
+
+    def test_full_workspace(self):
+        with tempfile.TemporaryDirectory() as d:
+            ws = Path(d) / "founder"
+            (ws / "research").mkdir(parents=True)
+            (ws / "raise").mkdir()
+            assumptions = VF / "templates" / "model-assumptions.example.json"
+            self.assertEqual(run(VF / "scripts" / "financial_model.py", str(assumptions), "--out", str(ws / "model")).returncode, 0)
+            (ws / "research" / "market-size.json").write_text((MI / "templates" / "market-size-inputs.example.json").read_text())
+            run(VF / "scripts" / "raise_plan.py", str(assumptions), "--out", str(ws / "raise" / "raise-plan"))
+            pl.save(ws / "raise" / "investors.csv", [inv(1, status="meeting", replied="yes"), inv(2)])
+            a = posts_folder(Path(d), "a", ["price"] * 5)
+            b = posts_folder(Path(d), "b", [""] * 5)
+            run(MI / "scripts" / "weakness_map.py", "--folder", f"A={a}", "--folder", f"B={b}",
+                "--out", str(ws / "research" / "weakness-map"))
+            p = run(FS / "scripts" / "founder_report.py", "--workspace", str(ws), "--title", "Test <Co>")
+            self.assertEqual(p.returncode, 0, p.stderr)
+            page = (ws / "dashboard.html").read_text()
+            for part in ("How long the cash lasts", "What moves the obtainable market most", "Where rivals fail",
+                         "How much to raise", "Pipeline", "Test &lt;Co&gt;"):
+                self.assertIn(part, page)
+            self.assertEqual(page.count("<svg"), page.count("</svg>"))
 
 
 class FormD(unittest.TestCase):

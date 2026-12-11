@@ -8,8 +8,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: `doc
 - Shared `founder/` workspace (operating contract v1.2, §8): every skill reads and writes the same files.
 - `market-intelligence`: `scripts/community_pain.py` (complaints from Hacker News, Stack Overflow, GitHub issues, Reddit via the official API, dev.to, or a CSV; pain signals, phrases, strongest posts with links), `scripts/app_reviews.py` (App Store search, ratings and reviews, or CSV import; recurring complaints) and `scripts/market_size.py` (TAM/SAM/SOM, low/base/high, sensitivity, input checks).
 - `venture-fundraising`: `scripts/financial_model.py` (36-month model, three scenarios, runway, LTV/CAC, payback, reconciliation checks), `scripts/pipeline.py` (investor list checks, daily batch limit, follow-up rules, status tracking), `scripts/sec_form_d.py` (SEC EDGAR Form D search; needs your name and email as the SEC user agent), `references/raise-execution.md`, and templates for the deck, pitch Q&A, outreach emails, investor list, term-sheet review, data room and investor updates.
-- `founders-strategy`: one-page and full business plan template.
-- 30 offline tests for the tools (`tests/test_tools.py`) and six new activation prompts.
+- `founders-strategy`: one-page and full business plan template, and `scripts/founder_report.py`, a printable HTML dashboard of everything in `founder/` (runway, ARR, market size and sensitivity, weakness map, round size, investor pipeline).
+- `market-intelligence/scripts/weakness_map.py`: competitor × pain heatmap with soft spots and shared pains.
+- `venture-fundraising/scripts/raise_plan.py`: round size by runway and scenario, milestones at the end of the runway, dilution by valuation.
+- 37 offline tests for the tools (`tests/test_tools.py`) and ten new activation prompts.
 
 ### Changed
 - `docs/INSTALL.md` status lines now match the tested results.
