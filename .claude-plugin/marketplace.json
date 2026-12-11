@@ -1,0 +1,12 @@
+{
+  "name": "founder-skills",
+  "description": "Founder Skills: seven agent skills for startup founders",
+  "owner": { "name": "mkk2026" },
+  "plugins": [
+    {
+      "name": "founder-skills",
+      "source": "./",
+      "description": "Strategy, engineering, discovery, market research, fundraising, go-to-market and operations skills for founders"
+    }
+  ]
+}

@@ -137,6 +137,19 @@ scripts/install.sh --dry-run
 
 <span class="c"># install for your user account (default: Claude Code and the shared .agents folder)</span>
 scripts/install.sh</pre>
+<h2>Or install as a plugin</h2>
+<p>The repository is also a plugin, so one command installs all seven skills and the agent can update them for you.</p>
+<pre><span class="c"># Claude Code (tested)</span>
+claude plugin marketplace add mkk2026/founder-skills
+claude plugin install founder-skills@founder-skills
+
+<span class="c"># Codex (tested)</span>
+codex plugin marketplace add mkk2026/founder-skills
+codex plugin add founder-skills@founder-skills
+
+<span class="c"># Gemini CLI (not tested yet)</span>
+gemini extensions install https://github.com/mkk2026/founder-skills</pre>
+<p class="muted">Use the plugin or the installer script, not both, or the agent sees every skill twice. As a plugin in Claude Code, skill names carry a prefix, such as <code>founder-skills:founders-strategy</code>.</p>
 <p>The installer checks the pack first and stops if anything is wrong. It never overwrites an existing folder unless you add <code>--force</code>, and then it backs up the old copy first.</p>
 
 <h2>Where each agent looks</h2>
@@ -439,6 +452,7 @@ scripts/install.sh</pre>
 <div class="section">
 <h1>14. Update, remove, troubleshoot</h1>
 <h2>Update</h2>
+<p>Plugin installs: <code>claude plugin marketplace update founder-skills</code> then <code>claude plugin update founder-skills@founder-skills</code>, or <code>codex plugin marketplace upgrade</code>. Script installs:</p>
 <pre>git pull
 python3 scripts/validate.py
 scripts/install.sh --force       <span class="c"># same --target and --scope as before</span></pre>

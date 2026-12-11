@@ -1,0 +1,10 @@
+{
+  "name": "founder-skills",
+  "displayName": "Founder Skills",
+  "version": "0.1.0",
+  "description": "Seven skills that help a startup founder decide, build and run a company: strategy, engineering, discovery, market research, fundraising, go-to-market and operations.",
+  "author": { "name": "mkk2026" },
+  "repository": "https://github.com/mkk2026/founder-skills",
+  "license": "Apache-2.0",
+  "keywords": ["startup", "founder", "strategy", "product-discovery", "fundraising", "go-to-market", "engineering"]
+}

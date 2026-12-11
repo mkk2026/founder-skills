@@ -90,6 +90,25 @@ scripts/install.sh --dry-run      # see what would be written
 scripts/install.sh                # install for your user account
 ```
 
+### Or install as a plugin
+
+The repository is also a plugin marketplace, so you can install all seven skills in one step and update them with the agent's own plugin commands.
+
+```bash
+# Claude Code
+claude plugin marketplace add mkk2026/founder-skills
+claude plugin install founder-skills@founder-skills
+
+# Codex
+codex plugin marketplace add mkk2026/founder-skills
+codex plugin add founder-skills@founder-skills
+
+# Gemini CLI (not tested yet)
+gemini extensions install https://github.com/mkk2026/founder-skills
+```
+
+As a plugin, skill names carry the plugin prefix in Claude Code, for example `founder-skills:founders-strategy`. Use either the plugin or `install.sh`, not both, or the agent sees every skill twice.
+
 Then ask in plain language, for example: "Which of my three products should I accelerate, pause or retire?" Full per-agent instructions, updating and removal: [docs/INSTALL.md](docs/INSTALL.md).
 
 **New here?** Read the illustrated [user guide (PDF)](docs/Founder-Skills-User-Guide.pdf): install, each skill with example prompts, safety rules and a quick-reference page.

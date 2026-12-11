@@ -1,0 +1,6 @@
+{
+  "name": "founder-skills",
+  "version": "0.1.0",
+  "description": "Seven skills that help a startup founder decide, build and run a company: strategy, engineering, discovery, market research, fundraising, go-to-market and operations.",
+  "skills": "./skills/"
+}

@@ -4,6 +4,20 @@ Requirements: `bash` (3.2 or later) and, for validation, `python3` (3.10 or late
 
 `scripts/install.sh` copies each `skills/<name>/` folder into an agent's skills folder and leaves a marker file, `.installed-by-founders-strategy-skill`, in each copy. It validates the pack first and stops if validation fails (`--skip-validate` overrides this). It never overwrites an existing folder unless you pass `--force`, and then it moves the old copy to a `skills-backups/` folder beside the skills folder first.
 
+## As a plugin (one step, updates through the agent)
+
+The repository root is a plugin for Claude Code, Codex and Gemini CLI, and a marketplace for the first two. It holds `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` (Claude Code), `.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json` (Codex), and `gemini-extension.json` (Gemini CLI). All of them use the same `skills/` folder.
+
+| Agent | Install | Update | Remove | Status |
+|---|---|---|---|---|
+| Claude Code | `claude plugin marketplace add mkk2026/founder-skills` then `claude plugin install founder-skills@founder-skills` | `claude plugin marketplace update founder-skills` then `claude plugin update founder-skills@founder-skills` | `claude plugin uninstall founder-skills` | **tested** 2.1.285: validates, installs, lists all 7 skills |
+| Codex | `codex plugin marketplace add mkk2026/founder-skills` then `codex plugin add founder-skills@founder-skills` | `codex plugin marketplace upgrade` | `codex plugin remove founder-skills@founder-skills` | **tested** 0.163: installs, all 7 skills in the plugin cache |
+| Gemini CLI | `gemini extensions install https://github.com/mkk2026/founder-skills` | `gemini extensions update founder-skills` | `gemini extensions uninstall founder-skills` | **untested** (documented) |
+
+Install tests ran from a local clone in a throwaway config folder; they check that the plugin installs and its skills are found, not how well the skills activate as a plugin. In Claude Code, plugin skills are namespaced (`founder-skills:founders-strategy`). Use the plugin or `install.sh`, not both.
+
+The private repository needs the user's git credentials to clone; once it is public, anyone can add it.
+
 ## Per agent
 
 Status uses three words: **tested** (run here, result saved under `evals/results/`), **documented** (the agent's own documentation says so, not run here), **untested**.

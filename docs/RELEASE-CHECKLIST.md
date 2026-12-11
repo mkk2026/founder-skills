@@ -68,3 +68,8 @@ gh release create v0.1.0 --repo OWNER/REPO --title "v0.1.0" --notes-file CHANGEL
 
 - Before step 5: `gh repo delete OWNER/REPO` removes the private repository (also needs approval).
 - After step 5: anything public may already be copied. Revert with a new commit and rotate anything sensitive; deleting the repository does not recall clones.
+
+## Plugin manifests
+
+- Set the same version as `VERSION` in `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` and `gemini-extension.json`. Plugin users only receive an update when this version changes.
+- Run `claude plugin validate .` and confirm it passes.

@@ -1,0 +1,12 @@
+{
+  "name": "founder-skills",
+  "interface": { "displayName": "Founder Skills" },
+  "plugins": [
+    {
+      "name": "founder-skills",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}
