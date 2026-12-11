@@ -29,42 +29,77 @@ import json
 import sys
 from pathlib import Path
 
-# Categorical slots 1-3 (validated together for any pairing), assigned by entity, never by rank.
-SCENARIO = {"downside": "var(--s2)", "base": "var(--s1)", "upside": "var(--s3)"}
 FUNNEL = ["new", "drafted", "approved", "sent", "replied", "meeting", "invested"]
 FIELDS = ("accounts", "share_with_problem", "annual_price", "serviceable_share", "obtainable_share")
+# Validated categorical slots 1-3 (light and dark steps), assigned by scenario, never by rank.
+SCENARIO = {"downside": "var(--s2)", "base": "var(--s1)", "upside": "var(--s3)"}
+STATUS = {"good": ("●", "On track"), "watch": ("▲", "Watch"), "risk": ("■", "Risk"), "info": ("◆", "Note")}
 
 CSS = """
-.viz-root{color-scheme:light;--surface-0:#faf7f2;--surface-1:#ffffff;--ink:#1f1d1a;--ink-2:#5e584f;--ink-3:#8a8276;
---rule:#e7e1d7;--s1:#257de0;--s2:#f47230;--s3:#00b894;--heat-lo:#faf7f2;--heat-hi:#c0392b;--accent:#c0392b}
-@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--surface-0:#141311;
---surface-1:#1d1b19;--ink:#efebe4;--ink-2:#b4ada2;--ink-3:#8a8276;--rule:#34302b;--s1:#338ced;--s2:#e76624;--s3:#00a888;--accent:#eb6263}}
-*{box-sizing:border-box}body{margin:0;background:var(--surface-0)}
-.viz-root{font:15px/1.55 -apple-system,"Inter","Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--surface-0);
-max-width:1080px;margin:0 auto;padding:56px 32px 80px}
-h1{font:600 36px/1.15 Georgia,"Iowan Old Style","Times New Roman",serif;letter-spacing:-.01em;margin:0}
-h2{font:600 22px/1.25 Georgia,"Iowan Old Style",serif;margin:0 0 4px}
-.kicker{text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--accent);font-weight:600;margin-bottom:10px}
-.lede{color:var(--ink-2);max-width:720px;margin:12px 0 0}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:36px 0 8px}
-.tile{background:var(--surface-1);border:1px solid var(--rule);border-radius:14px;padding:18px 20px}
-.tile .v{font:600 30px/1.1 Georgia,serif;font-variant-numeric:tabular-nums}.tile .l{color:var(--ink-2);font-size:13px;margin-top:6px}
-.tile .c{color:var(--ink-3);font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-top:8px}
-section{background:var(--surface-1);border:1px solid var(--rule);border-radius:18px;padding:28px 30px;margin-top:22px;break-inside:avoid}
-.sub{color:var(--ink-2);font-size:14px;margin:0 0 18px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}@media (max-width:820px){.grid2{grid-template-columns:1fr}}
-svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink-2);font-size:12px}
-svg .axis{stroke:var(--rule);stroke-width:1}svg .zero{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:3 3}
-svg .lbl{font-weight:600}svg .hit{fill:transparent}svg .hit:hover{fill:var(--ink);fill-opacity:.06}
-.legend{display:flex;gap:18px;font-size:13px;color:var(--ink-2);margin:6px 0 4px}.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
-details{margin-top:14px;font-size:13px}summary{cursor:pointer;color:var(--ink-2)}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin-top:10px}
-th,td{padding:7px 10px;border-bottom:1px solid var(--rule);text-align:right}th:first-child,td:first-child{text-align:left}
-th{color:var(--ink-2);font-weight:600}
-table.heat{border-collapse:separate;border-spacing:4px}table.heat td{border:0;border-radius:8px;text-align:center;font-weight:600;padding:11px 8px}
-table.heat th{border:0;text-align:center}table.heat tbody th{text-align:left;font-weight:500}
-.openings li{margin:6px 0}.note{color:var(--ink-3);font-size:12px;margin-top:40px}
-@media print{.viz-root{padding:0}section{break-inside:avoid}details{display:none}}
+:root{--page:#f3f5f8;--paper:#ffffff;--ink:#18202b;--ink-2:#4d5866;--ink-3:#8792a1;--rule:#e2e6ec;
+--s1:#257de0;--s2:#f47230;--s3:#00b894;--good:#0b8a4f;--watch:#a86400;--risk:#c4362f;--info:#4d5866;
+--hero:#18202b;--hero-2:#222c3a;--hero-ink:#f2f5f9;--hero-ink-2:#a9b4c3;--hero-rule:#334052;
+--display:"Avenir Next","Avenir","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+--text:-apple-system,"Segoe UI",system-ui,Roboto,sans-serif}
+.dark{--s1:#338ced;--s2:#e76624;--s3:#00a888}
+*{box-sizing:border-box}html{background:var(--page)}body{margin:0;color:var(--ink);font:15px/1.6 var(--text)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 40px}
+.hero{background:var(--hero);color:var(--hero-ink);padding:44px 0 34px}
+.hero .meta{display:flex;justify-content:space-between;color:var(--hero-ink-2);font-size:13px}
+.hero h1{font:600 22px/1.2 var(--display);letter-spacing:-.01em;margin:0;color:var(--hero-ink)}
+.verdict{font:500 clamp(28px,3.6vw,42px)/1.15 var(--display);letter-spacing:-.02em;margin:26px 0 8px;max-width:22ch}
+.verdict-sub{color:var(--hero-ink-2);max-width:62ch;margin:0 0 22px}
+.hero svg text{fill:var(--hero-ink-2)}.hero .axis{stroke:var(--hero-rule)}.hero .ground{stroke:var(--hero-ink-2)}
+.hero .ann{fill:var(--hero-ink);font-weight:600}.hero .annline{stroke:var(--hero-ink-2)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);margin-top:26px;border-top:1px solid var(--hero-rule)}
+.strip div{padding:16px 18px 0 0}.strip div+div{border-left:1px solid var(--hero-rule);padding-left:18px}
+.strip b{display:block;font:600 26px/1.1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.strip span{color:var(--hero-ink-2);font-size:13px}
+.brief{background:var(--paper);border-bottom:1px solid var(--rule)}
+.brief .wrap{display:grid;grid-template-columns:220px 1fr;gap:40px;padding-top:34px;padding-bottom:34px}
+.brief h2{font:600 19px/1.3 var(--display);margin:2px 0 0}.brief p.h{color:var(--ink-3);font-size:13px;margin:6px 0 0}
+.brief ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.brief li{display:grid;grid-template-columns:86px 1fr;gap:14px;align-items:baseline}
+.tag{font-size:12px;font-weight:600;white-space:nowrap}.tag.good{color:var(--good)}.tag.watch{color:var(--watch)}.tag.risk{color:var(--risk)}.tag.info{color:var(--info)}
+main.wrap{padding-top:18px;padding-bottom:64px}
+.panel{display:grid;grid-template-columns:220px 1fr;gap:40px;padding:38px 0;border-bottom:1px solid var(--rule);break-inside:avoid}
+.panel:last-of-type{border-bottom:0}
+.panel>header h2{font:600 19px/1.3 var(--display);margin:0}.panel>header p{color:var(--ink-2);font-size:14px;margin:8px 0 0}
+.panel>header .src{color:var(--ink-3);font-size:12px;margin-top:12px}
+.panel h3{font:600 16px/1.35 var(--display);margin:0 0 4px;letter-spacing:-.005em}
+.panel .sub{color:var(--ink-2);font-size:14px;margin:0 0 14px;max-width:70ch}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink-2);font:12px var(--text)}
+.axis{stroke:var(--rule)}.ground{stroke:var(--ink-3);stroke-dasharray:2 4}.lab{font-weight:600}
+.hit{fill:transparent}.hit:hover{fill:currentColor;fill-opacity:.05}
+.legend{display:flex;gap:20px;font-size:13px;color:inherit;opacity:.85;margin:0 0 8px}
+.legend i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle}
+.gauge{margin:0 0 22px}.gauge .row{display:flex;justify-content:space-between;align-items:baseline}
+.gauge b{font:600 30px/1 var(--display);font-variant-numeric:tabular-nums}.gauge .verdict-tag{font-size:12px;font-weight:600}
+.gauge .track{position:relative;height:10px;border-radius:5px;background:var(--rule);margin:12px 0 6px}
+.gauge .fill{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.gauge .tick{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.gauge .scale{display:flex;justify-content:space-between;color:var(--ink-3);font-size:12px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:right}th:first-child,td:first-child{text-align:left}
+thead th{color:var(--ink-3);font-weight:600;font-size:12px}
+details{margin-top:14px;font-size:13px}summary{cursor:pointer;color:var(--ink-2)}summary:focus-visible,input:focus-visible{outline:2px solid var(--s1);outline-offset:3px}
+.dots td{border:0;text-align:center;padding:4px}.dots th{border:0}.dots tbody th{font-weight:500;color:var(--ink-2);text-align:left;padding-right:16px}
+.dots thead th{text-align:center;color:var(--ink);font-size:13px}.dots thead th small{display:block;color:var(--ink-3);font-weight:400}
+.dot{display:inline-grid;place-items:center;border-radius:50%;font-size:11px;font-weight:600;color:#fff}
+.dot.low{color:var(--ink-2)}
+.openings{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.openings li{border-left:3px solid var(--risk);padding:2px 0 2px 14px}.openings li.shared{border-color:var(--s1)}
+.slider{display:flex;align-items:center;gap:16px;margin:18px 0 8px;font-size:14px}
+.slider input{flex:1;accent-color:var(--ink)}.slider output{font:600 18px var(--display);min-width:9ch;text-align:right;font-variant-numeric:tabular-nums}
+.rounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:8px}
+.round{border-top:3px solid var(--ink);padding-top:12px}.round b{display:block;font:600 28px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.round .dil{font:600 18px var(--display);color:var(--s1)}.round p{margin:6px 0 0;color:var(--ink-2);font-size:13px}
+.foot{color:var(--ink-3);font-size:12px;padding:26px 0 0;border-top:1px solid var(--rule)}
+.empty{padding:60px 0;max-width:60ch}
+@media (max-width:860px){.wrap{padding:0 20px}.brief .wrap,.panel{grid-template-columns:1fr;gap:14px}.pair{grid-template-columns:1fr}
+.strip{grid-template-columns:1fr 1fr}.strip div:nth-child(3){border-left:0;padding-left:0}}
+@media print{html{background:#fff}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}details,.slider{display:none}}
 """
 
 
@@ -174,97 +209,281 @@ def load_community(ws: Path) -> dict[str, dict[str, int]]:
     return out
 
 
-# --- charts ----------------------------------------------------------------
 
-def line_chart(series: dict[str, list[tuple[float, float]]], cur: str, title: str, zero: bool = True) -> str:
-    W, H, L, R, T, B = 640, 300, 64, 92, 12, 34
-    xs = [x for s in series.values() for x, _ in s]
-    ys = [y for s in series.values() for _, y in s] + ([0.0] if zero else [])
-    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
-    ticks = nice_ticks(y0, y1)
-    y0, y1 = min(ticks[0], y0), max(ticks[-1], y1)
-    sx = lambda x: L + (x - x0) / ((x1 - x0) or 1) * (W - L - R)
-    sy = lambda y: T + (1 - (y - y0) / ((y1 - y0) or 1)) * (H - T - B)
-    parts = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{esc(title)}">']
-    for t in ticks:
-        parts.append(f'<line class="axis" x1="{L}" x2="{W - R}" y1="{sy(t):.1f}" y2="{sy(t):.1f}"/>'
-                     f'<text x="{L - 8}" y="{sy(t) + 4:.1f}" text-anchor="end">{esc(money(t, cur))}</text>')
-    if zero and y0 < 0 < y1:
-        parts.append(f'<line class="zero" x1="{L}" x2="{W - R}" y1="{sy(0):.1f}" y2="{sy(0):.1f}"/>')
-    for m in (1, 6, 12, 18, 24, 30, 36):
-        if x0 <= m <= x1:
-            parts.append(f'<text x="{sx(m):.1f}" y="{H - 10}" text-anchor="middle">m{m}</text>')
-    ends = []
-    for name, pts in series.items():
-        c = SCENARIO.get(name, "var(--s1)")
-        d = " ".join(f"{'M' if i == 0 else 'L'}{sx(x):.1f},{sy(y):.1f}" for i, (x, y) in enumerate(pts))
-        parts.append(f'<path d="{d}" fill="none" stroke="{c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>')
-        ends.append([sy(pts[-1][1]), name, c, pts[-1][1]])
-    ends.sort()
-    for i in range(1, len(ends)):  # keep end labels apart
-        ends[i][0] = max(ends[i][0], ends[i - 1][0] + 16)
-    for y, name, c, v in ends:
-        parts.append(f'<circle cx="{W - R:.1f}" cy="{y:.1f}" r="4" fill="{c}"/>'
-                     f'<text class="lbl" x="{W - R + 9:.1f}" y="{y + 4:.1f}">{esc(name)}</text>')
-    # hover: one column per x with every series' value
-    xs_sorted = sorted({x for s in series.values() for x, _ in s})
-    step = (W - L - R) / max(len(xs_sorted) - 1, 1)
-    for x in xs_sorted:
-        vals = ", ".join(f"{n} {money(dict(p).get(x), cur)}" for n, p in series.items())
-        parts.append(f'<rect class="hit" x="{sx(x) - step / 2:.1f}" y="{T}" width="{step:.1f}" height="{H - T - B}">'
-                     f'<title>Month {int(x)}: {esc(vals)}</title></rect>')
-    parts.append("</svg>")
-    return "".join(parts)
+# --- small helpers -----------------------------------------------------------
 
-
-def hbars(items: list[tuple[str, float]], fmt, colour: str = "var(--s1)", label_w: int = 150) -> str:
-    W, row = 640, 30
-    H = row * len(items) + 6
-    top = max([v for _, v in items] + [1e-9])
-    parts = [f'<svg viewBox="0 0 {W} {H}">']
-    for i, (name, v) in enumerate(items):
-        y = i * row + 4
-        w = max((W - label_w - 120) * v / top, 2)
-        parts.append(f'<text x="0" y="{y + 15}">{esc(name)}</text>'
-                     f'<rect x="{label_w}" y="{y + 3}" width="{w:.1f}" height="16" rx="4" fill="{colour}"><title>{esc(name)}: {esc(fmt(v))}</title></rect>'
-                     f'<text class="lbl" x="{label_w + w + 8:.1f}" y="{y + 15}">{esc(fmt(v))}</text>')
-    parts.append("</svg>")
-    return "".join(parts)
-
-
-def tornado(sens: list[tuple[str, float, float]], base: float, cur: str) -> str:
-    W, row, L = 640, 32, 150
-    H = row * len(sens) + 30
-    lo = min([s[1] for s in sens] + [base])
-    hi = max([s[2] for s in sens] + [base])
-    sx = lambda v: L + (v - lo) / ((hi - lo) or 1) * (W - L - 90)
-    parts = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="What moves the obtainable market most">',
-             f'<line class="zero" x1="{sx(base):.1f}" x2="{sx(base):.1f}" y1="0" y2="{H - 22}"/>',
-             f'<text x="{sx(base):.1f}" y="{H - 6}" text-anchor="middle">base {esc(money(base, cur))}</text>']
-    for i, (name, a, b) in enumerate(sens):
-        y = i * row + 4
-        parts.append(f'<text x="0" y="{y + 16}">{esc(name)}</text>'
-                     f'<rect x="{sx(a):.1f}" y="{y + 4}" width="{max(sx(base) - sx(a) - 1, 0):.1f}" height="18" rx="4" fill="var(--s2)">'
-                     f'<title>{esc(name)} at low: {esc(money(a, cur))}</title></rect>'
-                     f'<rect x="{sx(base) + 1:.1f}" y="{y + 4}" width="{max(sx(b) - sx(base) - 1, 0):.1f}" height="18" rx="4" fill="var(--s1)">'
-                     f'<title>{esc(name)} at high: {esc(money(b, cur))}</title></rect>')
-    parts.append("</svg>")
-    return "".join(parts)
-
-
-def heat_colour(t: float) -> str:
-    lo, hi = (250, 247, 242), (192, 57, 43)
-    r, g, b = (round(lo[i] + (hi[i] - lo[i]) * max(0.0, min(t, 1.0))) for i in range(3))
-    return f"rgb({r},{g},{b})"
-
-
-def table(head: list[str], rows: list[list]) -> str:
-    return ("<details><summary>Show the numbers</summary><table><thead><tr>" + "".join(f"<th>{esc(h)}</th>" for h in head)
+def table(head: list[str], rows: list[list], label: str = "Show the numbers") -> str:
+    return (f"<details><summary>{esc(label)}</summary><table><thead><tr>" + "".join(f"<th>{esc(h)}</th>" for h in head)
             + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in r) + "</tr>" for r in rows)
             + "</tbody></table></details>")
 
 
-# --- page ------------------------------------------------------------------
+def pct(x: float) -> str:
+    return f"{x:.0%}" if x >= 0.1 else f"{x:.1%}"
+
+
+# --- charts ------------------------------------------------------------------
+
+def runway_chart(model: dict[str, list[dict]], cur: str, events: list[tuple[int, str]]) -> str:
+    """The hero: cash by month per scenario, the zero line as the ground, annotated."""
+    W, H, L, R, T, B = 1040, 340, 70, 100, 24, 36
+    xs = [r["month"] for rows in model.values() for r in rows]
+    ys = [r["cash_end"] for rows in model.values() for r in rows] + [0.0]
+    x0, x1 = min(xs), max(xs)
+    ticks = nice_ticks(min(ys), max(ys))
+    y0, y1 = min(ticks[0], min(ys)), max(ticks[-1], max(ys))
+    sx = lambda x: L + (x - x0) / ((x1 - x0) or 1) * (W - L - R)
+    sy = lambda y: T + (1 - (y - y0) / ((y1 - y0) or 1)) * (H - T - B)
+    p = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Cash by month for each scenario" id="runway">']
+    for t in ticks:
+        if abs(t) > 1e-9:
+            p.append(f'<line class="axis" x1="{L}" x2="{W - R}" y1="{sy(t):.1f}" y2="{sy(t):.1f}"/>'
+                     f'<text x="{L - 10}" y="{sy(t) + 4:.1f}" text-anchor="end">{esc(money(t, cur))}</text>')
+    p.append(f'<line class="ground" x1="{L}" x2="{W - R}" y1="{sy(0):.1f}" y2="{sy(0):.1f}"/>'
+             f'<text x="{L - 10}" y="{sy(0) + 4:.1f}" text-anchor="end">0</text>')
+    for m in (1, 6, 12, 18, 24, 30, 36):
+        if x0 <= m <= x1:
+            p.append(f'<text x="{sx(m):.1f}" y="{H - 8}" text-anchor="middle">{"Month " if m == 1 else ""}{m}</text>')
+    base = model.get("base") or next(iter(model.values()))
+    if "base" in model or len(model) == 1:  # soft area under the base case
+        d = f"M{sx(base[0]['month']):.1f},{sy(0):.1f} " + " ".join(f"L{sx(r['month']):.1f},{sy(max(r['cash_end'], 0)):.1f}" for r in base) \
+            + f" L{sx(base[-1]['month']):.1f},{sy(0):.1f} Z"
+        p.append(f'<path d="{d}" fill="var(--s1)" fill-opacity=".12"/>')
+    ends = []
+    for name, rows in model.items():
+        c = SCENARIO.get(name, "var(--s1)")
+        d = " ".join(f"{'M' if i == 0 else 'L'}{sx(r['month']):.1f},{sy(r['cash_end']):.1f}" for i, r in enumerate(rows))
+        w = 3 if name == "base" else 2
+        p.append(f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"/>')
+        ends.append([sy(rows[-1]["cash_end"]), name, c])
+        out = next((r for r in rows if r["cash_end"] < 0), None)
+        if out:
+            p.append(f'<circle cx="{sx(out["month"]):.1f}" cy="{sy(0):.1f}" r="5" fill="{c}" stroke="var(--hero)" stroke-width="2"/>'
+                     f'<text class="ann" x="{sx(out["month"]):.1f}" y="{sy(0) - 12:.1f}" text-anchor="middle">{esc(name)} runs out, month {int(out["month"])}</text>')
+    low = min(base, key=lambda r: r["cash_end"])
+    if low["cash_end"] >= 0 and low["month"] not in (base[0]["month"],):
+        p.append(f'<line class="annline" x1="{sx(low["month"]):.1f}" x2="{sx(low["month"]):.1f}" y1="{sy(low["cash_end"]) + 6:.1f}" y2="{sy(low["cash_end"]) + 30:.1f}"/>'
+                 f'<text class="ann" x="{sx(low["month"]):.1f}" y="{sy(low["cash_end"]) + 44:.1f}" text-anchor="middle">low point {esc(money(low["cash_end"], cur))}</text>')
+    for m, label in events:
+        r = next((r for r in base if int(r["month"]) == m), None)
+        if r:
+            p.append(f'<line class="annline" x1="{sx(m):.1f}" x2="{sx(m):.1f}" y1="{T - 6}" y2="{sy(r["cash_end"]) - 8:.1f}" stroke-dasharray="2 3"/>'
+                     f'<text class="ann" x="{sx(m) + 8:.1f}" y="{T + 4}">{esc(label)}</text>')
+    ends.sort()
+    for i in range(1, len(ends)):
+        ends[i][0] = max(ends[i][0], ends[i - 1][0] + 18)
+    for y, name, c in ends:
+        p.append(f'<circle cx="{W - R + 2:.1f}" cy="{y:.1f}" r="4" fill="{c}"/><text class="lab" x="{W - R + 12:.1f}" y="{y + 4:.1f}" style="fill:{c}">{esc(name)}</text>')
+    step = (W - L - R) / max(len(base) - 1, 1)
+    for r in base:
+        m = int(r["month"])
+        vals = "; ".join(f"{n} {money(next((x['cash_end'] for x in rows if int(x['month']) == m), None), cur)}" for n, rows in model.items())
+        p.append(f'<rect class="hit" x="{sx(m) - step / 2:.1f}" y="{T}" width="{step:.1f}" height="{H - T - B}"><title>Month {m}: {esc(vals)}</title></rect>')
+    p.append("</svg>")
+    return "".join(p)
+
+
+def arr_chart(model: dict[str, list[dict]], cur: str) -> str:
+    W, H, L, R, T, B = 420, 240, 58, 78, 12, 28
+    pts = {n: [(r["month"], r["revenue"] * 12) for r in rows] for n, rows in model.items()}
+    ys = [y for s in pts.values() for _, y in s] + [0.0]
+    ticks = nice_ticks(0, max(ys))
+    y1 = max(ticks[-1], max(ys))
+    x0, x1 = min(x for s in pts.values() for x, _ in s), max(x for s in pts.values() for x, _ in s)
+    sx = lambda x: L + (x - x0) / ((x1 - x0) or 1) * (W - L - R)
+    sy = lambda y: T + (1 - y / (y1 or 1)) * (H - T - B)
+    p = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="ARR by month">']
+    for t in ticks:
+        p.append(f'<line class="axis" x1="{L}" x2="{W - R}" y1="{sy(t):.1f}" y2="{sy(t):.1f}"/><text x="{L - 8}" y="{sy(t) + 4:.1f}" text-anchor="end">{esc(money(t, cur))}</text>')
+    for m in (1, 12, 24, 36):
+        if x0 <= m <= x1:
+            p.append(f'<text x="{sx(m):.1f}" y="{H - 6}" text-anchor="middle">{m}</text>')
+    ends = []
+    for n, s in pts.items():
+        c = SCENARIO.get(n, "var(--s1)")
+        d = " ".join(f"{'M' if i == 0 else 'L'}{sx(x):.1f},{sy(y):.1f}" for i, (x, y) in enumerate(s))
+        p.append(f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{3 if n == "base" else 2}" stroke-linecap="round" stroke-linejoin="round"/>')
+        ends.append([sy(s[-1][1]), n, c, s[-1][1]])
+    ends.sort()
+    for i in range(1, len(ends)):
+        ends[i][0] = max(ends[i][0], ends[i - 1][0] + 30)
+    for y, n, c, v in ends:
+        p.append(f'<text class="lab" x="{W - R + 8}" y="{y:.1f}" style="fill:{c}">{esc(n)}</text><text x="{W - R + 8}" y="{y + 14:.1f}">{esc(money(v, cur))}</text>')
+    p.append("</svg>")
+    return "".join(p)
+
+
+def nested_squares(cases: dict, cur: str) -> str:
+    """TAM, SAM and SOM as nested squares whose areas are to scale."""
+    S = 210
+    tam = cases["TAM"] or 1
+    sides = {k: S * (max(cases[k], 0) / tam) ** 0.5 for k in ("TAM", "SAM", "SOM")}
+    fills = {"TAM": ("var(--s1)", ".10"), "SAM": ("var(--s1)", ".25"), "SOM": ("var(--s1)", "1")}
+    p = [f'<svg viewBox="0 0 {S + 180} {S + 4}" role="img" aria-label="Market size, areas to scale">']
+    for k in ("TAM", "SAM", "SOM"):
+        s = max(sides[k], 3)
+        c, o = fills[k]
+        p.append(f'<rect x="2" y="{S + 2 - s:.1f}" width="{s:.1f}" height="{s:.1f}" rx="{min(6, s / 4):.1f}" fill="{c}" fill-opacity="{o}" '
+                 f'stroke="var(--s1)" stroke-opacity=".5"><title>{k}: {esc(money(cases[k], cur))}</title></rect>')
+    for i, k in enumerate(("TAM", "SAM", "SOM")):
+        y = 20 + i * 50
+        p.append(f'<text class="lab" x="{S + 24}" y="{y}" style="font-size:13px;fill:var(--ink)">{k} · {esc(money(cases[k], cur))}</text>'
+                 f'<text x="{S + 24}" y="{y + 18}">{["everyone with the problem", "who you can serve", "what you can win"][i]}</text>')
+    p.append("</svg>")
+    return "".join(p)
+
+
+def tornado(sens: list[tuple[str, float, float]], base: float, cur: str) -> str:
+    W, row, L = 420, 32, 128
+    H = row * len(sens) + 28
+    lo = min([s[1] for s in sens] + [base])
+    hi = max([s[2] for s in sens] + [base])
+    sx = lambda v: L + (v - lo) / ((hi - lo) or 1) * (W - L - 50)
+    p = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="What moves the obtainable market most">']
+    for i, (name, a, b) in enumerate(sens):
+        y = i * row + 4
+        weight = "600" if i == 0 else "400"
+        p.append(f'<text x="0" y="{y + 17}" style="font-weight:{weight};fill:var(--ink{"" if i == 0 else "-2"})">{esc(name)}</text>'
+                 f'<rect x="{sx(a):.1f}" y="{y + 5}" width="{max(sx(base) - sx(a) - 1, 1):.1f}" height="18" rx="4" fill="var(--s2)"><title>{esc(name)} low: {esc(money(a, cur))}</title></rect>'
+                 f'<rect x="{sx(base) + 1:.1f}" y="{y + 5}" width="{max(sx(b) - sx(base) - 1, 1):.1f}" height="18" rx="4" fill="var(--s1)"><title>{esc(name)} high: {esc(money(b, cur))}</title></rect>')
+    p.append(f'<line x1="{sx(base):.1f}" x2="{sx(base):.1f}" y1="0" y2="{H - 20}" stroke="var(--ink)"/>'
+             f'<text x="{sx(base):.1f}" y="{H - 4}" text-anchor="middle">base {esc(money(base, cur))}</text></svg>')
+    return "".join(p)
+
+
+def funnel_chart(reached: dict[str, int]) -> str:
+    stages = [s for s in FUNNEL if s not in ("drafted", "approved")]
+    W, row = 640, 46
+    H = row * len(stages)
+    top = max(reached[stages[0]], 1)
+    p = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Investor pipeline">']
+    cx = 340
+    for i, s in enumerate(stages):
+        n = reached[s]
+        w = max(440 * n / top, 6)
+        nxt = reached[stages[i + 1]] if i + 1 < len(stages) else n
+        w2 = max(440 * nxt / top, 6)
+        y = i * row
+        p.append(f'<path d="M{cx - w / 2:.1f},{y + 4} L{cx + w / 2:.1f},{y + 4} L{cx + w2 / 2:.1f},{y + row - 4} L{cx - w2 / 2:.1f},{y + row - 4} Z" '
+                 f'fill="var(--s1)" fill-opacity="{0.9 - i * 0.13:.2f}"><title>{esc(s)}: {n}</title></path>'
+                 f'<text x="0" y="{y + row / 2 + 4}" style="fill:var(--ink);font-weight:600">{esc(s)}</text>'
+                 f'<text x="{W}" y="{y + row / 2 + 4}" text-anchor="end" style="fill:var(--ink);font-weight:600">{n}</text>')
+        if i > 0 and reached[stages[i - 1]]:
+            conv = n / reached[stages[i - 1]]
+            p.append(f'<text x="{W - 40}" y="{y + row / 2 + 4}" text-anchor="end">{pct(conv)} of previous</text>')
+    p.append("</svg>")
+    return "".join(p)
+
+
+def dot_matrix(t: dict) -> str:
+    names = list(t)
+    signals = list(next(iter(t.values()))["rate"])
+    top = max([t[n]["rate"][s] for n in names for s in signals] + [1.0])
+    head = "".join(f"<th>{esc(n)}<small>{t[n]['posts']} posts</small></th>" for n in names)
+    rows = ""
+    for s in signals:
+        cells = ""
+        for n in names:
+            r = t[n]["rate"][s]
+            d = 12 + 30 * (r / top) ** 0.5
+            hot = r >= 0.55 * top
+            cells += (f'<td><span class="dot{"" if hot else " low"}" title="{esc(n)}, {esc(s)}: {r:.0f} per 100 posts" '
+                      f'style="width:{d:.0f}px;height:{d:.0f}px;background:{"var(--risk)" if hot else "var(--rule)"}">{r:.0f}</span></td>')
+        rows += f"<tr><th scope=row>{esc(s)}</th>{cells}</tr>"
+    return f'<table class="dots"><thead><tr><th></th>{head}</tr></thead><tbody>{rows}</tbody></table>'
+
+
+def gauge(value: float, label: str, fmt: str, lo: float, hi: float, good_at: float, higher_is_better: bool, note: str) -> str:
+    pos = max(0.0, min((value - lo) / ((hi - lo) or 1), 1.0))
+    tick = (good_at - lo) / ((hi - lo) or 1)
+    ok = value >= good_at if higher_is_better else value <= good_at
+    colour = "var(--good)" if ok else "var(--watch)"
+    tag = "healthy" if ok else "below the usual bar" if higher_is_better else "slower than the usual bar"
+    return (f'<div class="gauge"><div class="row"><h3>{esc(label)}</h3><span class="verdict-tag" style="color:{colour}">{tag}</span></div>'
+            f'<b>{esc(fmt)}</b><div class="track"><div class="fill" style="width:{pos * 100:.1f}%;background:{colour}"></div>'
+            f'<div class="tick" style="left:{tick * 100:.1f}%"></div></div><div class="scale"><span>{lo:g}</span><span>{esc(note)}</span><span>{hi:g}</span></div></div>')
+
+
+# --- reading the numbers -----------------------------------------------------
+
+def insights(model, assumptions, mkt, wm, rp, pipe, cur) -> tuple[str, str, list[tuple[str, str]]]:
+    """A verdict headline, a sub-line and a ranked list of (status, sentence) findings."""
+    items: list[tuple[str, str]] = []
+    verdict, sub = "Here is where the company stands.", "Built from the files in founder/."
+    base = (model.get("base") or next(iter(model.values()))) if model else None
+    if base:
+        out = next((r for r in base if r["cash_end"] < 0), None)
+        funded = sum(r.get("funding", 0) for r in base)
+        cum, unfunded_out = 0.0, None
+        for r in base:
+            cum += r.get("funding", 0)
+            if unfunded_out is None and r["cash_end"] - cum < 0:
+                unfunded_out = int(r["month"])
+        last = int(base[-1]["month"])
+        if out:
+            verdict = f"Cash runs out in month {int(out['month'])} on the base case."
+            items.append(("risk", f"The base case runs out of cash in month {int(out['month'])}. Cut burn, raise sooner, or both."))
+        elif funded > 0 and unfunded_out:
+            first_m = int(next(r for r in base if r.get("funding", 0) > 0)["month"])
+            verdict = f"Cash lasts {last} months if the month-{first_m} raise closes. Without it, month {unfunded_out}."
+        else:
+            verdict = f"Cash lasts all {last} months on the base case."
+        down = model.get("downside")
+        if down:
+            dout = next((r for r in down if r["cash_end"] < 0), None)
+            items.append(("watch", f"In the downside case cash runs out in month {int(dout['month'])}: that is the plan if growth comes in at the low end.")
+                         if dout else ("good", "Even the downside case keeps cash above zero for the whole model."))
+        if funded > 0:
+            first = next(r for r in base if r.get("funding", 0) > 0)
+            msg = (f"The plan assumes {money(funded, cur)} of new money in month {int(first['month'])}. "
+                   + (f"Without it, cash runs out in month {unfunded_out}." if unfunded_out else "Without it, cash still lasts the model."))
+            items.append(("risk" if unfunded_out else "info", msg))
+        arr12 = base[11]["revenue"] * 12 if len(base) >= 12 else None
+        arr_end = base[-1]["revenue"] * 12
+        if arr12:
+            sub = (f"ARR grows from {money(base[0]['revenue'] * 12, cur)} to {money(arr12, cur)} in a year and "
+                   f"{money(arr_end, cur)} by month {last}. Every figure here is an Estimate from your model.")
+        burn_end = base[-1]["net_burn"]
+        items.append(("good", f"By month {last} the base case makes more than it spends.") if burn_end <= 0
+                     else ("watch", f"Still burning {money(burn_end, cur)} a month at month {last}: another round or a path to break-even is needed."))
+    if assumptions:
+        try:
+            price, margin, churn, cac = (float(assumptions[k]) for k in ("price_per_customer_month", "gross_margin", "monthly_churn", "cac"))
+            ltv_cac = price * margin / churn / cac if churn > 0 and cac > 0 else None
+            payback = cac / (price * margin) if price * margin > 0 else None
+            if ltv_cac is not None and ltv_cac < 3:
+                items.append(("watch", f"Each customer is worth {ltv_cac:.1f} times what it costs to win; 3 or more is the usual bar."))
+            if payback is not None and payback > 12:
+                items.append(("watch", f"It takes {payback:.0f} months of margin to earn back what a customer cost to win."))
+        except (KeyError, TypeError, ValueError, ZeroDivisionError):
+            pass
+    if mkt:
+        som = mkt["cases"]["base"]["SOM"]
+        top_driver = mkt["sens"][0][0] if mkt["sens"] else None
+        if base and som > 0:
+            share = base[-1]["revenue"] * 12 / som
+            if share > 1:
+                items.append(("risk", f"The model's month-{int(base[-1]['month'])} ARR is {share:.1f} times the obtainable market. "
+                                      "Either the model is too hopeful or the market is sized too narrowly."))
+            elif share > 0.5:
+                items.append(("watch", f"By the end of the model you would hold {pct(share)} of the obtainable market: plan the next segment early."))
+        if top_driver:
+            items.append(("info", f"The market estimate depends most on {top_driver}: firm that input up first."))
+    if wm and wm.get("openings"):
+        o = wm["openings"][0]
+        items.append(("info", f"Best opening found: {o['type']} on {o['signal']} ({o['detail']}). A lead for interviews, not proof."))
+    if rp and rp.get("options"):
+        o = rp["options"][0]
+        items.append(("info", f"For {o['runway']} months of runway after closing, the model says raise about {money(o['raise'], rp.get('currency', cur))}."))
+    if pipe and pipe.get("sent"):
+        rr = pipe["replied"] / pipe["sent"]
+        items.append(("good" if rr >= 0.15 else "watch", f"{pct(rr)} of investors contacted have replied" + ("." if rr >= 0.15 else "; sharpen the list or the first line.")))
+    order = {"risk": 0, "watch": 1, "info": 2, "good": 3}
+    items.sort(key=lambda it: order[it[0]])
+    return verdict, sub, items[:7]
+
+
+# --- page --------------------------------------------------------------------
 
 def build(ws: Path, title: str | None) -> tuple[str, list[str]]:
     shown: list[str] = []
@@ -272,119 +491,124 @@ def build(ws: Path, title: str | None) -> tuple[str, list[str]]:
     assumptions = load_json(ws / "model" / "assumptions.json") or {}
     cur = assumptions.get("currency", "USD")
     company = title or assumptions.get("company") or "Founder dashboard"
-    tiles, sections = [], []
+    mkt = market(load_json(ws / "research" / "market-size.json") or {})
+    wm = load_json(ws / "research" / "weakness-map" / "weakness-map.json")
+    wm = wm if wm and wm.get("table") else None
+    rp = load_json(ws / "raise" / "raise-plan.json")
+    rp = rp if rp and rp.get("options") else None
+    pipe = load_pipeline(ws)
+    comm = None if wm else load_community(ws)
+    verdict, sub, items = insights(model, assumptions, mkt, wm, rp, pipe, cur)
+    today = dt.date.today().isoformat()
+    as_of = assumptions.get("as_of") if assumptions.get("as_of", "").startswith("20") else today
 
+    hero = ""
     if model:
         shown.append("model")
         base = model.get("base") or next(iter(model.values()))
-        low = min(base, key=lambda r: r["cash_end"])
-        out_m = next((r["month"] for r in base if r["cash_end"] < 0), None)
-        arr12 = base[11]["revenue"] * 12 if len(base) >= 12 else None
-        arr_end = base[-1]["revenue"] * 12
-        tiles += [(money(arr12, cur), "ARR at month 12, base case", "Estimate"),
-                  (money(arr_end, cur), f"ARR at month {int(base[-1]['month'])}, base case", "Estimate"),
-                  (money(low["cash_end"], cur), f"Lowest cash, month {int(low['month'])}", "Estimate"),
-                  (f"month {int(out_m)}" if out_m else "not in model", "Cash runs out, base case", "Estimate")]
-        cash = {n: [(r["month"], r["cash_end"]) for r in rows] for n, rows in model.items()}
-        arr = {n: [(r["month"], r["revenue"] * 12) for r in rows] for n, rows in model.items()}
+        events = [(int(r["month"]), f"{money(r['funding'], cur)} planned raise") for r in base if r.get("funding", 0) > 0][:2]
         legend = "".join(f'<span><i style="background:{SCENARIO.get(n, "var(--s1)")}"></i>{esc(n)}</span>' for n in model)
-        months = [int(r["month"]) for r in base]
-        sections.append(
-            '<section><div class="kicker">Runway</div><h2>How long the cash lasts</h2>'
-            '<p class="sub">Cash at the end of each month, by scenario. Below the dashed line the company is out of money.</p>'
-            f'<div class="legend">{legend}</div>{line_chart(cash, cur, "Cash by month")}'
-            + table(["Month"] + list(model), [[m] + [money(dict(cash[n]).get(m), cur) for n in model] for m in months if m in (1, 6, 12, 18, 24, 30, 36)])
-            + '</section>')
-        sections.append(
-            '<section><div class="kicker">Growth</div><h2>Annual recurring revenue</h2>'
-            '<p class="sub">Monthly revenue x 12, by scenario.</p>'
-            f'<div class="legend">{legend}</div>{line_chart(arr, cur, "ARR by month", zero=False)}'
-            + table(["Month"] + list(model), [[m] + [money(dict(arr[n]).get(m), cur) for n in model] for m in months if m in (6, 12, 18, 24, 30, 36)])
-            + '</section>')
+        low = min(base, key=lambda r: r["cash_end"])
+        arr12 = base[11]["revenue"] * 12 if len(base) >= 12 else base[-1]["revenue"] * 12
+        strip = [(money(arr12, cur), "ARR at month 12"), (money(base[-1]["revenue"] * 12, cur), f"ARR at month {int(base[-1]['month'])}"),
+                 (money(low["cash_end"], cur), f"Lowest cash, month {int(low['month'])}"),
+                 (f"{base[-1]['customers_end']:.0f}", f"Customers at month {int(base[-1]['month'])}")]
+        hero = (f'<div class="legend">{legend}</div>{runway_chart(model, cur, events)}'
+                + '<div class="strip">' + "".join(f"<div><b>{esc(v)}</b><span>{esc(l)}</span></div>" for v, l in strip) + "</div>")
+    head = (f'<header class="hero dark"><div class="wrap"><div class="meta"><h1>{esc(company)}</h1><span>As of {esc(as_of)}</span></div>'
+            f'<p class="verdict">{esc(verdict)}</p><p class="verdict-sub">{esc(sub)}</p>{hero}</div></header>')
 
-    mkt = market(load_json(ws / "research" / "market-size.json") or {})
+    brief = ""
+    if items:
+        lis = "".join(f'<li><span class="tag {k}">{STATUS[k][0]} {STATUS[k][1]}</span><span>{esc(t)}</span></li>' for k, t in items)
+        brief = (f'<section class="brief"><div class="wrap"><div><h2>What this says</h2><p class="h">Read from the numbers below, '
+                 f'most urgent first.</p></div><ol>{lis}</ol></div></section>')
+
+    panels = []
+    if model:
+        base = model.get("base") or next(iter(model.values()))
+        g = ""
+        try:
+            price, margin, churn, cac = (float(assumptions[k]) for k in ("price_per_customer_month", "gross_margin", "monthly_churn", "cac"))
+            ltv_cac = price * margin / churn / cac
+            payback = cac / (price * margin)
+            g = (gauge(ltv_cac, "Customer value vs cost to win", f"{ltv_cac:.1f}×", 0, 6, 3, True, "usual bar 3×")
+                 + gauge(payback, "Months to earn back a customer", f"{payback:.0f} months", 0, 24, 12, False, "usual bar 12 months"))
+        except (KeyError, TypeError, ValueError, ZeroDivisionError):
+            pass
+        months = [int(r["month"]) for r in base]
+        panels.append(
+            '<section class="panel"><header><h2>Growth and unit economics</h2><p>How revenue builds, and whether each customer pays back.</p>'
+            '<p class="src">Estimate · founder/model/</p></header><div><div class="pair">'
+            f'<div><h3>Annual recurring revenue</h3><p class="sub">Monthly revenue × 12.</p>{arr_chart(model, cur)}</div>'
+            f'<div>{g or "<p class=sub>Add assumptions.json to see unit economics.</p>"}</div></div>'
+            + table(["Month"] + list(model), [[m] + [money(next(x["cash_end"] for x in model[n] if int(x["month"]) == m), cur) + " cash · "
+                                                     + money(next(x["revenue"] for x in model[n] if int(x["month"]) == m) * 12, cur) + " ARR"
+                                                     for n in model] for m in months if m in (1, 6, 12, 18, 24, 30, 36)],
+                    "Show cash and ARR by month")
+            + "</div></section>")
     if mkt:
         shown.append("market")
         c, mcur = mkt["cases"], mkt["currency"]
-        tiles.append((money(c["base"]["SOM"], mcur), "Obtainable market (SOM), base", "Estimate"))
-        funnel = hbars([(k, c["base"][k]) for k in ("TAM", "SAM", "SOM")], lambda v: money(v, mcur), "var(--s1)", 60)
-        sections.append(
-            '<section><div class="kicker">Market</div><h2>How big, and what decides it</h2>'
-            '<p class="sub">Base case sizes, and how the obtainable market moves when each input goes to its low or high value.</p>'
-            f'<h2 style="font-size:17px;margin-top:6px">Base case</h2>{funnel}'
-            f'<h2 style="font-size:17px;margin-top:22px">What moves the obtainable market most</h2>'
-            '<p class="sub">Orange: that input at its low value. Blue: at its high value. Firm up the top row first.</p>'
-            f'{tornado(mkt["sens"], c["base"]["SOM"], mcur)}'
-            + table(["", "low", "base", "high"], [[k] + [money(c[w][k], mcur) for w in ("low", "base", "high")] for k in ("TAM", "SAM", "SOM")])
-            + '</section>')
-
-    wm = load_json(ws / "research" / "weakness-map" / "weakness-map.json")
-    if wm and wm.get("table"):
+        panels.append(
+            '<section class="panel"><header><h2>Market</h2><p>How big the prize is, and which guess decides it.</p>'
+            '<p class="src">Estimate · founder/research/market-size.json</p></header><div><div class="pair">'
+            f'<div><h3>Base case, areas to scale</h3><p class="sub">Range for what you can win: {esc(money(c["low"]["SOM"], mcur))} to {esc(money(c["high"]["SOM"], mcur))}.</p>{nested_squares(c["base"], mcur)}</div>'
+            f'<div><h3>What moves the obtainable market most</h3><p class="sub">Each input at its low (orange) and high (blue) value.</p>{tornado(mkt["sens"], c["base"]["SOM"], mcur)}</div>'
+            "</div>" + table(["", "low", "base", "high"], [[k] + [money(c[w][k], mcur) for w in ("low", "base", "high")] for k in ("TAM", "SAM", "SOM")])
+            + "</div></section>")
+    if wm:
         shown.append("weakness map")
-        t = wm["table"]
-        names = list(t)
-        signals = list(next(iter(t.values()))["rate"])
-        top = max([t[n]["rate"][s] for n in names for s in signals] + [1.0])
-        head = "".join(f"<th>{esc(n)}<br><span class=sub style='font-weight:400'>{t[n]['posts']} posts</span></th>" for n in names)
-        body = "".join(
-            f"<tr><th scope=row>{esc(s)}</th>" + "".join(
-                f'<td title="{esc(n)} · {esc(s)}: {t[n]["rate"][s]:.0f} per 100 posts" style="background:{heat_colour(t[n]["rate"][s] / top)};'
-                f'color:{"#fff" if t[n]["rate"][s] > 0.6 * top else "#1f1d1a"}">{t[n]["rate"][s]:.0f}</td>' for n in names) + "</tr>"
-            for s in signals)
-        opens = "".join(f"<li><b>{esc(o['type'].capitalize())} · {esc(o['signal'])}</b>: {esc(o['detail'])}</li>"
+        opens = "".join(f'<li class="{"shared" if o["type"] == "shared pain" else ""}"><b>{esc(o["type"].capitalize())}, {esc(o["signal"])}.</b> {esc(o["detail"])}</li>'
                         for o in wm.get("openings", [])) or "<li>No clear opening at this sample size.</li>"
-        sections.append(
-            '<section><div class="kicker">Competition</div><h2>Where rivals fail their users</h2>'
-            '<p class="sub">Posts showing each pain per 100 posts about that competitor (Claim: public posts, not customer evidence). Darker is worse.</p>'
-            f'<table class="heat"><thead><tr><th></th>{head}</tr></thead><tbody>{body}</tbody></table>'
-            f'<h2 style="margin-top:22px;font-size:18px">Openings</h2><ul class="openings">{opens}</ul></section>')
-    else:
-        comm = load_community(ws)
-        if comm:
-            shown.append("community")
-            blocks = "".join(f"<div><h2 style='font-size:17px'>{esc(k)}</h2><p class='sub'>{v['_posts']} posts</p>"
-                             + hbars([(s, n) for s, n in v.items() if s != "_posts"][:8], lambda x: f"{x:.0f}", "var(--s2)", 120) + "</div>"
-                             for k, v in comm.items())
-            sections.append('<section><div class="kicker">Voice of the market</div><h2>What people complain about</h2>'
-                            '<p class="sub">Posts showing each pain signal (Claim: public posts, not customer evidence).</p>'
-                            f'<div class="grid2">{blocks}</div></section>')
-
-    rp = load_json(ws / "raise" / "raise-plan.json")
-    if rp and rp.get("options"):
+        panels.append(
+            '<section class="panel"><header><h2>Where rivals fail their users</h2><p>Complaints per 100 public posts about each competitor. Bigger and red is worse.</p>'
+            f'<p class="src">Claim · public posts, built {esc(wm.get("built", ""))}</p></header><div>{dot_matrix(wm["table"])}'
+            f'<ul class="openings">{opens}</ul></div></section>')
+    elif comm:
+        shown.append("community")
+        rows = "".join(f"<tr><td>{esc(k)}</td><td>{v['_posts']}</td><td>{esc(', '.join(f'{s} {n}' for s, n in list(v.items()) if s != '_posts'))}</td></tr>"
+                       for k, v in comm.items())
+        panels.append('<section class="panel"><header><h2>What people complain about</h2><p class="src">Claim · public posts</p></header>'
+                      f'<div><table><thead><tr><th>Search</th><th>Posts</th><th>Pain signals</th></tr></thead><tbody>{rows}</tbody></table></div></section>')
+    if rp:
         shown.append("raise plan")
         rcur = rp.get("currency", cur)
-        vals = list(rp["options"][0]["dilution"])
-        rows = "".join(f"<tr><td>{o['runway']} months</td><td>{esc(money(o['raise'], rcur))}</td>"
-                       + "".join(f"<td>{o['dilution'][v]:.1%}</td>" for v in vals) + "</tr>" for o in rp["options"])
-        tiles.append((money(rp["options"][0]["raise"], rcur), f"Raise for {rp['options'][0]['runway']} months, base", "Estimate"))
-        sections.append('<section><div class="kicker">The round</div><h2>How much to raise</h2>'
-                        f'<p class="sub">Base case, closing in month {rp["close_month"]}, with a {rp["buffer"]:.0%} buffer. '
-                        'Dilution is the new investors\' share after the round, by pre-money valuation.</p>'
-                        '<table><thead><tr><th>Runway</th><th>Raise</th>'
-                        + "".join(f"<th>at {esc(money(float(v), rcur))}</th>" for v in vals)
-                        + f'</tr></thead><tbody>{rows}</tbody></table></section>')
-
-    pipe = load_pipeline(ws)
+        base_r = rp["results"].get("base") or next(iter(rp["results"].values()))
+        cards = "".join(
+            f'<div class="round" data-raise="{o["raise"]:.0f}"><span>{o["runway"]} months of runway</span><b>{esc(money(o["raise"], rcur))}</b>'
+            f'<span class="dil">–</span> <span>dilution</span><p>Leaves you with {esc(money(r["arr_at_end"], rcur))} ARR and '
+            f'{r["customers_at_end"]:.0f} customers when it runs out{"" if not r["default_alive"] else ", already making more than you spend"}.</p></div>'
+            for o, r in zip(rp["options"], base_r))
+        v0 = float(list(rp["options"][0]["dilution"])[len(rp["options"][0]["dilution"]) // 2]) if rp["options"][0]["dilution"] else 5e6
+        panels.append(
+            '<section class="panel"><header><h2>How much to raise</h2>'
+            f'<p>Base case, closing in month {rp["close_month"]}, with a {rp["buffer"]:.0%} buffer on top of the cash gap.</p>'
+            '<p class="src">Estimate · founder/raise/raise-plan.json</p></header><div>'
+            f'<div class="slider"><label for="pre">Pre-money valuation</label><input id="pre" type="range" min="1000000" max="30000000" step="250000" value="{v0:.0f}">'
+            f'<output id="preout" for="pre">{esc(money(v0, rcur))}</output></div><div class="rounds">{cards}</div>'
+            "<script>(function(){var s=document.getElementById('pre'),o=document.getElementById('preout'),c='" + esc(rcur) + "';"
+            "function m(x){return x>=1e6?c+' '+(x/1e6).toFixed(1)+'m':c+' '+(x/1e3).toFixed(0)+'k'}"
+            "function u(){var v=+s.value;o.textContent=m(v);document.querySelectorAll('.round').forEach(function(r){var a=+r.dataset.raise;"
+            "r.querySelector('.dil').textContent=(a/(v+a)*100).toFixed(1)+'%'})}s.addEventListener('input',u);u()})();</script>"
+            "</div></section>")
     if pipe:
         shown.append("pipeline")
-        sections.append('<section><div class="kicker">Investors</div><h2>Pipeline</h2>'
-                        '<p class="sub">How many investors reached each stage (Observed, from your list).</p>'
-                        + hbars([(s, pipe[s]) for s in FUNNEL], lambda x: f"{x:.0f}", "var(--s1)", 90) + '</section>')
+        panels.append('<section class="panel"><header><h2>Investor pipeline</h2><p>How many investors reached each stage, and how many moved on.</p>'
+                      f'<p class="src">Observed · founder/raise/investors.csv</p></header><div>{funnel_chart(pipe)}</div></section>')
 
-    today = dt.date.today().isoformat()
-    tiles_html = "".join(f'<div class="tile"><div class="v">{esc(v)}</div><div class="l">{esc(l)}</div><div class="c">{esc(c)}</div></div>'
-                         for v, l, c in tiles[:6])
-    empty = "" if sections else ('<section><h2>Nothing to show yet</h2><p class="sub">Run the financial model, market sizing, '
-                                 'weakness map, raise plan or investor pipeline first; their files in founder/ feed this page.</p></section>')
+    body = "".join(panels)
+    if not (model or panels):
+        body = ('<section class="empty"><h2>Nothing to show yet</h2><p>Run the financial model, market sizing, weakness map, raise planner '
+                'or investor pipeline first. Their files in founder/ feed this page.</p></section>')
     page = (f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>{esc(company)}</title><style>{CSS}</style><body><main class="viz-root">'
-            f'<div class="kicker">Founder dashboard · {today}</div><h1>{esc(company)}</h1>'
-            '<p class="lede">Built from the files in founder/. Model and market figures are Estimates; community data are Claims; '
-            'pipeline counts are Observed. Hover a chart for values; open "Show the numbers" for the table.</p>'
-            f'<div class="tiles">{tiles_html}</div>{"".join(sections)}{empty}'
-            '<p class="note">Made with Founder Skills. Print to PDF from your browser to share; check what you share first.</p>'
+            f'<title>{esc(company)}</title><style>{CSS}</style><body>{head}{brief}<main class="wrap">{body}'
+            '<p class="foot">Made with Founder Skills from the files in founder/. Model and market figures are Estimates, community data are Claims, '
+            'pipeline counts are Observed. Hover any chart for values. Print to PDF from your browser to share, and check what you share first.</p>'
             '</main></body></html>\n')
     return page, shown
+
+
 
 
 def main(argv: list[str] | None = None) -> int:

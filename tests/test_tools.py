@@ -370,8 +370,8 @@ class FounderReport(unittest.TestCase):
             p = run(FS / "scripts" / "founder_report.py", "--workspace", str(ws), "--title", "Test <Co>")
             self.assertEqual(p.returncode, 0, p.stderr)
             page = (ws / "dashboard.html").read_text()
-            for part in ("How long the cash lasts", "What moves the obtainable market most", "Where rivals fail",
-                         "How much to raise", "Pipeline", "Test &lt;Co&gt;"):
+            for part in ("What this says", "What moves the obtainable market most", "Where rivals fail",
+                         "How much to raise", "Investor pipeline", "Test &lt;Co&gt;"):
                 self.assertIn(part, page)
             self.assertEqual(page.count("<svg"), page.count("</svg>"))
 
