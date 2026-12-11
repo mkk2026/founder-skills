@@ -19,7 +19,11 @@ sources, and check before you contact anyone. Contacting investors is R2.
 
 Examples:
   python3 sec_form_d.py --funds --query "seed fund" --since 2026-06-01
-  python3 sec_form_d.py --companies --query "veterinary software" --state CA
+  python3 sec_form_d.py --companies --industry "Other Technology" --state CA
+  python3 sec_form_d.py --companies --query analytics --since 2026-09-01
+
+A Form D has no product description: --query matches names and other filing
+text, so use one word likely to appear in a company's name, or --industry.
 """
 from __future__ import annotations
 
@@ -166,9 +170,11 @@ def main(argv: list[str] | None = None) -> int:
     kind = ap.add_mutually_exclusive_group(required=True)
     kind.add_argument("--funds", action="store_true", help="keep pooled investment funds only")
     kind.add_argument("--companies", action="store_true", help="keep operating companies only")
-    ap.add_argument("--query", default="", help='keywords, e.g. "seed fund" or "dental software" (default: all Form D filings in the window)')
+    ap.add_argument("--query", default="", help='words in filing text, e.g. "venture fund" or "analytics" (default: all Form D filings in the window)')
     ap.add_argument("--since", default=(dt.date.today() - dt.timedelta(days=180)).isoformat())
     ap.add_argument("--until", default=dt.date.today().isoformat())
+    ap.add_argument("--industry", help='Form D industry group, e.g. "Other Technology", "Computers", "Biotechnology" '
+                                       "(matches part of the name, any case)")
     ap.add_argument("--state", help="two-letter US state of the business, e.g. CA")
     ap.add_argument("--max", type=int, default=40, help="filings to read (each is one request)")
     ap.add_argument("--user-agent")
@@ -193,6 +199,8 @@ def main(argv: list[str] | None = None) -> int:
             continue
         if a.companies and is_fund(row):
             continue
+        if a.industry and a.industry.lower() not in row.get("industry", "").lower():
+            continue
         rows.append(row)
 
     a.out.parent.mkdir(parents=True, exist_ok=True)
@@ -201,6 +209,10 @@ def main(argv: list[str] | None = None) -> int:
         w.writeheader()
         w.writerows(rows)
     print(f"Wrote {len(rows)} rows to {a.out}. Evidence class: External source (SEC Form D), as of each file date.")
+    if not rows and a.query:
+        print("No matches. A Form D holds names, places and an industry group, not a product description, so a phrase "
+              'like "analytics software" rarely appears. Try one word likely in company names (e.g. "analytics"), '
+              'or drop --query and filter with --industry "Other Technology".', file=sys.stderr)
     return 0
 
 

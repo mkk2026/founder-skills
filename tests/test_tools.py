@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import csv
 import importlib.util
+import contextlib
+import io
 import json
 import os
 import subprocess
@@ -418,6 +420,26 @@ class FormD(unittest.TestCase):
         self.assertEqual(row["investors_so_far"], "31")
         self.assertIn("Alex Example (Executive Officer, Promoter)", row["related_persons"])
         self.assertTrue(sd.is_fund(row))
+
+    def test_industry_filter_and_empty_hint(self):
+        hit = {"_source": {"ciks": ["0001234567"], "display_names": ["Example Seed Fund I, L.P."],
+                           "adsh": "0001234567-26-000001", "form": "D", "file_date": "2026-12-01"}}
+        xml = (FIX / "form_d.xml").read_bytes()
+        old_search, old_get = sd.search, sd.get
+        sd.search, sd.get = (lambda *a, **k: [hit]), (lambda *a, **k: xml)
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                out = Path(d) / "f.csv"
+                base = ["--funds", "--user-agent", "Test Person test@example.com", "--out", str(out)]
+                sd.main(base + ["--industry", "pooled"])
+                self.assertEqual(len(out.read_text().strip().splitlines()), 2)
+                err = io.StringIO()
+                with contextlib.redirect_stderr(err):
+                    sd.main(base + ["--industry", "Biotechnology", "--query", "analytics software"])
+                self.assertEqual(len(out.read_text().strip().splitlines()), 1)
+                self.assertIn("--industry", err.getvalue())
+        finally:
+            sd.search, sd.get = old_search, old_get
 
     def test_user_agent_required(self):
         with tempfile.TemporaryDirectory() as d:

@@ -7,6 +7,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: `doc
 ### Changed (answer quality)
 - Every skill's Output section now asks for a risk class, a way to undo, and a measurable stop or success rule on each recommended action, the gaps found in the first Codex scenario grading (14 of 20). Skill-specific additions: specialist disagreements laid out before the call (founders-strategy), rollback per remediation step (ai-native-engineering), automate/delegate/batch/drop/keep for every task (founder-operations), keep and stop numbers per channel (go-to-market), gaps split by whether they close within a month (venture-fundraising). Not yet re-graded.
 
+### Changed (SEC Form D search)
+- Run live for the first time on 2026-12-11: the fund search returned 17 real filings. A company search for "analytics software" returned none, because a Form D has no product description. Added `--industry` (the filing's industry group) and a hint when a search finds nothing; examples now use one-word queries.
+
 ### Added (case study)
 - `docs/case-studies/plausible/`: the tools run live on public data about Plausible Analytics (not affiliated), with inputs, sources, outputs, images and `run.sh` to reproduce. Shown in the README.
 - `raise_plan.py` and the dashboard now say "No raise needed" when the model never runs out of cash, and show a monthly surplus instead of a negative burn.
@@ -20,7 +23,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: `doc
 - `founders-strategy`: one-page and full business plan template, and `scripts/founder_report.py`, a printable HTML dashboard of everything in `founder/` (runway, ARR, market size and sensitivity, weakness map, round size, investor pipeline).
 - `market-intelligence/scripts/weakness_map.py`: competitor × pain heatmap with soft spots and shared pains.
 - `venture-fundraising/scripts/raise_plan.py`: round size by runway and scenario, milestones at the end of the runway, dilution by valuation.
-- 39 offline tests for the tools (`tests/test_tools.py`) and ten new activation prompts.
+- 40 offline tests for the tools (`tests/test_tools.py`) and ten new activation prompts.
 
 ### Changed
 - `docs/INSTALL.md` status lines now match the tested results.

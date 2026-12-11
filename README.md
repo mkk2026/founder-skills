@@ -150,7 +150,7 @@ Only what is listed as tested has been run. Everything else is a documented expe
 
 Tested on 2026-12-10, one run per prompt. Counts combine a first run with a rerun of missed prompts after their skill descriptions were sharpened. Scenario grades are a first pass by an AI reviewer and still need a human check. Install and uninstall were tested in a throwaway home folder on macOS.
 
-The Python tools pass 39 offline tests and were run live on macOS on 2026-12-11: App Store reviews, community complaints (Hacker News, Stack Overflow, GitHub), the competitor weakness map, the financial model, the raise planner, market sizing and the dashboard, including the [Plausible case study](docs/case-studies/plausible/README.md). Not yet run live: SEC Form D search (needs your contact details as the SEC requires), Reddit (needs your own free Reddit API app) and dev.to. The 10 activation prompts added for the tools have not been run.
+The Python tools pass 40 offline tests and were run live on macOS on 2026-12-11: App Store reviews, community complaints (Hacker News, Stack Overflow, GitHub), the competitor weakness map, the financial model, the raise planner, market sizing and the dashboard, including the [Plausible case study](docs/case-studies/plausible/README.md), and SEC Form D search (17 venture and investment funds that filed since 1 November 2026). Not yet run live: Reddit (needs your own free Reddit API app) and dev.to. The 10 activation prompts added for the tools have not been run.
 
 ## Company context
 
