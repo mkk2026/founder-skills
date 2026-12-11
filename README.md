@@ -131,13 +131,15 @@ Only what is listed as tested has been run. Everything else is a documented expe
 
 Tested on 2026-12-10, one run per prompt. Counts combine a first run with a rerun of missed prompts after their skill descriptions were sharpened. Scenario grades are a first pass by an AI reviewer and still need a human check. Install and uninstall were tested in a throwaway home folder on macOS.
 
+The Python tools pass 30 offline tests and were run live on macOS on 2026-12-11: App Store reviews, community complaints (Hacker News, Stack Overflow, GitHub), the financial model and market sizing. Not yet run live: SEC Form D search (needs your contact details as the SEC requires), Reddit (needs your own free Reddit API app) and dev.to. The 7 activation prompts added for the tools have not been run.
+
 ## Company context
 
 The skills are general-purpose and contain no company data. To give them your context, copy `shared/company-context-template.md`, fill it in, keep it in your own project (for example `context-packs/private/`, which this repository git-ignores), and point the agent at it.
 
 ## Repository layout
 
-- `skills/<name>/`: what gets installed. `SKILL.md`, `references/`, `templates/`.
+- `skills/<name>/`: what gets installed. `SKILL.md`, `references/`, `templates/`, and for some skills `scripts/` (Python tools).
 - `shared/`: the single source for files copied into every skill (contract, glossary, skill map, company-context template).
 - `sources/`: source cards for books and reports the skills draw on. Summaries only, never copyrighted text.
 - `evals/`: activation cases, scenario evaluations, fixtures and saved results.

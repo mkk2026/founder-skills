@@ -4,7 +4,7 @@ Instructions for any coding agent (and person) editing this skill pack.
 
 ## Layout
 
-- `skills/<name>/` is what gets installed. Each holds `SKILL.md`, `references/` and `templates/`.
+- `skills/<name>/` is what gets installed. Each holds `SKILL.md`, `references/` and `templates/`; some hold `scripts/` (Python 3, standard library only, no network at import, tested in `tests/test_tools.py`). Tools write to the founder's `founder/` workspace (operating contract §8), never into the skill folder.
 - `shared/*.md` is the single source for the operating contract and glossary. Copies in `skills/*/references/` are generated: edit `shared/`, then run `python3 scripts/sync-shared.py`. Never edit the copies.
 - `sources/` holds source cards (original summaries, page references, licence status). Never copyrighted text.
 - `evals/` holds activation cases, scenarios, fixtures and saved results. `evals/fixtures/` contains deliberately insecure sample code for graders; do not "fix" it.

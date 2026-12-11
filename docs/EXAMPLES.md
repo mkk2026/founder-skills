@@ -26,6 +26,14 @@ Expect: a portfolio table using your evidence, a recommendation per product with
 
 Expect: a readiness assessment against what accelerators commonly look for, gaps ranked, and a draft plan. It will not submit an application or contact anyone without your approval, and it will not inflate traction.
 
+Then build the raise with the tools: "Build my 36-month model", "Find seed funds that filed Form D in Texas this year", "Pick today's investors to email and draft the emails", "Review this term sheet". The model, investor list and drafts land in `founder/`; nothing is sent without you.
+
+## 4b. What do users hate about the competition? (market-intelligence)
+
+> "What do people on Hacker News, Stack Overflow and GitHub complain about in Jira and Linear?"
+
+Expect: a summary with pain signals (switching, price, missing features, workarounds), recurring phrases and the strongest posts with links, saved in `founder/research/community/`. Treat it as leads for interviews, not proof.
+
 ## 5. First customers on a small budget (go-to-market)
 
 > "B2B tool, $500 a month for marketing. How do I get the first 20 paying customers?"

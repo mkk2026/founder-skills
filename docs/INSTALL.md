@@ -1,6 +1,6 @@
 # Install, use, update and remove
 
-Requirements: `bash` (3.2 or later) and, for validation, `python3` (3.10 or later). Run every command from the repository root.
+Requirements: `bash` (3.2 or later) and `python3` (3.10 or later) for validation and for the tools inside the skills (standard library only, nothing to install). Run every command from the repository root.
 
 `scripts/install.sh` copies each `skills/<name>/` folder into an agent's skills folder and leaves a marker file, `.installed-by-founders-strategy-skill`, in each copy. It validates the pack first and stops if validation fails (`--skip-validate` overrides this). It never overwrites an existing folder unless you pass `--force`, and then it moves the old copy to a `skills-backups/` folder beside the skills folder first.
 
