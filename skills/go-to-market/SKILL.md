@@ -54,7 +54,9 @@ Map the lifecycle after the sale: onboarding to the activation event, habit, val
 
 ## Output
 
-Lead with the recommended motion and why it fits the buyer. Then the segment, positioning, channels with costs and thresholds, experiments, the metrics and review cadence, and what not to do yet. End with the specialist finding block (contract §4) when working for the coordinator.
+Lead with the recommended motion and why it fits the buyer. Then the segment, positioning, channels with costs and thresholds (a number that means keep going, a number that means stop, and the date you check), experiments, the metrics and review cadence, and what not to do yet. End with the specialist finding block (contract §4) when working for the coordinator.
+
+Every recommended action carries three things: its risk class (R0 to R3, contract §2; for R3, list the questions and name the kind of professional to ask), how to undo it or why it cannot be undone, and a measurable rule (metric, threshold and review date) that says when it worked or when to stop.
 
 ## Guardrails
 

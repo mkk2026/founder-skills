@@ -56,7 +56,9 @@ List the things that would stop the company: key-person dependency, single accou
 
 ## Output
 
-Lead with the proposed system in one paragraph and the hours it frees. Then the cadence, task classification, metrics, SOPs or automation specs, risks, and a two-week rollout plan. End with the specialist finding block (contract §4) when working for the coordinator.
+Lead with the proposed system in one paragraph and the hours it frees. Then the cadence, task classification (every recurring task marked automate, delegate, batch, drop or keep, with the reason), metrics, SOPs or automation specs, risks, and a two-week rollout plan. End with the specialist finding block (contract §4) when working for the coordinator.
+
+Every recommended action carries three things: its risk class (R0 to R3, contract §2; for R3, list the questions and name the kind of professional to ask), how to undo it or why it cannot be undone, and a measurable rule (metric, threshold and review date) that says when it worked or when to stop.
 
 ## Guardrails
 

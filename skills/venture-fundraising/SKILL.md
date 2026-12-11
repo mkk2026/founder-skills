@@ -77,7 +77,9 @@ Monthly, from `templates/investor-update.md`: same metrics every month, bad news
 
 ## Output
 
-Lead with the verdict or recommendation. Then the claim audit summary, the evidence, gaps and their fixes, and the next actions. End with the specialist finding block (contract §4) when working for the coordinator.
+Lead with the verdict or recommendation. Then the claim audit summary, the evidence, gaps and their fixes (split into gaps that can close within a month and those that cannot), and the next actions. Do not pick a specific investor, programme or fund unless the user asked for one. End with the specialist finding block (contract §4) when working for the coordinator.
+
+Every recommended action carries three things: its risk class (R0 to R3, contract §2; for R3, list the questions and name the kind of professional to ask), how to undo it or why it cannot be undone, and a measurable rule (metric, threshold and review date) that says when it worked or when to stop.
 
 ## Guardrails
 

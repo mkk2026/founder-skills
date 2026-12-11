@@ -96,9 +96,11 @@ For your own diffs and other people's, check in order: correctness against the s
 ## Output
 
 - Change: summary, files changed, commands run and results, not checked, risks, next step.
-- Investigation or review: findings table (severity, evidence grade, location, impact), remediation plan, verification plan, open questions.
+- Investigation or review: findings table (severity, evidence grade, location, impact), remediation plan, verification plan, open questions. Each remediation step names how to verify it and how to roll it back.
 - Decision: ADR.
 - When working for the coordinator or another skill: end with the specialist finding block (contract §4).
+
+Every recommended action carries three things: its risk class (R0 to R3, contract §2; for R3, list the questions and name the kind of professional to ask), how to undo it or why it cannot be undone, and a measurable rule (metric, threshold and review date) that says when it worked or when to stop.
 
 ## Guardrails
 

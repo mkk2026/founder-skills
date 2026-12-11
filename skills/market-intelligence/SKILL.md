@@ -63,6 +63,8 @@ Assess: demand evidence in the target market, buyer and channel structure, local
 
 Lead with the answer to the decision question and your confidence. Then the evidence table (claim, class, source, date), the analysis, "what we could be wrong about", and the open questions. Keep sourced facts, estimates and assumptions visibly separate. End with the specialist finding block (contract §4) when working for the coordinator.
 
+Every recommended action carries three things: its risk class (R0 to R3, contract §2; for R3, list the questions and name the kind of professional to ask), how to undo it or why it cannot be undone, and a measurable rule (metric, threshold and review date) that says when it worked or when to stop.
+
 ## Guardrails
 
 - Desk research is never Customer evidence.

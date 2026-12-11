@@ -4,6 +4,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: `doc
 
 ## [Unreleased]
 
+### Changed (answer quality)
+- Every skill's Output section now asks for a risk class, a way to undo, and a measurable stop or success rule on each recommended action, the gaps found in the first Codex scenario grading (14 of 20). Skill-specific additions: specialist disagreements laid out before the call (founders-strategy), rollback per remediation step (ai-native-engineering), automate/delegate/batch/drop/keep for every task (founder-operations), keep and stop numbers per channel (go-to-market), gaps split by whether they close within a month (venture-fundraising). Not yet re-graded.
+
 ### Added (case study)
 - `docs/case-studies/plausible/`: the tools run live on public data about Plausible Analytics (not affiliated), with inputs, sources, outputs, images and `run.sh` to reproduce. Shown in the README.
 - `raise_plan.py` and the dashboard now say "No raise needed" when the model never runs out of cash, and show a monthly surplus instead of a negative burn.
