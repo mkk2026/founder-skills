@@ -228,6 +228,14 @@ class CommunityPain(unittest.TestCase):
         calm = cp.post("hn", "2026-12-01", "Acme 2.0 released", "New dashboard and themes", "u2", 1)
         self.assertEqual(cp.signals(calm), [])
 
+    def test_templated_posts_count_once(self):
+        body = "Dear plugin author, we are excited that version six is on the horizon and would appreciate your help keeping this plugin compatible"
+        posts = [cp.post("github", "2026-12-01", "Version 6 compatibility", body, f"u{i}", 0) for i in range(5)]
+        posts.append(cp.post("github", "2026-12-01", "Export is slow", "Export takes ten minutes for a small site and times out", "v", 0))
+        out, notes = cp.collapse_templates(posts)
+        self.assertEqual(len(out), 2)
+        self.assertIn("5 copies", notes[0])
+
     def test_hn_parsing_without_network(self):
         page = {"nbPages": 1, "hits": [
             {"objectID": "1", "title": "Ask HN: Acme is slow", "story_text": "It crashes daily", "points": 12,
@@ -342,6 +350,22 @@ class RaisePlan(unittest.TestCase):
             p = run(VF / "scripts" / "raise_plan.py", str(VF / "templates" / "model-assumptions.example.json"), "--out", str(out))
             self.assertEqual(p.returncode, 0, p.stderr)
             self.assertIn("options", json.loads(out.with_suffix(".json").read_text()))
+
+    def test_profitable_company_needs_no_raise(self):
+        a = dict(self.a, starting_cash=100_000, starting_customers=5_000, price_per_customer_month=20,
+                 team_cost_per_month=20_000, hires=[], funding=[])
+        p = rp.plan(a, 3, [18, 24], 0.2, [4_000_000], 50_000)
+        self.assertTrue(all(o["raise"] == 0 for o in p["options"]))
+        text = rp.report(a, p)
+        self.assertIn("No raise needed", text)
+        self.assertIn("surplus", text)
+        self.assertNotIn("## Dilution", text)
+        with tempfile.TemporaryDirectory() as d:
+            ws = Path(d) / "founder"
+            (ws / "raise").mkdir(parents=True)
+            (ws / "raise" / "raise-plan.json").write_text(json.dumps(p))
+            page, shown = fr.build(ws, None)
+            self.assertIn("No raise needed", page)
 
 
 class FounderReport(unittest.TestCase):

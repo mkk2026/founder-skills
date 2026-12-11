@@ -94,6 +94,7 @@ details{margin-top:14px;font-size:13px}summary{cursor:pointer;color:var(--ink-2)
 .slider input{flex:1;accent-color:var(--ink)}.slider output{font:600 18px var(--display);min-width:9ch;text-align:right;font-variant-numeric:tabular-nums}
 .rounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:8px}
 .round{border-top:3px solid var(--ink);padding-top:12px}.round b{display:block;font:600 28px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.noraise{border-top:3px solid var(--s3,#00b894);padding-top:12px;max-width:60ch}.noraise b{display:block;font:600 28px/1.1 var(--display)}
 .round .dil{font:600 18px var(--display);color:var(--s1)}.round p{margin:6px 0 0;color:var(--ink-2);font-size:13px}
 .foot{color:var(--ink-3);font-size:12px;padding:26px 0 0;border-top:1px solid var(--rule)}
 .empty{padding:60px 0;max-width:60ch}
@@ -426,6 +427,9 @@ def insights(model, assumptions, mkt, wm, rp, pipe, cur) -> tuple[str, str, list
         elif funded > 0 and unfunded_out:
             first_m = int(next(r for r in base if r.get("funding", 0) > 0)["month"])
             verdict = f"Cash lasts {last} months if the month-{first_m} raise closes. Without it, month {unfunded_out}."
+        elif funded <= 0 and all(r["net_burn"] <= 0 for r in base):
+            verdict = (f"Profitable every month, cash grows to {money(base[-1]['cash_end'], cur)} "
+                       f"by month {last}.")
         else:
             verdict = f"Cash lasts all {last} months on the base case."
         down = model.get("downside")
@@ -443,6 +447,9 @@ def insights(model, assumptions, mkt, wm, rp, pipe, cur) -> tuple[str, str, list
         if arr12:
             sub = (f"ARR grows from {money(base[0]['revenue'] * 12, cur)} to {money(arr12, cur)} in a year and "
                    f"{money(arr_end, cur)} by month {last}. Every figure here is an Estimate from your model.")
+        if down and down[-1]["revenue"] < down[0]["revenue"]:
+            items.append(("watch", f"In the downside case ARR shrinks from {money(down[0]['revenue'] * 12, cur)} to "
+                                   f"{money(down[-1]['revenue'] * 12, cur)}: new sign-ups no longer replace the customers who leave."))
         burn_end = base[-1]["net_burn"]
         items.append(("good", f"By month {last} the base case makes more than it spends.") if burn_end <= 0
                      else ("watch", f"Still burning {money(burn_end, cur)} a month at month {last}: another round or a path to break-even is needed."))
@@ -472,7 +479,9 @@ def insights(model, assumptions, mkt, wm, rp, pipe, cur) -> tuple[str, str, list
     if wm and wm.get("openings"):
         o = wm["openings"][0]
         items.append(("info", f"Best opening found: {o['type']} on {o['signal']} ({o['detail']}). A lead for interviews, not proof."))
-    if rp and rp.get("options"):
+    if rp and rp.get("options") and all(o["raise"] <= 0 for o in rp["options"]):
+        items.append(("good", "The model needs no outside money: raising would be a choice to grow faster, not a need."))
+    elif rp and rp.get("options"):
         o = rp["options"][0]
         items.append(("info", f"For {o['runway']} months of runway after closing, the model says raise about {money(o['raise'], rp.get('currency', cur))}."))
     if pipe and pipe.get("sent"):
@@ -571,7 +580,18 @@ def build(ws: Path, title: str | None) -> tuple[str, list[str]]:
                        for k, v in comm.items())
         panels.append('<section class="panel"><header><h2>What people complain about</h2><p class="src">Claim · public posts</p></header>'
                       f'<div><table><thead><tr><th>Search</th><th>Posts</th><th>Pain signals</th></tr></thead><tbody>{rows}</tbody></table></div></section>')
-    if rp:
+    if rp and all(o["raise"] <= 0 for o in rp.get("options", [])):
+        shown.append("raise plan")
+        base_r = rp["results"].get("base") or next(iter(rp["results"].values()))
+        r = base_r[-1]
+        panels.append(
+            '<section class="panel"><header><h2>How much to raise</h2>'
+            f'<p>Base case, closing in month {rp["close_month"]}, with a {rp["buffer"]:.0%} buffer on top of the cash gap.</p>'
+            '<p class="src">Estimate · founder/raise/raise-plan.json</p></header><div class="noraise">'
+            '<b>No raise needed</b><p>In every scenario cash stays above zero without new money. '
+            f'After {r["runway"]} months the base case reaches {esc(money(r["arr_at_end"], rp.get("currency", cur)))} ARR and '
+            f'{r["customers_at_end"]:,.0f} customers on its own revenue. Raise only if the money buys something revenue cannot.</p></div></section>')
+    elif rp:
         shown.append("raise plan")
         rcur = rp.get("currency", cur)
         base_r = rp["results"].get("base") or next(iter(rp["results"].values()))

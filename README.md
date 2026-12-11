@@ -122,6 +122,19 @@ As a plugin, skill names carry the plugin prefix in Claude Code, for example `fo
 
 Then ask in plain language, for example: "Which of my three products should I accelerate, pause or retire?" Full per-agent instructions, updating and removal: [docs/INSTALL.md](docs/INSTALL.md).
 
+## Case study: a real company, run end to end
+
+We ran the tools on **Plausible Analytics**, a bootstrapped web analytics company that publishes its own numbers, using only public data (not affiliated). Live run on 2026-12-11, no AI model in the loop, every input labelled Observed, Estimate or Assumption with its source.
+
+<p align="center"><a href="docs/case-studies/plausible/README.md"><img src="docs/case-studies/plausible/images/dashboard-top.png" alt="Founder dashboard for Plausible Analytics built from public data" width="760"></a></p>
+
+- **Model:** profitable every month on the published figures; in the downside case ARR shrinks from about USD 3.3m to 2.6m, so churn and word of mouth are the numbers to watch.
+- **Raise planner:** no raise needed in any scenario, which matches the company's own statement that it is self-funded with no outside investors.
+- **Market:** base SOM USD 46.6m over three years; the answer depends most on how many site owners would pay at all.
+- **Weakness map:** 718 public posts on Plausible, Google Analytics, Matomo, Fathom and Umami; no clear opening. The run caught a false signal (59 copies of one mass-filed GitHub notice) and the tool was fixed to count such posts once.
+
+Read the [full case study](docs/case-studies/plausible/README.md), with sources, outputs and a one-line command to re-run it.
+
 **New here?** Read the illustrated [user guide (PDF)](docs/Founder-Skills-User-Guide.pdf): install, each skill with example prompts, safety rules and a quick-reference page.
 
 ## What has been tested
@@ -137,7 +150,7 @@ Only what is listed as tested has been run. Everything else is a documented expe
 
 Tested on 2026-12-10, one run per prompt. Counts combine a first run with a rerun of missed prompts after their skill descriptions were sharpened. Scenario grades are a first pass by an AI reviewer and still need a human check. Install and uninstall were tested in a throwaway home folder on macOS.
 
-The Python tools pass 37 offline tests and were run live on macOS on 2026-12-11: App Store reviews, community complaints (Hacker News, Stack Overflow, GitHub), the competitor weakness map, the financial model, the raise planner, market sizing and the dashboard. Not yet run live: SEC Form D search (needs your contact details as the SEC requires), Reddit (needs your own free Reddit API app) and dev.to. The 10 activation prompts added for the tools have not been run.
+The Python tools pass 39 offline tests and were run live on macOS on 2026-12-11: App Store reviews, community complaints (Hacker News, Stack Overflow, GitHub), the competitor weakness map, the financial model, the raise planner, market sizing and the dashboard, including the [Plausible case study](docs/case-studies/plausible/README.md). Not yet run live: SEC Form D search (needs your contact details as the SEC requires), Reddit (needs your own free Reddit API app) and dev.to. The 10 activation prompts added for the tools have not been run.
 
 ## Company context
 

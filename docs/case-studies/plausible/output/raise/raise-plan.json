@@ -1,0 +1,99 @@
+{
+  "close_month": 3,
+  "buffer": 0.2,
+  "results": {
+    "downside": [
+      {
+        "runway": 18,
+        "gap": 0.0,
+        "raise": 0.0,
+        "lowest_cash_without_raise": 841514.3782699999,
+        "runs_out_before_close": false,
+        "arr_at_end": 2812337.410017088,
+        "customers_at_end": 19530.120902896444,
+        "burn_at_end": -82915.72701000495,
+        "default_alive": true
+      },
+      {
+        "runway": 24,
+        "gap": 0.0,
+        "raise": 0.0,
+        "lowest_cash_without_raise": 841514.3782699999,
+        "runs_out_before_close": false,
+        "arr_at_end": 2708250.164344667,
+        "customers_at_end": 18807.292807949078,
+        "burn_at_end": -75473.11766188341,
+        "default_alive": true
+      }
+    ],
+    "base": [
+      {
+        "runway": 18,
+        "gap": 0.0,
+        "raise": 0.0,
+        "lowest_cash_without_raise": 863154.2030000001,
+        "runs_out_before_close": false,
+        "arr_at_end": 3768877.030097216,
+        "customers_at_end": 26172.75715345289,
+        "burn_at_end": -146685.0350153468,
+        "default_alive": true
+      },
+      {
+        "runway": 24,
+        "gap": 0.0,
+        "raise": 0.0,
+        "lowest_cash_without_raise": 863154.2030000001,
+        "runs_out_before_close": false,
+        "arr_at_end": 3874911.69491543,
+        "customers_at_end": 26909.108992468264,
+        "burn_at_end": -153250.55303326764,
+        "default_alive": true
+      }
+    ],
+    "upside": [
+      {
+        "runway": 18,
+        "gap": 0.0,
+        "raise": 0.0,
+        "lowest_cash_without_raise": 880001.27913875,
+        "runs_out_before_close": false,
+        "arr_at_end": 4582192.975809857,
+        "customers_at_end": 31820.78455423512,
+        "burn_at_end": -200906.09806285627,
+        "default_alive": true
+      },
+      {
+        "runway": 24,
+        "gap": 0.0,
+        "raise": 0.0,
+        "lowest_cash_without_raise": 880001.27913875,
+        "runs_out_before_close": false,
+        "arr_at_end": 4893029.2949536415,
+        "customers_at_end": 33979.37010384473,
+        "burn_at_end": -221125.05970248173,
+        "default_alive": true
+      }
+    ]
+  },
+  "options": [
+    {
+      "runway": 18,
+      "raise": 0.0,
+      "dilution": {
+        "20000000": 0.0
+      }
+    },
+    {
+      "runway": 24,
+      "raise": 0.0,
+      "dilution": {
+        "20000000": 0.0
+      }
+    }
+  ],
+  "downside_cover": [
+    0.0,
+    0.0
+  ],
+  "currency": "USD"
+}

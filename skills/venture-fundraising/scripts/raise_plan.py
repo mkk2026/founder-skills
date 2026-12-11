@@ -72,11 +72,22 @@ def money(x: float, cur: str) -> str:
     return fm.money(x, cur)
 
 
+def burn_text(x: float, cur: str) -> str:
+    """Burn as a positive number, or the monthly surplus when the company makes money."""
+    return money(x, cur) if x >= 0 else f"none (surplus {money(-x, cur)})"
+
+
 def report(a: dict, p: dict) -> str:
     cur = a.get("currency", "USD")
     lines = [f"# Raise plan: {a.get('company', 'company')}", "",
              f"Round assumed to close in month {p['close_month']}, with a {p['buffer']:.0%} buffer on top of the cash gap. "
              "Planned funding in the assumptions file is ignored. Every figure is an Estimate from the model.", ""]
+    no_need = all(r["raise"] <= 0 for rs in p["results"].values() for r in rs)
+    if no_need:
+        lines += ["## No raise needed", "",
+                  "In every scenario the model keeps cash above zero for the longest runway without new money. "
+                  "Raising would be a choice (to grow faster or hire ahead of revenue), not a need. "
+                  "If you still want to raise, write down what the money buys that revenue cannot.", ""]
     lines += ["## Round size by runway", "", "| Runway after close | " + " | ".join(p["results"]) + " |",
               "|---|" + "---:|" * len(p["results"])]
     for i, opt in enumerate(p["options"]):
@@ -87,8 +98,8 @@ def report(a: dict, p: dict) -> str:
     base = p["results"].get("base") or next(iter(p["results"].values()))
     for opt, r in zip(p["options"], base):
         lines.append(f"| {r['runway']} months | {money(opt['raise'], cur)} | {money(r['arr_at_end'], cur)} | "
-                     f"{r['customers_at_end']:.0f} | {money(r['burn_at_end'], cur)} | {'yes' if r['default_alive'] else 'no'} |")
-    vals = list(p["options"][0]["dilution"]) if p["options"] else []
+                     f"{r['customers_at_end']:.0f} | {burn_text(r['burn_at_end'], cur)} | {'yes' if r['default_alive'] else 'no'} |")
+    vals = list(p["options"][0]["dilution"]) if p["options"] and not no_need else []
     if vals:
         lines += ["", "## Dilution (new investors' share after the round)", "",
                   "| Raise | " + " | ".join(f"pre-money {money(float(v), cur)}" for v in vals) + " |",
@@ -98,7 +109,7 @@ def report(a: dict, p: dict) -> str:
     lines += ["", "## Read this before choosing", ""]
     if any(r["runs_out_before_close"] for r in base):
         lines.append(f"- **Cash runs out before month {p['close_month']} in the base case.** Close sooner, cut burn, or bridge.")
-    if p.get("downside_cover"):
+    if p.get("downside_cover") and any(x > 0 for x in p["downside_cover"]):
         lines.append(f"- The downside case would need {', '.join(money(x, cur) for x in p['downside_cover'])} "
                      "for the same runways. If that is far above the base, the plan depends on growth you have not proven.")
     if base and not base[-1]["default_alive"]:

@@ -1,0 +1,136 @@
+{
+  "built": "2026-12-11",
+  "table": {
+    "Plausible": {
+      "posts": 165,
+      "pain_posts": 38,
+      "counts": {
+        "frustration": 5,
+        "switching": 5,
+        "price": 3,
+        "missing feature": 25,
+        "workaround": 0,
+        "reliability": 5,
+        "complexity": 4,
+        "support": 0,
+        "leaving": 0
+      },
+      "rate": {
+        "frustration": 3.0303030303030303,
+        "switching": 3.0303030303030303,
+        "price": 1.8181818181818181,
+        "missing feature": 15.151515151515152,
+        "workaround": 0.0,
+        "reliability": 3.0303030303030303,
+        "complexity": 2.4242424242424243,
+        "support": 0.0,
+        "leaving": 0.0
+      }
+    },
+    "Google Analytics": {
+      "posts": 225,
+      "pain_posts": 55,
+      "counts": {
+        "frustration": 9,
+        "switching": 8,
+        "price": 3,
+        "missing feature": 17,
+        "workaround": 6,
+        "reliability": 11,
+        "complexity": 7,
+        "support": 1,
+        "leaving": 2
+      },
+      "rate": {
+        "frustration": 4.0,
+        "switching": 3.5555555555555554,
+        "price": 1.3333333333333333,
+        "missing feature": 7.555555555555555,
+        "workaround": 2.6666666666666665,
+        "reliability": 4.888888888888889,
+        "complexity": 3.111111111111111,
+        "support": 0.4444444444444444,
+        "leaving": 0.8888888888888888
+      }
+    },
+    "Matomo": {
+      "posts": 143,
+      "pain_posts": 29,
+      "counts": {
+        "frustration": 2,
+        "switching": 1,
+        "price": 2,
+        "missing feature": 14,
+        "workaround": 3,
+        "reliability": 7,
+        "complexity": 2,
+        "support": 1,
+        "leaving": 1
+      },
+      "rate": {
+        "frustration": 1.3986013986013985,
+        "switching": 0.6993006993006993,
+        "price": 1.3986013986013985,
+        "missing feature": 9.79020979020979,
+        "workaround": 2.097902097902098,
+        "reliability": 4.895104895104895,
+        "complexity": 1.3986013986013985,
+        "support": 0.6993006993006993,
+        "leaving": 0.6993006993006993
+      }
+    },
+    "Fathom": {
+      "posts": 45,
+      "pain_posts": 3,
+      "counts": {
+        "frustration": 0,
+        "switching": 0,
+        "price": 0,
+        "missing feature": 3,
+        "workaround": 0,
+        "reliability": 0,
+        "complexity": 0,
+        "support": 0,
+        "leaving": 0
+      },
+      "rate": {
+        "frustration": 0.0,
+        "switching": 0.0,
+        "price": 0.0,
+        "missing feature": 6.666666666666667,
+        "workaround": 0.0,
+        "reliability": 0.0,
+        "complexity": 0.0,
+        "support": 0.0,
+        "leaving": 0.0
+      }
+    },
+    "Umami": {
+      "posts": 140,
+      "pain_posts": 35,
+      "counts": {
+        "frustration": 4,
+        "switching": 7,
+        "price": 2,
+        "missing feature": 20,
+        "workaround": 4,
+        "reliability": 3,
+        "complexity": 0,
+        "support": 1,
+        "leaving": 2
+      },
+      "rate": {
+        "frustration": 2.857142857142857,
+        "switching": 5.0,
+        "price": 1.4285714285714286,
+        "missing feature": 14.285714285714286,
+        "workaround": 2.857142857142857,
+        "reliability": 2.142857142857143,
+        "complexity": 0.0,
+        "support": 0.7142857142857143,
+        "leaving": 1.4285714285714286
+      }
+    }
+  },
+  "openings": []
+}

@@ -267,6 +267,30 @@ def dedupe(posts: list[dict]) -> list[dict]:
     return out
 
 
+def collapse_templates(posts: list[dict], min_copies: int = 3) -> tuple[list[dict], list[str]]:
+    """Count a mass-filed notice once.
+
+    Bots and maintainers sometimes open the same issue on dozens of repos (for example
+    "please make your plugin compatible with version 6"). Left in, one notice looks
+    like a crowd of unhappy users. Posts whose text starts with the same 20 words,
+    seen min_copies times or more, are kept once and reported in the notes.
+    """
+    def key(p: dict) -> str:
+        return " ".join(re.findall(r"[a-z]+", p["text"].lower())[:20])
+    counts = Counter(key(p) for p in posts if len(key(p).split()) >= 12)
+    repeated = {k for k, n in counts.items() if n >= min_copies}
+    out, kept, notes = [], set(), []
+    for p in posts:
+        k = key(p)
+        if k in repeated:
+            if k in kept:
+                continue
+            kept.add(k)
+            notes.append(f"Counted once: {counts[k]} copies of a templated post (\"{p['title'][:60]}\").")
+        out.append(p)
+    return out, notes
+
+
 def phrases(texts: list[str], top: int = 15, exclude: set[str] | None = None) -> list[tuple[str, int]]:
     """Two-word phrases first, then single words; each counted once per post."""
     counter: Counter[str] = Counter()
@@ -369,7 +393,8 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"{s}: failed for '{q}': {e}", file=sys.stderr)
                     continue
                 posts.extend(found)
-    posts = dedupe(posts)
+    posts, collapsed = collapse_templates(dedupe(posts))
+    notes += collapsed
     for p in posts:
         p["signals"] = signals(p)
     fetched = dt.date.today().isoformat()

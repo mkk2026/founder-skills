@@ -1,0 +1,11 @@
+{
+  "market": "Paid, privacy-first web analytics for websites that run Google Analytics today",
+  "currency": "USD",
+  "as_of": "2026-12-11",
+  "som_period": "3 years",
+  "accounts": {"low": 250000000, "base": 305348459, "high": 305348459, "class": "External source", "source": "Netcraft July 2026 Web Server Survey: 305,348,459 domains (low case trims inactive domains, Assumption)"},
+  "share_with_problem": {"low": 0.40, "base": 0.454, "high": 0.50, "class": "External source", "source": "W3Techs, December 2026: Google Analytics is used by 45.4% of all websites"},
+  "annual_price": {"low": 108, "base": 168, "high": 228, "class": "Observed", "source": "plausible.io pricing at 10k pageviews, 2026-12-11: Starter $9, Growth $14, Business $19 a month"},
+  "serviceable_share": {"low": 0.01, "base": 0.02, "high": 0.04, "class": "Assumption", "source": "share of those domains that are active sites whose owners would pay for analytics"},
+  "obtainable_share": {"low": 0.05, "base": 0.10, "high": 0.15, "class": "Assumption", "source": "share of the serviceable market winnable in 3 years against free Google Analytics"}
+}

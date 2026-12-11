@@ -1,0 +1,36 @@
+{
+  "company": "Plausible Analytics (public-data case study)",
+  "currency": "USD",
+  "as_of": "2026-12-11",
+  "starting_cash": 500000,
+  "starting_customers": 23000,
+  "price_per_customer_month": 12,
+  "yearly_price_increase": 0.0,
+  "gross_margin": 0.8,
+  "monthly_churn": 0.015,
+  "marketing_per_month": 0,
+  "marketing_growth_per_month": 0.0,
+  "cac": 100,
+  "organic_new_per_month": 520,
+  "organic_growth_per_month": 0.0,
+  "team_cost_per_month": 88000,
+  "other_costs_per_month": 15000,
+  "other_costs_growth_per_month": 0.005,
+  "hires": [],
+  "funding": [],
+  "scenarios": {
+    "downside": {"growth_factor": 0.6, "churn_factor": 1.5},
+    "base": {"growth_factor": 1.0, "churn_factor": 1.0},
+    "upside": {"growth_factor": 1.4, "churn_factor": 0.75}
+  },
+  "sources": {
+    "starting_customers": {"class": "Observed", "source": "plausible.io homepage, 'Paying subscribers 23k', fetched 2026-12-11"},
+    "price_per_customer_month": {"class": "Estimate", "source": "2022 blog post: $83,637 MRR / 7,000+ subscribers = about $11.95; 2026 plans at 10k pageviews are $9, $14 and $19 a month"},
+    "monthly_churn": {"class": "Assumption", "source": "not disclosed; 2,400 teams have stayed five years or longer (plausible.io/about) suggests low churn"},
+    "organic_new_per_month": {"class": "Estimate", "source": "7,000 subscribers (June 2022) to 23,000 (Dec 2026) is about +300 net a month; plus assumed churn gives about 520 gross new a month"},
+    "marketing_per_month": {"class": "Assumption", "source": "growth modelled as organic only; paid spend not disclosed"},
+    "team_cost_per_month": {"class": "Assumption", "source": "team of 11 (plausible.io/about) x assumed USD 8,000 a month fully loaded"},
+    "gross_margin": {"class": "Assumption", "source": "hosting, payments and support not disclosed"},
+    "starting_cash": {"class": "Assumption", "source": "not disclosed; company says it is self-funded and profitable"}
+  }
+}

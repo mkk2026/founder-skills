@@ -4,6 +4,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: `doc
 
 ## [Unreleased]
 
+### Added (case study)
+- `docs/case-studies/plausible/`: the tools run live on public data about Plausible Analytics (not affiliated), with inputs, sources, outputs, images and `run.sh` to reproduce. Shown in the README.
+- `raise_plan.py` and the dashboard now say "No raise needed" when the model never runs out of cash, and show a monthly surplus instead of a negative burn.
+- `community_pain.py` counts a mass-filed post (three or more copies of the same text) once and notes it in the summary. Found when 59 copies of one notice inflated a competitor's complaints.
+- Dashboard: a profitable-company headline, and a warning when downside ARR shrinks.
+
 ### Added (raise and research toolkit)
 - Shared `founder/` workspace (operating contract v1.2, §8): every skill reads and writes the same files.
 - `market-intelligence`: `scripts/community_pain.py` (complaints from Hacker News, Stack Overflow, GitHub issues, Reddit via the official API, dev.to, or a CSV; pain signals, phrases, strongest posts with links), `scripts/app_reviews.py` (App Store search, ratings and reviews, or CSV import; recurring complaints) and `scripts/market_size.py` (TAM/SAM/SOM, low/base/high, sensitivity, input checks).
@@ -11,7 +17,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: `doc
 - `founders-strategy`: one-page and full business plan template, and `scripts/founder_report.py`, a printable HTML dashboard of everything in `founder/` (runway, ARR, market size and sensitivity, weakness map, round size, investor pipeline).
 - `market-intelligence/scripts/weakness_map.py`: competitor × pain heatmap with soft spots and shared pains.
 - `venture-fundraising/scripts/raise_plan.py`: round size by runway and scenario, milestones at the end of the runway, dilution by valuation.
-- 37 offline tests for the tools (`tests/test_tools.py`) and ten new activation prompts.
+- 39 offline tests for the tools (`tests/test_tools.py`) and ten new activation prompts.
 
 ### Changed
 - `docs/INSTALL.md` status lines now match the tested results.
