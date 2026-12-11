@@ -47,11 +47,11 @@ What to build, for whom, and how to tell whether it works.
 ### `market-intelligence`
 Sourced market and competitor research. Every claim is labelled sourced, estimated or assumed, with dates.
 - Competitor profiles and competitive assessments.
-- Review mining: `scripts/app_reviews.py` pulls public App Store ratings and reviews (or reads your CSV export) and lists what 1–2★ reviewers repeat.
+- Complaint mining: `scripts/community_pain.py` searches Hacker News, Stack Overflow, GitHub issues, Reddit (with your free API app) and dev.to for what people complain about, flags switching, price, missing-feature and workaround posts, and links the strongest ones. Review sites (G2, Capterra) via your CSV. `scripts/app_reviews.py` does the same for App Store apps.
 - Market sizing (TAM, SAM, SOM): `scripts/market_size.py` computes low / base / high from labelled inputs, with a sensitivity table.
 - Segments, industry structure, regulation, market-entry timing.
 
-> "Size the market for scheduling software for physiotherapy clinics."
+> "What do people on Hacker News and Reddit hate about Jira?"
 
 ### `venture-fundraising`
 Whether and how to raise. Never invents traction or investor interest.

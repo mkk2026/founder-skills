@@ -48,3 +48,4 @@
 {"id": "vf-investor-update", "expect": "venture-fundraising", "prompt": "Write this month's update to our investors: revenue grew 12%, we lost a key hire, and we need intros to two logistics buyers."}
 {"id": "mi-app-reviews", "expect": "market-intelligence", "prompt": "Pull the one and two star App Store reviews for the three biggest habit-tracker apps and tell me what users complain about most."}
 {"id": "fs-business-plan", "expect": "founders-strategy", "prompt": "I need a one-page business plan for my bakery delivery startup to show a small-business lender."}
+{"id": "mi-community-pain", "expect": "market-intelligence", "prompt": "Search Hacker News, Reddit and GitHub issues for what developers complain about in the big error-monitoring tools, and show me the strongest posts."}

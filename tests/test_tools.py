@@ -27,6 +27,7 @@ def load(path: Path):
 
 ms = load(MI / "scripts" / "market_size.py")
 ar = load(MI / "scripts" / "app_reviews.py")
+cp = load(MI / "scripts" / "community_pain.py")
 fm = load(VF / "scripts" / "financial_model.py")
 pl = load(VF / "scripts" / "pipeline.py")
 sd = load(VF / "scripts" / "sec_form_d.py")
@@ -209,6 +210,68 @@ class AppReviews(unittest.TestCase):
             summary = (out / "summary.md").read_text()
             self.assertIn("keeps crashing", summary)
             self.assertIn("Claim", summary)
+
+
+class CommunityPain(unittest.TestCase):
+    def test_clean_strips_templates_links_and_markup(self):
+        t = cp.clean("### Steps\n- [x] I have searched [existing](https://x.y/z) issues\nExport is **slow** <b>again</b>")
+        self.assertEqual(t, "Steps Export is slow again")
+
+    def test_signals(self):
+        p = cp.post("hn", "2026-12-01", "Looking for an alternative to Acme",
+                    "Pricing is too expensive and we export to a spreadsheet manually", "u", 3)
+        self.assertEqual(set(cp.signals(p)), {"switching", "price", "workaround"})
+        calm = cp.post("hn", "2026-12-01", "Acme 2.0 released", "New dashboard and themes", "u2", 1)
+        self.assertEqual(cp.signals(calm), [])
+
+    def test_hn_parsing_without_network(self):
+        page = {"nbPages": 1, "hits": [
+            {"objectID": "1", "title": "Ask HN: Acme is slow", "story_text": "It crashes daily", "points": 12,
+             "created_at": "2026-11-01T00:00:00Z", "author": "someone"},
+            {"objectID": "2", "comment_text": "<p>We switched from Acme</p>", "story_title": "Acme",
+             "created_at": "2026-11-02T00:00:00Z", "author": "else"}]}
+        old = cp.get_json
+        cp.get_json = lambda url, headers=None: page
+        try:
+            rows = cp.from_hn("acme", cp.dt.date(2026, 1, 1), 50)
+        finally:
+            cp.get_json = old
+        self.assertEqual([r["url"] for r in rows], ["https://news.ycombinator.com/item?id=1",
+                                                    "https://news.ycombinator.com/item?id=2"])
+        self.assertEqual(rows[1]["text"], "We switched from Acme")
+        self.assertNotIn("author", rows[0])
+
+    def test_reddit_skipped_without_credentials(self):
+        saved = {k: os.environ.pop(k, None) for k in ("REDDIT_CLIENT_ID", "REDDIT_CLIENT_SECRET")}
+        try:
+            self.assertEqual(cp.from_reddit("acme", cp.dt.date(2026, 1, 1), 10, []), [])
+        finally:
+            for k, v in saved.items():
+                if v is not None:
+                    os.environ[k] = v
+
+    def test_csv_mode_and_dedupe(self):
+        with tempfile.TemporaryDirectory() as d:
+            src = Path(d) / "in.csv"
+            src.write_text("source,date,title,text,url\n"
+                           "g2,2026-11-01,Too clunky,Setup is confusing and support never answers,https://e.com/1\n"
+                           "g2,2026-11-01,Too clunky,Setup is confusing and support never answers,https://e.com/1\n"
+                           "g2,2026-11-03,Fine,Does the job,https://e.com/2\n", encoding="utf-8")
+            out = Path(d) / "out"
+            p = run(MI / "scripts" / "community_pain.py", "--from-csv", str(src), "--out", str(out))
+            self.assertEqual(p.returncode, 0, p.stderr)
+            with (out / "posts.csv").open(newline="") as f:
+                rows = list(csv.DictReader(f))
+            self.assertEqual(len(rows), 2)
+            summary = (out / "summary.md").read_text()
+            self.assertIn("complexity", summary)
+            self.assertIn("https://e.com/1", summary)
+            self.assertIn("Claim", summary)
+
+    def test_rejects_unknown_source(self):
+        p = run(MI / "scripts" / "community_pain.py", "--query", "x", "--sources", "hn,twitter")
+        self.assertNotEqual(p.returncode, 0)
+        self.assertIn("twitter", p.stderr)
 
 
 class FormD(unittest.TestCase):

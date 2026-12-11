@@ -1,6 +1,6 @@
 ---
 name: market-intelligence
-description: Sourced market and competitor research for startups. Use for competitor profiles and competitive assessments; mining public reviews and complaints about competing products to find unmet needs; market sizing and TAM, SAM and SOM estimates with stated assumptions; customer segmentation from outside data; industry structure and trends; the regulatory landscape for a product in given countries or regions; market-entry and timing analysis; and spotting strategic openings. Every claim is labelled as sourced, estimated or assumed, with dates. Not for interviewing customers, writing positioning or messaging, or preparing fundraising materials.
+description: Sourced market and competitor research for startups. Use for competitor profiles and competitive assessments; mining public reviews and complaints about competing products (Hacker News, Reddit, Stack Overflow, GitHub issues, developer communities, review sites, app stores) to find unmet needs; market sizing and TAM, SAM and SOM estimates with stated assumptions; customer segmentation from outside data; industry structure and trends; the regulatory landscape for a product in given countries or regions; market-entry and timing analysis; and spotting strategic openings. Every claim is labelled as sourced, estimated or assumed, with dates. Not for interviewing customers, writing positioning or messaging, or preparing fundraising materials.
 ---
 
 # Market intelligence
@@ -34,12 +34,14 @@ Hand off: talking to customers (`product-discovery`), our positioning and messag
 3. Compare on what buyers decide on (workflow fit, trust, integration, switching cost, price), not on feature checklists.
 4. Make the strongest case for why each top competitor beats us. Then state where an opening exists, with its evidence and its fragility.
 
-### Review mining
+### Complaint and review mining
 
-1. Pick the competitors whose customers matter. For apps: `python3 scripts/app_reviews.py --search "<term>"` to find app ids, then `--app-id <id> --out founder/research/reviews/<name>`. For other products, export or copy public reviews into a CSV (columns: rating, title, text, date) and run `--from-csv`.
-2. The script writes `reviews.csv` and `summary.md`: rating spread and the phrases that recur in one- and two-star reviews.
-3. Read the actual reviews behind each phrase before naming a pain. Reviews are Claims from self-selected reviewers, not Customer evidence; under 30 reviews is a hint, not a pattern.
-4. Turn the strongest pains into interview questions for `product-discovery`, not into conclusions.
+1. Pick the competitors, products or problems whose users matter. Search the words those users would type ("jira", "jira alternative", "invoice reminders").
+2. Software and SaaS: `python3 scripts/community_pain.py --query "<words>" --out founder/research/community/<name>`. It searches Hacker News, Stack Overflow and GitHub issues by default; add `--sources reddit` (needs the founder's own free Reddit API app) or `devto`, `--github-repo owner/name` for a competitor's open-source tracker, `--site` for another Stack Exchange site. Review sites such as G2, Capterra and TrustRadius do not allow automated collection: the founder copies reviews into a CSV and runs `--from-csv`.
+3. Mobile apps: `python3 scripts/app_reviews.py --search "<term>"`, then `--app-id <id> --out founder/research/reviews/<name>`.
+4. Both write a CSV and `summary.md`: pain signals (switching, price, missing feature, workaround, reliability...), recurring phrases and the strongest posts with links.
+5. Open the links and read the threads before naming a pain. Posts and reviews are Claims from self-selected people, not Customer evidence; under 30 is a hint, not a pattern.
+6. Turn the strongest pains into interview questions for `product-discovery`, not into conclusions.
 
 ### Market sizing
 
@@ -61,12 +63,12 @@ Lead with the answer to the decision question and your confidence. Then the evid
 
 - Desk research is never Customer evidence.
 - A market size is an Estimate, never a fact, however precise it looks.
-- Use public, logged-out sources at low request rates. Do not scrape or access content in ways that breach a site's terms, and do not collect personal data about individuals; keep reviewer names out of reports.
+- Use public, logged-out sources at low request rates. Do not scrape or access content in ways that breach a site's terms, and do not collect personal data about individuals; keep usernames and reviewer names out of reports. Use official APIs where a site has one, and never log in as the founder to collect posts.
 - Do not contact competitors, customers or analysts without approval (R2).
 
 ## References
 
 - `references/research-methods.md`: source grading, sizing methods, segmentation, trend analysis, sources of advantage, first-segment sizing.
 - `templates/competitor-profile.md`, `templates/market-sizing.md`, `templates/market-size-inputs.example.json`.
-- Scripts (Python 3, standard library only): `scripts/app_reviews.py`, `scripts/market_size.py`. Outputs go under `founder/research/` (contract §8).
+- Scripts (Python 3, standard library only): `scripts/community_pain.py`, `scripts/app_reviews.py`, `scripts/market_size.py`. Outputs go under `founder/research/` (contract §8).
 - Shared: `references/operating-contract.md`, `references/glossary.md`, `references/skill-map.md`, `references/company-context-template.md`.
