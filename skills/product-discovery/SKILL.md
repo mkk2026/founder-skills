@@ -69,6 +69,6 @@ Lead with the answer (for example "not yet validated: 2 of 9 interviewees have t
 
 ## References
 
-- `references/discovery-methods.md`: interview technique, synthesis, JTBD, metrics and PMF signals, experiment design.
+- `references/discovery-methods.md`: interview technique, synthesis, JTBD, metrics and PMF signals, experiment design, ask-to-buy test.
 - `templates/interview-guide.md`, `templates/prd.md`, `templates/experiment-card.md`.
 - Shared: `references/operating-contract.md`, `references/glossary.md`, `references/skill-map.md`, `references/company-context-template.md`.

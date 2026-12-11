@@ -76,7 +76,7 @@ You may disagree with a specialist. Say so, with the evidence that leads you els
 
 ### 6. Recommend
 
-Use the decision tools in `references/decision-tools.md` at the depth the stakes need: evidence ledger, risk-first prioritisation, pre-mortem, build/buy/partner/defer, business-model check. For a consequential or hard-to-reverse decision, write it up with `templates/decision-memo.md`.
+Use the decision tools in `references/decision-tools.md` at the depth the stakes need: evidence ledger, risk-first prioritisation, pre-mortem, build/buy/partner/defer, business-model check. For a consequential or hard-to-reverse decision, write it up with `templates/decision-memo.md`. For a new venture, pivot or product line, run `references/opportunity-tests.md` first.
 
 A recommendation always includes what would change it and the next action with an owner and a date.
 
@@ -109,6 +109,7 @@ Use a table when comparing options or products. Keep a quick answer short.
 - `references/lifecycle-stages.md`: stage questions, required work, evidence standards and exit gates.
 - `references/portfolio.md`: multi-product assessment, allocation verbs, status ladder.
 - `references/decision-tools.md`: evidence ledger, prioritisation, decision memo, pre-mortem, build/buy/partner/defer, business-model check.
+- `references/opportunity-tests.md`: seven questions for a new venture, sources of lasting advantage, start small, the vetting loop, fit means paying, foundations.
 - `references/founder-playbook-framework.md`: summary of the source playbook and how this skill extends it.
 - `references/operating-contract.md`, `references/glossary.md`, `references/skill-map.md`, `references/company-context-template.md`: shared by all seven skills.
 - `templates/decision-memo.md`: written decision record.

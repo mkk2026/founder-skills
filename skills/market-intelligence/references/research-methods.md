@@ -31,3 +31,11 @@ For each trend: what is changing, evidence and date, who it affects, whether it 
 ## Competitor review mining
 
 Public reviews and community threads about competitors are free qualitative research. Count recurring complaints, note dates (old complaints may be fixed), and treat them as Claims from self-selected reviewers.
+
+## Advantage and first segment (from the Zero to One source card)
+
+When assessing a competitive position, check four sources of lasting advantage: proprietary technology well beyond substitutes, network effects, economies of scale, and brand earned through the product. Report which exist, which are plausible, and which are absent, with evidence classes.
+
+Size the first segment separately from the eventual market: a small, reachable group of buyers who share the problem and talk to each other. A venture that cannot name and count its first segment has a sizing gap, however large the TAM.
+
+Beware market definitions that make a company look unique (a narrow intersection of categories) or tiny (one sliver of a huge, crowded market). State the definition, then check it against how buyers actually compare options.

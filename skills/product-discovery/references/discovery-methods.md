@@ -41,3 +41,7 @@ No single number settles it. Look for several together, in one named segment, su
 ## Experiments
 
 Each experiment states: hypothesis, the riskiest assumption it tests, method, audience and sample size, the metric, success and failure thresholds set before running, duration, cost, and the decision each outcome leads to. Prefer experiments that can fail cheaply. Common types: concierge or manual service, fake-door test, landing-page test with a real call to action, pre-sale or letter of intent, prototype walkthrough, pricing interview (with `go-to-market`).
+
+## Ask to buy (from the Startup Playbook source card)
+
+The strongest early test of fit is a request to commit: a stated price, a stated start date, and a payment, deposit or signed order. Record who said yes, at what price, and who said no and why. Compliments, waitlist sign-ups and "I would pay" are Claims until money or a signature follows. Hand pricing decisions to `go-to-market`; any request that charges a real customer is R2 and needs the founder's approval.

@@ -10,6 +10,9 @@ Agents act on the context they are given. Most poor agent output is a context pr
 - Give each task the spec, the relevant files and the verification command. Do not paste the whole repository.
 - Record decisions in ADRs so the next session does not reopen them.
 
+### The instructions file checklist
+Keep it short and current. Cover: what the project is and who it serves (two to four sentences); the exact stack, with versions where behaviour depends on them; structure and the reason for it; coding conventions, pointing to enforced linters; preferred patterns and libraries where there are several ways; and explicit exclusions (libraries, patterns and approaches not to use). Exclusions prevent technically valid but wrong choices. Plus the verification commands and the actions that need approval.
+
 ## Task design for agents
 
 - One task, one outcome, one verification. "Add rate limiting to the login route; test: 6th attempt in a minute returns 429" beats "improve security".
@@ -20,6 +23,15 @@ Agents act on the context they are given. Most poor agent output is a context pr
 ## Reviewing generated code
 
 Generated code fails in characteristic ways: plausible but wrong API usage, tests that assert the implementation instead of the behaviour, silent scope creep, swallowed errors, hard-coded values, insecure defaults copied from examples, and invented dependencies. Review for these specifically. Run it; do not review it only by reading.
+
+### Two-pass review
+First an agent pass for questions with a right answer: security, logic, performance, error handling, missing tests. Then a person for business correctness, architectural fit and conventions. Neither replaces the other; record both outcomes.
+
+### Debugging brief
+Before asking an agent to debug, assemble: the exact symptom; when it started and what changed; frequency and scope; full error output; the relevant code and configuration; environment and versions; what was already tried. Missing items are the first thing to collect.
+
+### Invented facts
+Models produce plausible text even without the answer, so invented specifics cluster in citations, figures, names, versions and recent events. Work from supplied sources rather than recall; verify the load-bearing specifics, not the prose; ask for sources and stated uncertainty; accept "unknown" as an answer; scale checking to the cost of being wrong.
 
 ## Multi-agent coordination
 
@@ -36,6 +48,9 @@ Agents may investigate, plan, write code and run local checks on their own (R0).
 ## Production feedback
 
 After release, feed real signals back: error reports and traces into bug tickets with reproduction steps, performance data into budgets, user behaviour into product questions (handed to `product-discovery`), incidents into runbooks and tests.
+
+### Measuring the effect
+Judge agent-assisted delivery against a baseline: cycle time, review time, escaped defects, test coverage, cost per merged change. Report measured changes only; do not assume improvement.
 
 ## Knowledge capture
 

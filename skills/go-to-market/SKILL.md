@@ -65,6 +65,6 @@ Lead with the recommended motion and why it fits the buyer. Then the segment, po
 
 ## References
 
-- `references/gtm-methods.md`: channel fit, unit economics, sales motions, experiment design, retention programmes.
+- `references/gtm-methods.md`: channel fit, unit economics, sales motions, experiment design, retention programmes, distribution fit by deal size, differentiation axes, embedded delivery.
 - `templates/gtm-plan.md`, `templates/growth-experiment.md`.
 - Shared: `references/operating-contract.md`, `references/glossary.md`, `references/skill-map.md`, `references/company-context-template.md`.

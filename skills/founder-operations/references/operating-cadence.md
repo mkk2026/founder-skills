@@ -29,3 +29,11 @@ Write an SOP when a task recurs, is error-prone, or must be handed over. Keep it
 ## Founder bottleneck audit (monthly)
 
 What waited on the founder this month? Which of those could be decided by a documented rule, delegated with decision rights, or automated? What genuinely needed founder judgment?
+
+## Company hygiene (from the Startup Playbook source card)
+
+Basic controls that protect a small company: separate company bank accounts, two people (or a documented rule) for payments above a threshold, a monthly reconciliation of bank, card and payment-processor records, a register of contracts and renewal dates, and an IP assignment for everyone who writes code or content. Any change to payment controls or permissions is R2.
+
+## Exceptions in automations (from the Agentic Design Patterns source card)
+
+Every automation names what it does when a step fails: retry with a limit, fall back to a safe default, or stop and alert a named owner. Log each run with inputs, outputs and the decision taken. Steps that spend money, contact customers or change records keep a human approval point unless the founder has approved a standing rule for that exact case.

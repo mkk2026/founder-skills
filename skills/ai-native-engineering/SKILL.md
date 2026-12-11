@@ -112,9 +112,10 @@ For your own diffs and other people's, check in order: correctness against the s
 ## References
 
 - `references/delivery-loops.md`: spec-driven delivery, slicing, test and evaluation strategy, CI/CD.
-- `references/production-readiness.md`: readiness review with the evidence each item needs.
+- `references/production-readiness.md`: readiness review with the evidence each item needs, failure handling, release and rollback with numeric stop rules, architecture decision checklist.
 - `references/security-review.md`: threat modelling, configuration defaults, dependencies and supply chain, secrets, data.
-- `references/agentic-engineering.md`: context engineering, agent task design, multi-agent coordination, review of generated code, knowledge capture.
+- `references/agentic-engineering.md`: context engineering, agent task design, multi-agent coordination, review of generated code, knowledge capture, instructions-file checklist, debugging brief.
+- `references/agent-system-patterns.md`: design patterns and controls for building AI agent features (routing, tools, memory, guardrails, human approval, evaluation).
 - `references/agent-notes/`: notes for specific coding agents.
 - `templates/spec.md`, `templates/adr.md`, `templates/investigation-report.md`.
 - Shared: `references/operating-contract.md`, `references/glossary.md`, `references/skill-map.md`, `references/company-context-template.md`.

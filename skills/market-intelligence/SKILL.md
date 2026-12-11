@@ -59,6 +59,6 @@ Lead with the answer to the decision question and your confidence. Then the evid
 
 ## References
 
-- `references/research-methods.md`: source grading, sizing methods, segmentation, trend analysis.
+- `references/research-methods.md`: source grading, sizing methods, segmentation, trend analysis, sources of advantage, first-segment sizing.
 - `templates/competitor-profile.md`, `templates/market-sizing.md`.
 - Shared: `references/operating-contract.md`, `references/glossary.md`, `references/skill-map.md`, `references/company-context-template.md`.

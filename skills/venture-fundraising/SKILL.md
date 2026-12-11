@@ -70,6 +70,6 @@ Lead with the verdict or recommendation. Then the claim audit summary, the evide
 
 ## References
 
-- `references/fundraising-guide.md`: funding paths, readiness by stage, investor research, dilution basics, diligence.
+- `references/fundraising-guide.md`: funding paths, readiness by stage, investor research, dilution basics, diligence, how much to raise, founder equity ground rules.
 - `templates/readiness-assessment.md`, `templates/deck-review.md`.
 - Shared: `references/operating-contract.md`, `references/glossary.md`, `references/skill-map.md`, `references/company-context-template.md`.

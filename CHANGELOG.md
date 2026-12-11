@@ -9,6 +9,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: `doc
 - Evaluation runners give Codex an isolated home (only a link to the login), save agent errors in scenario transcripts, and validate once per run.
 
 ### Added
+- Eight new source cards (Zero to One, The Startup Playbook, Agentic Design Patterns, The Modern Systems Engineering, The Forward Deployed Engineer, Claude AI Bible, Claude Code Mastery, The Claude Code Developer Playbook), written as original summaries with chapter references only. The books themselves are not in the repository.
+- `founders-strategy/references/opportunity-tests.md` (seven questions, sources of advantage, start small, vetting loop, fit means paying, foundations).
+- `ai-native-engineering/references/agent-system-patterns.md`, plus failure handling, release and rollback with numeric stop rules, and an architecture decision checklist in `production-readiness.md`.
+- New sections in the market, go-to-market, fundraising, discovery and operations references drawn from those cards.
 - First real test results for Claude Code and Codex (`evals/results/`), and first-pass scenario grades.
 
 ## [0.1.0] - not yet released

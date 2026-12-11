@@ -66,6 +66,6 @@ Lead with the proposed system in one paragraph and the hours it frees. Then the 
 
 ## References
 
-- `references/operating-cadence.md`: review rhythms, metrics per review, work-in-progress limits, SOP and automation practices.
+- `references/operating-cadence.md`: review rhythms, metrics per review, work-in-progress limits, SOP and automation practices, company hygiene and payment controls, exceptions in automations.
 - `templates/weekly-review.md`, `templates/sop.md`, `templates/automation-spec.md`.
 - Shared: `references/operating-contract.md`, `references/glossary.md`, `references/skill-map.md`, `references/company-context-template.md`.

@@ -37,3 +37,13 @@ Terms, valuation and instrument choice need a qualified lawyer (R3).
 ## Diligence
 
 Investors check what you claimed. Typical requests: corporate documents, cap table, IP assignments from everyone who wrote code, customer contracts, financial statements, metric definitions and the raw data behind them, security posture, and references. Inconsistency between the deck and the data room damages trust more than a weak number.
+
+## Power law and how much to raise (from the Zero to One and Startup Playbook source cards)
+
+Venture returns concentrate in a few companies, so venture investors look for a credible path to a very large outcome. If the honest outcome is a good, profitable business of modest size, say so and point to revenue, bootstrapping, angels or non-dilutive funding instead of forcing a venture story.
+
+Raise enough to reach the next proof point that changes the company's value (with a buffer for delay), not the most you can get. Name the milestone, the months of runway, and the evidence it should produce.
+
+## Founder equity ground rules (from the Startup Playbook source card)
+
+Before outside money: agree the split in writing, put every founder's shares on vesting (a multi-year schedule with a cliff is the common default), make sure all IP is assigned to the company, and keep a clean cap table. Investors check these in diligence. Structure and terms are R3: recommend a qualified lawyer.

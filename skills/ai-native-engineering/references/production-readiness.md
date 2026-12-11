@@ -27,6 +27,13 @@ For each item record: status (met / not met / not applicable / unknown), the evi
 - Capacity: expected load measured or estimated with stated assumptions; the first bottleneck is known.
 - Single points of failure listed with a decision for each.
 
+## Failure handling (detail)
+- Every remote call has a deadline shorter than the caller's remaining time budget, and the budget is passed downstream.
+- Retries are bounded, jittered, limited to errors likely to be transient, and capped by a retry budget so callers cannot overwhelm a recovering dependency.
+- Circuit breakers, separate resource pools and concurrency limits keep one failing dependency from taking down the rest.
+- Fallbacks are honest: serving stale read-only data can be fine; reporting an unconfirmed payment, write or send as successful is not.
+- Failure behaviour (latency, lost connections, killed instances, queue backlog) is tested against a stated hypothesis before an incident tests it.
+
 ## Observability
 - Structured logs without secrets or unnecessary personal data.
 - Metrics for traffic, errors, latency and saturation on critical paths.
@@ -38,9 +45,25 @@ For each item record: status (met / not met / not applicable / unknown), the evi
 - Runbooks for the likely incidents. An on-call owner exists, even if it is the founder.
 - Environment parity: staging matches production in runtime, configuration shape and dependency versions, or the differences are listed.
 
+## Release and rollback
+Every change that reaches users has a written rollback before it ships:
+- **Exposure:** how it reaches users (all at once, canary cohort, feature flag, blue-green) and the guardrail signals that must stay healthy to widen it.
+- **Stop rule:** the numeric threshold that halts expansion (for example error rate or p95 latency above the pre-release baseline by a stated margin, or any failed domain check). Halting expansion comes first; rolling back comes second, once data compatibility makes it safe.
+- **Compatibility:** old and new versions run side by side during rollout, so schemas, APIs, caches and messages work both ways. Schema changes go expand, migrate, contract, each step separately reversible.
+- **Rollback steps:** the exact action, who can take it, how long it takes, and what cannot be undone (sent messages, charged payments, deleted data). Irreversible effects are R2 and need approval before release.
+- **Flags:** every feature flag has an owner and a removal date.
+
 ## Disaster recovery
 - Recovery point and recovery time objectives are stated and match what the business can tolerate.
 - The restore and failover steps have been run at least once.
+
+## Readiness questions by area
+Workload (reads, writes, bursts, latency, retention) · ownership of each service and dataset · correctness invariants and acceptable staleness · traffic limits and overload behaviour · partitions, replicas, backups and restores · idempotent consumers, dead-letter queues and replay · identities, permissions, tenants, secrets and audit evidence · objectives, traces and deploy markers · compatibility and rollback verification · recovery objectives, runbooks, owners and the date of the last drill.
+
+## Architecture decision checklist
+Record in the decision record: the measurable pressure that justifies the change; alternatives and why they lost; new failure modes, costs and operating duties; how it will be tested, rolled out and recovered; which assumptions would reopen it; who owns migration, operation and eventual removal.
+
+Sources: practices cross-checked with `sources/modern-systems-engineering/` and established reliability literature.
 
 ## Verdict
 
