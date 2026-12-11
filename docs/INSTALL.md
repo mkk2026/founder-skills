@@ -12,13 +12,13 @@ Status uses three words: **tested** (run here, result saved under `evals/results
 
 - Install: `scripts/install.sh --target claude` → `~/.claude/skills/<name>/`. Project scope: `scripts/install.sh --target claude --scope project --project DIR` → `DIR/.claude/skills/<name>/`.
 - Invocation: Claude Code loads a skill when your request matches its description (documented). Naming the skill in your request, for example "use founders-strategy to…", also works (documented). Typing `/<skill-name>` is documented by the vendor but is untested here; do not rely on it in scripts.
-- Status: install path and activation **untested**. If an older copy of `founders-strategy` already sits in `~/.claude/skills/`, install skips it; use `--force` to replace it (the old copy is backed up).
+- Status: install path and activation **tested** with Claude Code 2.1.285 (34 of 36 should-load prompts; see the README results table). If an older copy of `founders-strategy` already sits in `~/.claude/skills/`, install skips it; use `--force` to replace it (the old copy is backed up).
 
 ### Codex
 
 - Install: `scripts/install.sh --target agents` → `~/.agents/skills/<name>/`. Project scope puts them in `DIR/.agents/skills/`; Codex reads that folder from the current directory up to the repository root.
 - Invocation: matched by description, or mention the skill as `$<skill-name>` (documented).
-- Status: discovery **tested** with Codex 0.163 (the skills are listed). Activation smoke run: the negative case passed, the positive case failed (the skill was listed but not opened). Full activation run pending.
+- Status: discovery and activation **tested** with Codex 0.163 (34 of 36 should-load prompts, 8 of 8 should-not prompts; see the README results table).
 
 ### Gemini CLI
 

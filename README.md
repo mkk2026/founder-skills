@@ -92,6 +92,8 @@ scripts/install.sh                # install for your user account
 
 Then ask in plain language, for example: "Which of my three products should I accelerate, pause or retire?" Full per-agent instructions, updating and removal: [docs/INSTALL.md](docs/INSTALL.md).
 
+**New here?** Read the illustrated [user guide (PDF)](docs/Founder-Skills-User-Guide.pdf): install, each skill with example prompts, safety rules and a quick-reference page.
+
 ## What has been tested
 
 Only what is listed as tested has been run. Everything else is a documented expectation. Full results are in `evals/results/`; how to reproduce them is in [docs/TESTING.md](docs/TESTING.md).
@@ -116,7 +118,7 @@ The skills are general-purpose and contain no company data. To give them your co
 - `sources/`: source cards for books and reports the skills draw on. Summaries only, never copyrighted text.
 - `evals/`: activation cases, scenario evaluations, fixtures and saved results.
 - `scripts/`: install, uninstall, sync, validate and the evaluation runners.
-- `docs/`: install, testing, examples, licensing, versioning and project plans.
+- `docs/`: the user guide (PDF, with its source in `docs/guide/`), install, testing, examples, licensing, versioning and project plans.
 
 ## Contributing, security, licence
 

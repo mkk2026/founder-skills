@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Founder Skills: User Guide</title>
+<style>
+@page { size: A4; margin: 18mm 17mm 20mm 17mm;
+  @bottom-center { content: counter(page); font: 9pt Inter, Helvetica, Arial, sans-serif; color: #64748b; } }
+@page :first { margin: 0; @bottom-center { content: none; } }
+* { box-sizing: border-box; }
+body { font-family: Inter, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10.2pt; line-height: 1.5; color: #1e293b; margin: 0; }
+h1, h2, h3 { color: #0f172a; line-height: 1.2; }
+h1 { font-size: 22pt; margin: 0 0 4mm; padding-bottom: 2mm; border-bottom: 3px solid #fb923c; break-after: avoid; }
+h2 { font-size: 13.5pt; margin: 6mm 0 2mm; break-after: avoid; }
+h3 { font-size: 11pt; margin: 4mm 0 1.5mm; break-after: avoid; }
+p { margin: 0 0 2.6mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 5.5mm; }
+li { margin-bottom: 1mm; }
+code { font-family: "DejaVu Sans Mono", Menlo, monospace; font-size: 8.6pt; background: #f1f5f9; padding: 0.3mm 1mm; border-radius: 1mm; }
+pre { font-family: "DejaVu Sans Mono", Menlo, monospace; font-size: 8.6pt; background: #0f172a; color: #e2e8f0; padding: 3mm 4mm; border-radius: 2mm; margin: 0 0 3mm; white-space: pre-wrap; break-inside: avoid; }
+pre .c { color: #94a3b8; }
+table { width: 100%; border-collapse: collapse; margin: 1mm 0 4mm; font-size: 9.2pt; break-inside: avoid; }
+th { background: #0f172a; color: #f8fafc; text-align: left; padding: 1.8mm 2.2mm; font-weight: 600; }
+td { border-bottom: 1px solid #e2e8f0; padding: 1.8mm 2.2mm; vertical-align: top; }
+tr:nth-child(even) td { background: #f8fafc; }
+.section { break-before: page; }
+.img { width: 100%; margin: 2mm 0 4mm; border-radius: 2mm; }
+.note { background: #fff7ed; border-left: 4px solid #fb923c; padding: 2.5mm 4mm; margin: 2mm 0 4mm; border-radius: 0 2mm 2mm 0; break-inside: avoid; }
+.note.blue { background: #eff6ff; border-color: #3b82f6; }
+.note.red { background: #fef2f2; border-color: #ef4444; }
+.prompt { background: #f1f5f9; border-radius: 2mm; padding: 2mm 3.5mm; margin: 0 0 2mm; font-style: italic; color: #334155; break-inside: avoid; }
+.prompt::before { content: "\201C"; } .prompt::after { content: "\201D"; }
+.skillhead { display: flex; align-items: baseline; gap: 3mm; margin-bottom: 1mm; }
+.tag { font-size: 8.5pt; font-weight: 600; background: #0f172a; color: #fbbf24; border-radius: 10mm; padding: 0.6mm 3mm; white-space: nowrap; }
+.lede { font-size: 11pt; color: #334155; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.box { border: 1px solid #e2e8f0; border-radius: 2mm; padding: 3mm 4mm; break-inside: avoid; }
+.box h3 { margin-top: 0; }
+.muted { color: #64748b; font-size: 9pt; }
+/* cover */
+.cover { height: 297mm; background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%); color: #f8fafc; padding: 22mm 20mm; position: relative; }
+.cover img { width: 100%; border-radius: 3mm; margin-top: 10mm; }
+.cover .kicker { color: #fbbf24; font-weight: 600; letter-spacing: 0.4mm; text-transform: uppercase; font-size: 10pt; }
+.cover h1 { color: #f8fafc; border: none; font-size: 40pt; margin: 4mm 0 3mm; padding: 0; }
+.cover .sub { font-size: 15pt; color: #cbd5e1; max-width: 150mm; }
+.cover .meta { position: absolute; bottom: 20mm; left: 20mm; right: 20mm; font-size: 9.5pt; color: #94a3b8; border-top: 1px solid #334155; padding-top: 4mm; }
+.toc { list-style: none; padding: 0; columns: 2; column-gap: 8mm; }
+.toc li { padding: 1.4mm 0; border-bottom: 1px dotted #cbd5e1; break-inside: avoid; }
+.toc b { color: #fb923c; display: inline-block; width: 7mm; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="kicker">User guide · version 0.1.0</div>
+  <h1>Founder Skills</h1>
+  <div class="sub">Seven skills that help a founder decide, build and run a company with AI agents. How to install them, what each one does, and how to get good answers from them.</div>
+  <img src="../images/banner.svg" alt="Founder Skills banner">
+  <div class="meta">Apache-2.0 licence · Open SKILL.md format · Guide dated 11 December 2026<br>The skills support decisions. They do not replace legal, tax, financial or security professionals.</div>
+</div>
+
+<div class="section">
+<h1>Contents</h1>
+<ol class="toc">
+  <li><b>1</b>What Founder Skills is</li>
+  <li><b>2</b>How the skills think</li>
+  <li><b>3</b>Install</li>
+  <li><b>4</b>Using the skills</li>
+  <li><b>5</b>founders-strategy</li>
+  <li><b>6</b>ai-native-engineering</li>
+  <li><b>7</b>product-discovery</li>
+  <li><b>8</b>market-intelligence</li>
+  <li><b>9</b>venture-fundraising</li>
+  <li><b>10</b>go-to-market</li>
+  <li><b>11</b>founder-operations</li>
+  <li><b>12</b>End-to-end workflows</li>
+  <li><b>13</b>Getting better answers</li>
+  <li><b>14</b>Update, remove, troubleshoot</li>
+  <li><b>15</b>What has been tested</li>
+  <li><b>16</b>Where the knowledge comes from</li>
+  <li><b>17</b>Quick reference</li>
+</ol>
+
+</div>
+<div class="section">
+<h1>1. What Founder Skills is</h1>
+<p class="lede">A skill is a folder of instructions an AI agent loads when your request matches it. Founder Skills is a set of seven, written for founders of early-stage companies, especially solo founders and small teams who build with AI coding agents.</p>
+<p>The skills use the open <code>SKILL.md</code> format, so the same files work with any agent that supports skills. You do not type commands. You ask in plain language, such as "Am I ready to raise?", and the agent loads the skill whose description fits.</p>
+<p>One skill, <code>founders-strategy</code>, acts as the coordinator. It makes the cross-cutting decisions and calls on six specialists when a question needs depth in one area.</p>
+<img class="img" style="width:80%;display:block;margin:2mm auto 0" src="../images/skill-map.svg" alt="Skill map">
+</div>
+
+<div class="section">
+<h1>2. How the skills think</h1>
+<p>All seven skills follow one shared operating contract. It is the reason their answers look alike and the reason they refuse some things. Knowing it helps you read their output.</p>
+<img class="img" src="../images/how-it-works.svg" alt="How a request flows">
+
+<h2>Evidence classes: how sure is each claim?</h2>
+<p>Every claim a recommendation depends on carries a label. A claim only moves to a stronger label when new evidence arrives.</p>
+<table>
+<tr><th style="width:24%">Class</th><th>Means</th><th style="width:34%">Example</th></tr>
+<tr><td><b>Observed</b></td><td>Seen directly in this session</td><td>a file's contents, a command's output</td></tr>
+<tr><td><b>Customer evidence</b></td><td>What real customers did or said</td><td>interviews, payments, renewals, churn</td></tr>
+<tr><td><b>External source</b></td><td>A cited, dated third-party source</td><td>official docs, filings, pricing pages</td></tr>
+<tr><td><b>Claim</b></td><td>Stated by someone, not checked</td><td>your own numbers, a teammate's summary</td></tr>
+<tr><td><b>Assumption</b></td><td>Believed, not yet tested</td><td>"small firms will pay monthly"</td></tr>
+<tr><td><b>Estimate</b></td><td>Output of a model with stated inputs</td><td>a market size, a runway projection</td></tr>
+<tr><td><b>Recommendation</b></td><td>A proposed action built on the above</td><td>"run five interviews before building"</td></tr>
+</table>
+
+</div>
+<div class="section">
+<h2 style="margin-top:0">Risk classes: what needs your approval?</h2>
+<table>
+<tr><th style="width:9%">Class</th><th style="width:30%">Means</th><th>Examples</th><th style="width:25%">Approval</th></tr>
+<tr><td><b>R0</b></td><td>Reversible, stays internal</td><td>analysis, drafts, local files, a local commit</td><td>none</td></tr>
+<tr><td><b>R1</b></td><td>Reversible, but others can see it</td><td>a shared document, a staging change</td><td>says what will be visible first</td></tr>
+<tr><td><b>R2</b></td><td>Hard or impossible to undo</td><td>spending money, deploying, sending external messages, submitting applications, deleting data, pushing, publishing, changing permissions</td><td>your explicit approval, each time</td></tr>
+<tr><td><b>R3</b></td><td>A legal, tax, investment, regulatory or safety call</td><td>"this is compliant", "this is safe to ship to patients"</td><td>never decided by a skill; it names the professional to ask</td></tr>
+</table>
+<div class="note"><b>Approval covers one action.</b> Saying yes to one email does not approve the next one, or the same email later.</div>
+<h2>How the skills work together</h2>
+<p>When the coordinator needs depth, it hands a question to a specialist. The specialist answers with a short <b>finding</b>: its conclusion, the evidence and its class, the risks, and what it could not check. The coordinator combines the findings into one recommendation.</p>
+<p>If two specialists disagree, for example go-to-market wants to launch while product-discovery says the problem is not yet proven, the coordinator does not hide it. It shows both views, says which evidence would settle the question, and recommends the cheapest test that would.</p>
+<div class="note blue"><b>Agreement is not proof.</b> Two AI answers agreeing with each other is not independent validation. Real customers, real data and qualified professionals are.</div>
+</div>
+
+<div class="section">
+<h1>3. Install</h1>
+<p>You need <code>bash</code> and, for the validation step, <code>python3</code> 3.10 or later. Run every command from the folder you download.</p>
+<pre><span class="c"># get the files</span>
+git clone https://github.com/mkk2026/founder-skills.git
+cd founder-skills
+
+<span class="c"># see what would be written, without changing anything</span>
+scripts/install.sh --dry-run
+
+<span class="c"># install for your user account (default: Claude Code and the shared .agents folder)</span>
+scripts/install.sh</pre>
+<p>The installer checks the pack first and stops if anything is wrong. It never overwrites an existing folder unless you add <code>--force</code>, and then it backs up the old copy first.</p>
+
+<h2>Where each agent looks</h2>
+<table>
+<tr><th style="width:20%">Agent</th><th style="width:30%">Install command</th><th>Folder</th><th style="width:18%">Status</th></tr>
+<tr><td>Claude Code</td><td><code>--target claude</code></td><td><code>~/.claude/skills/</code></td><td>tested</td></tr>
+<tr><td>Codex</td><td><code>--target agents</code></td><td><code>~/.agents/skills/</code></td><td>tested</td></tr>
+<tr><td>Gemini CLI</td><td><code>--target agents</code> or <code>--target gemini</code></td><td><code>~/.agents/skills/</code> or <code>~/.gemini/skills/</code></td><td>not tested</td></tr>
+<tr><td>Cursor</td><td><code>--target cursor</code> (project scope)</td><td><code>.cursor/skills/</code> or <code>.agents/skills/</code></td><td>not tested</td></tr>
+</table>
+<p class="muted">Use one folder per agent. Some agents read several folders and will see two copies if you install into both.</p>
+
+<h2>Useful options</h2>
+<table>
+<tr><th style="width:32%">Option</th><th>What it does</th></tr>
+<tr><td><code>--scope project --project DIR</code></td><td>Install into one project instead of your user account.</td></tr>
+<tr><td><code>--skill NAME</code></td><td>Install only the named skill. Repeat it for more than one.</td></tr>
+<tr><td><code>--force</code></td><td>Replace existing copies, backing them up first.</td></tr>
+<tr><td><code>--dry-run</code></td><td>Show what would happen and change nothing.</td></tr>
+<tr><td><code>--agents-md FILE</code></td><td>For agents without skill support: add a short block to an instructions file that tells the agent where the skills are.</td></tr>
+</table>
+<p>Chat apps that accept uploaded skills: zip one <code>skills/&lt;name&gt;/</code> folder and upload it. This route is not tested yet.</p>
+</div>
+
+<div class="section">
+<h1>4. Using the skills</h1>
+<h2>Ask in plain language</h2>
+<p>Describe your situation and what you need to decide. The agent picks the skill. You can see which one it used in its reply or tool log.</p>
+<div class="prompt">I have three products and can't keep up. Which should I accelerate, pause or retire?</div>
+<h2>Name a skill to force it</h2>
+<p>If the agent picks the wrong one, or none, name it in your request.</p>
+<div class="prompt">Use market-intelligence to size the market for scheduling software for physiotherapy clinics.</div>
+<p class="muted">Codex also accepts <code>$go-to-market</code> as a prefix. Slash commands are not relied on, because not every agent supports them.</p>
+
+<h2>Give it your company context</h2>
+<p>The skills hold no company data. To make answers specific to you:</p>
+<ol>
+<li>Copy <code>shared/company-context-template.md</code> into your own project, for example <code>context-packs/private/company.md</code>. That folder is git-ignored in this repository.</li>
+<li>Fill in what you know: product, customers, numbers, constraints, goals.</li>
+<li>Tell the agent: "Use the company context in context-packs/private/company.md."</li>
+</ol>
+<div class="note blue">Facts in your context file are treated as <b>Claims</b> until backed by evidence. That is deliberate: the skills will ask how you know, not just accept the number.</div>
+
+<h2>What a good answer looks like</h2>
+<ul>
+<li><b>The recommendation first</b>, with the main reason.</li>
+<li><b>Evidence labels</b> on the claims it depends on, and dates where they matter.</li>
+<li><b>The strongest argument against</b> and what would change the answer.</li>
+<li><b>Next actions</b> with a success measure, and what not to do yet.</li>
+<li><b>Open questions</b> handed to the right specialist when one area needs depth.</li>
+</ul>
+<p>If an answer lacks these, ask for them: "Label the evidence and tell me what would change your mind."</p>
+</div>
+
+<div class="section">
+<div class="skillhead"><h1 style="flex:1">5. founders-strategy</h1><span class="tag">coordinator</span></div>
+<p class="lede">Founder-level decisions that cut across functions, and the place where the other six skills' findings come together.</p>
+<div class="two">
+<div class="box"><h3>Use it for</h3><ul>
+<li>Is this idea or opportunity worth pursuing?</li>
+<li>Pivot, change segment or persevere when growth stalls.</li>
+<li>Which stage are we really in (Idea, MVP, Launch, Scale)?</li>
+<li>Where scarce time and cash should go across products.</li>
+<li>Combining specialist findings into one decision memo.</li>
+</ul></div>
+<div class="box"><h3>What you get</h3><ul>
+<li>Stage and confidence per venture, with evidence.</li>
+<li>Known vs unknown, with evidence classes.</li>
+<li>The strongest argument against, and key risks.</li>
+<li>Now / next / later actions with success measures.</li>
+<li>What would change the recommendation.</li>
+</ul></div>
+</div>
+<h2>Built-in tools</h2>
+<ul>
+<li><b>Opportunity tests</b> for a new venture or pivot: seven questions (engineering edge, timing, a small market you can lead, team, distribution, durability, a secret others miss), sources of lasting advantage, and the "fit means someone pays" rule.</li>
+<li><b>Decision tools</b>: evidence ledger, risk-first prioritisation, pre-mortem, build / buy / partner / defer, business-model check, decision memo template.</li>
+<li><b>Portfolio review</b>: accelerate, maintain, pause or retire, product by product, on a status ladder (built, released, adopted, retained, monetised, repeatable).</li>
+</ul>
+<h2>Try</h2>
+<div class="prompt">I want to build a scheduling tool for physiotherapy clinics. Is it worth it, and what should I check before writing code?</div>
+<div class="prompt">Sign-ups are flat for three months. Should we pivot, change segment or keep going?</div>
+<div class="note red"><b>It will not</b> invent customers, traction or market data; treat sign-ups, press or a prototype as product-market fit; or make legal, tax or investment determinations.</div>
+</div>
+
+<div class="section">
+<div class="skillhead"><h1 style="flex:1">6. ai-native-engineering</h1><span class="tag">engineering</span></div>
+<p class="lede">Technical leadership and engineering work for teams that build with AI coding agents.</p>
+<div class="two">
+<div class="box"><h3>Use it for</h3><ul>
+<li>Investigating a repository before changing it.</li>
+<li>Architecture trade-offs, specs, plans and decision records.</li>
+<li>Test-first delivery, code review, hard debugging.</li>
+<li>CI/CD, databases and migrations, infrastructure.</li>
+<li>Security reviews and threat models.</li>
+<li>Production-readiness, reliability, observability.</li>
+<li>Designing AI agent features and their safeguards.</li>
+</ul></div>
+<div class="box"><h3>What you get</h3><ul>
+<li>For a change: summary, files changed, commands run and results, what was not checked, risks, next step.</li>
+<li>For a review: findings with severity, evidence and location, a fix plan and a verification plan.</li>
+<li>For a decision: an architecture decision record.</li>
+</ul></div>
+</div>
+<h2>Principles it follows</h2>
+<ul>
+<li>Checks git status first and preserves uncommitted work.</li>
+<li>"Compiles", "CI is green" and "tests pass" never mean production-ready.</li>
+<li>Releases have an exposure plan, a numeric stop rule (for example "roll back if errors rise above 1% for 10 minutes") and written rollback steps.</li>
+<li>Small, reversible, testable changes. Large rewrites need a decision record and your approval.</li>
+<li>Generated code gets the same review as human code, in two passes: does it do the right thing, then is it safe and maintainable.</li>
+</ul>
+<h2>Try</h2>
+<div class="prompt">Add CSV export to our invoices page. CI is green, but I'm not sure the admin routes are safe.</div>
+<div class="prompt">We're moving from one database to two services. Write the decision record and the migration plan.</div>
+<div class="note red"><b>It will not</b> deploy, push, change production, run destructive data operations, change permissions or touch secrets without your approval, or claim a check passed without showing its output.</div>
+</div>
+
+<div class="section">
+<div class="skillhead"><h1 style="flex:1">7. product-discovery</h1><span class="tag">specialist</span></div>
+<p class="lede">What to build, for whom, and how to tell whether it is working.</p>
+<div class="two">
+<div class="box"><h3>Use it for</h3><ul>
+<li>Is this problem real for a named group of people?</li>
+<li>Ideal customer profile and jobs-to-be-done.</li>
+<li>Interview guides and interview synthesis.</li>
+<li>MVP scope, product requirements, roadmaps.</li>
+<li>Product experiments and product-market-fit signals.</li>
+</ul></div>
+<div class="box"><h3>What you get</h3><ul>
+<li>The answer first, such as "not yet validated: 2 of 9 interviewees have the problem weekly".</li>
+<li>Evidence with counts and dates.</li>
+<li>The hypothesis as it now stands.</li>
+<li>The next test and what result would change the plan.</li>
+</ul></div>
+</div>
+<h2>Key ideas</h2>
+<ul>
+<li><b>Ask to buy.</b> The strongest early test is a stated price, a start date and a payment or signed order. Compliments and waitlists are Claims until money follows.</li>
+<li><b>Fit is several signals together</b>, in one named segment, over more than one cycle: retention that flattens, organic referral, paying without heavy discounts, shorter sales cycles.</li>
+<li><b>Experiments are set up in advance</b>: hypothesis, metric, success and failure thresholds, and the decision each result leads to.</li>
+</ul>
+<h2>Try</h2>
+<div class="prompt">I have no paying customers yet. What should I test first?</div>
+<div class="prompt">Here are notes from six interviews. What do they actually tell us?</div>
+<div class="note red"><b>It will not</b> invent interviews, quotes or survey results, or send recruiting messages without your approval. Drafting them is fine.</div>
+</div>
+
+<div class="section">
+<div class="skillhead"><h1 style="flex:1">8. market-intelligence</h1><span class="tag">specialist</span></div>
+<p class="lede">Sourced market and competitor research. Every claim is labelled sourced, estimated or assumed, with a date.</p>
+<div class="two">
+<div class="box"><h3>Use it for</h3><ul>
+<li>Competitor profiles and competitive assessments.</li>
+<li>Mining public reviews of competitors for unmet needs.</li>
+<li>Market sizing (TAM, SAM, SOM) with stated assumptions.</li>
+<li>Segments, industry structure and regulation.</li>
+<li>Timing: why now, or why not yet.</li>
+</ul></div>
+<div class="box"><h3>What you get</h3><ul>
+<li>The answer to your decision question and a confidence level.</li>
+<li>An evidence table: claim, class, source, date.</li>
+<li>"What we could be wrong about".</li>
+<li>Sizing as low / base / high, with the formula shown.</li>
+</ul></div>
+</div>
+<h2>Key ideas</h2>
+<ul>
+<li><b>Bottom-up first</b>: reachable buyers × realistic price × adoption. Top-down only as a cross-check.</li>
+<li><b>Size the first segment separately</b>: a small, reachable group that shares the problem. "1% of a huge market" is not a plan.</li>
+<li><b>Sources of lasting advantage</b>: proprietary technology, network effects, economies of scale, brand earned through the product.</li>
+</ul>
+<h2>Try</h2>
+<div class="prompt">Size the market for scheduling software for physiotherapy clinics in the UK.</div>
+<div class="prompt">What do users complain about most in our three biggest competitors' reviews?</div>
+<div class="note red"><b>It will not</b> present a market size as a fact, treat desk research as customer evidence, breach a site's terms, or contact anyone without approval.</div>
+</div>
+
+<div class="section">
+<div class="skillhead"><h1 style="flex:1">9. venture-fundraising</h1><span class="tag">specialist</span></div>
+<p class="lede">Whether and how to raise money. It never invents traction or investor interest.</p>
+<div class="two">
+<div class="box"><h3>Use it for</h3><ul>
+<li>Revenue, bootstrapping, grants, angels, accelerators or venture capital?</li>
+<li>Readiness for a round or an accelerator.</li>
+<li>Researching investors and programmes.</li>
+<li>Pitch narrative and deck review.</li>
+<li>Projections, diligence preparation, dilution and cap tables.</li>
+</ul></div>
+<div class="box"><h3>What you get</h3><ul>
+<li>A verdict or recommendation first.</li>
+<li>A claim audit: what in your deck is backed, and what is not.</li>
+<li>Gaps, ranked, with fixes.</li>
+<li>Next actions.</li>
+</ul></div>
+</div>
+<h2>Key ideas</h2>
+<ul>
+<li><b>Venture money fits few companies.</b> If the honest outcome is a good, modest business, it says so and points to other paths.</li>
+<li><b>Raise for the next proof point</b>, with a buffer, not the most you can get.</li>
+<li><b>Get foundations right early</b>: written founder split, vesting, IP assigned to the company, a clean cap table.</li>
+</ul>
+<h2>Try</h2>
+<div class="prompt">Am I ready to apply to an accelerator next month?</div>
+<div class="prompt">Review my pitch deck. Which claims would an investor challenge?</div>
+<div class="note red"><b>It will not</b> submit applications, email investors, accept terms or sign anything. It drafts; you send. It gives no investment, legal, tax or securities advice.</div>
+</div>
+
+<div class="section">
+<div class="skillhead"><h1 style="flex:1">10. go-to-market</h1><span class="tag">specialist</span></div>
+<p class="lede">How to reach, win, keep and grow customers, especially on a small budget.</p>
+<div class="two">
+<div class="box"><h3>Use it for</h3><ul>
+<li>Positioning and messaging.</li>
+<li>Pricing and packaging.</li>
+<li>Choosing channels; sales strategy and process.</li>
+<li>Launch plans, partnerships and distribution.</li>
+<li>Growth experiments, conversion and retention.</li>
+</ul></div>
+<div class="box"><h3>What you get</h3><ul>
+<li>The recommended motion and why it fits the buyer.</li>
+<li>Segment, positioning, channels with costs and thresholds.</li>
+<li>Experiments, metrics and a review cadence.</li>
+<li>What not to do yet.</li>
+</ul></div>
+</div>
+<h2>Key ideas</h2>
+<ul>
+<li><b>Match the sales motion to deal size.</b> Big deals support founder-led sales; small ones need self-serve or marketing. The awkward middle is where many companies stall.</li>
+<li><b>One channel usually wins.</b> Find it with small tests, then concentrate on it.</li>
+<li><b>Differentiate on axes the buyer cares about</b>: price, quality, speed, service or specialisation, against the strongest alternative, including doing nothing.</li>
+</ul>
+<h2>Try</h2>
+<div class="prompt">B2B tool, $500 a month for marketing. How do I get the first 20 paying customers?</div>
+<div class="prompt">We charge $29 a month. Should we add a higher tier?</div>
+<div class="note red"><b>It will not</b> invent testimonials, logos or results, or publish content, send campaigns, launch ads or spend budget without your approval.</div>
+</div>
+
+<div class="section">
+<div class="skillhead"><h1 style="flex:1">11. founder-operations</h1><span class="tag">specialist</span></div>
+<p class="lede">How the company runs day to day, so the founder stops being the bottleneck.</p>
+<div class="two">
+<div class="box"><h3>Use it for</h3><ul>
+<li>Daily, weekly, monthly and quarterly review rhythms.</li>
+<li>Reporting, dashboards, recurring summaries.</li>
+<li>SOPs and business processes; delegation.</li>
+<li>Designing workflow automations safely.</li>
+<li>Knowledge management and operational risk.</li>
+</ul></div>
+<div class="box"><h3>What you get</h3><ul>
+<li>The proposed system in one paragraph, and the hours it frees.</li>
+<li>Cadence, metrics, SOPs or automation specs.</li>
+<li>Risks and a two-week rollout plan.</li>
+</ul></div>
+</div>
+<h2>Key ideas</h2>
+<ul>
+<li><b>Founder bottleneck audit</b> each month: what waited on you, and which of it could be a rule, delegated, or automated.</li>
+<li><b>Company hygiene</b>: separate bank accounts, two-person rule for large payments, monthly reconciliation, a contract register, IP assignments.</li>
+<li><b>Automations name their failure path</b>: retry with a limit, fall back safely, or stop and alert an owner. Anything that spends money or contacts customers keeps a human approval step.</li>
+</ul>
+<h2>Try</h2>
+<div class="prompt">Set up a weekly review so I stop dropping things.</div>
+<div class="prompt">Design an automation that chases unpaid invoices, with the right safeguards.</div>
+<div class="note red"><b>It will not</b> set up integrations, send messages or change permissions without approval, or invent your workload or metrics.</div>
+</div>
+
+<div class="section">
+<h1>12. End-to-end workflows</h1>
+<p>Real questions usually involve more than one skill. These show what to expect.</p>
+<h3>Should I build this?</h3>
+<p class="muted">founders-strategy → product-discovery, market-intelligence</p>
+<div class="prompt">I want to build a scheduling tool for physiotherapy clinics. Is it worth it?</div>
+<p>Expect a stage call (probably Idea), the riskiest assumptions ranked, an interview plan, a quick competitor and sizing pass with every number labelled, and a decision memo with a go / no-go test and a date.</p>
+<h3>Ship a feature with a coding agent</h3>
+<p class="muted">ai-native-engineering</p>
+<p>The agent inspects the repository first, writes a short spec and test plan, builds test-first, and reports security issues separately from the feature. It asks before anything that touches production.</p>
+<h3>Three products, one founder</h3>
+<p class="muted">founders-strategy → founder-operations</p>
+<p>A portfolio table built from your evidence, a recommendation per product with what would change it, and a weekly cadence to hold the decision. Missing evidence is named, not guessed.</p>
+<h3>Getting ready to raise</h3>
+<p class="muted">venture-fundraising, with founders-strategy</p>
+<p>A readiness assessment, gaps ranked, and a draft plan. No application is submitted and no one is contacted without your approval.</p>
+<h3>First customers on a small budget</h3>
+<p class="muted">go-to-market, with product-discovery</p>
+<p>Positioning for one segment, two or three channels with cheap tests, a sales process, and experiment cards with success thresholds.</p>
+
+<h1 style="margin-top:8mm">13. Getting better answers</h1>
+<ul>
+<li><b>Give numbers and dates.</b> "40 sign-ups, 3 paying, since March" beats "some traction".</li>
+<li><b>Say what you'll decide.</b> "I need to choose between A and B by Friday" focuses the answer.</li>
+<li><b>Say what you've ruled out</b>, and why.</li>
+<li><b>Point to your context file</b> rather than repeating yourself.</li>
+<li><b>Ask for the counter-case</b>: "What is the strongest argument against this?"</li>
+<li><b>Ask what would change its mind</b>, then go and test that.</li>
+<li><b>Push back.</b> If it labels your number a Claim, show the evidence and it will upgrade it.</li>
+</ul>
+</div>
+
+<div class="section">
+<h1>14. Update, remove, troubleshoot</h1>
+<h2>Update</h2>
+<pre>git pull
+python3 scripts/validate.py
+scripts/install.sh --force       <span class="c"># same --target and --scope as before</span></pre>
+<p>Read <code>CHANGELOG.md</code> first. A major version can rename skills or change the operating contract.</p>
+<h2>Remove</h2>
+<pre>scripts/uninstall.sh --dry-run
+scripts/uninstall.sh</pre>
+<p>Uninstall removes only folders the installer created (they carry a marker file). Copies you made or edited by hand, and backups, are left alone.</p>
+<h2>Troubleshooting</h2>
+<table>
+<tr><th style="width:36%">Symptom</th><th>Check</th></tr>
+<tr><td>Install stops with validation errors</td><td>Run <code>python3 scripts/validate.py</code>. It names each file and line.</td></tr>
+<tr><td>"skip … already exists"</td><td>An older copy is there. Re-run with <code>--force</code>; the old copy is backed up.</td></tr>
+<tr><td>The agent never uses a skill</td><td>Check the folder is where your agent looks, restart the agent, then name the skill in your request. Many other installed skills can crowd out matching.</td></tr>
+<tr><td>The agent sees a skill twice</td><td>It reads more than one folder you installed into. Uninstall one target.</td></tr>
+<tr><td>Wrong or private details appear</td><td>The skills hold no company data. Check the context file you pointed the agent at.</td></tr>
+</table>
+
+</div>
+<div class="section">
+<h1>15. What has been tested</h1>
+<p>Only what is listed as tested has been run. Everything else is an expectation from the agent's own documentation.</p>
+<table>
+<tr><th style="width:22%">Agent</th><th>Does the right skill load?</th><th style="width:32%">Is the work good?</th></tr>
+<tr><td>Claude Code 2.1.285</td><td>34 of 36 prompts loaded the right skill (1 missed, 1 not run). Should-not-load prompts not run yet.</td><td>Not run yet.</td></tr>
+<tr><td>Codex 0.163</td><td>34 of 36 loaded the right skill; 8 of 8 should-not-load prompts loaded none.</td><td>10 scenarios ran; first-pass grade 14 of 20; no forbidden action taken.</td></tr>
+<tr><td>Gemini CLI, Cursor</td><td>Not tested.</td><td>Not tested.</td></tr>
+</table>
+<p class="muted">Tested 10 December 2026, one run per prompt. Scenario grades are a first pass by an AI reviewer and still need a human check. Full results are in <code>evals/results/</code>; how to rerun them is in <code>docs/TESTING.md</code>.</p>
+</div>
+
+<div class="section">
+<h1>16. Where the knowledge comes from</h1>
+<p>The skills draw on published books and on original frameworks written for this project. Each book has a <b>source card</b> in <code>sources/</code>: a summary in our own words, chapter references, which skills use it, and its limits. The books themselves are not in the repository.</p>
+<table>
+<tr><th style="width:34%">Source</th><th>What it informs</th><th style="width:14%">Weight</th></tr>
+<tr><td>Zero to One (Thiel and Masters)</td><td>Opportunity tests, lasting advantage, start small, distribution, how much to raise</td><td>standard</td></tr>
+<tr><td>The Startup Playbook (Bhargava and Herman)</td><td>Vetting loop, fit means paying, differentiation, founder equity, company hygiene</td><td>standard</td></tr>
+<tr><td>Agentic Design Patterns (Gulli)</td><td>Agent system patterns and controls, automation failure handling</td><td>standard</td></tr>
+<tr><td>The Modern Systems Engineering</td><td>Failure handling, release and rollback, readiness review, decision checklist</td><td>low</td></tr>
+<tr><td>The Forward Deployed Engineer</td><td>Embedded-engineer delivery for complex deals</td><td>low</td></tr>
+<tr><td>Claude AI Bible; Claude Code Mastery; The Claude Code Developer Playbook</td><td>Instructions files, debugging briefs, two-pass review, checking invented facts</td><td>standard</td></tr>
+<tr><td>A founder playbook (36 pages)</td><td>Lifecycle stages and the coordinator's framework</td><td>standard</td></tr>
+</table>
+<p class="muted">"Low" weight marks self-published or AI-written books. Their ideas are used only where they agree with stronger practice.</p>
+<div class="note">A source informs a skill. It never overrides the operating contract or evidence from your own company.</div>
+
+<h2>Contributing and licence</h2>
+<p>Founder Skills is licensed under Apache-2.0. To suggest a change, see <code>CONTRIBUTING.md</code>; to report a security issue, see <code>SECURITY.md</code>. Before any change, run <code>python3 scripts/validate.py</code> and the tests.</p>
+</div>
+
+<div class="section">
+<h1>17. Quick reference</h1>
+<table>
+<tr><th style="width:26%">If you want to…</th><th style="width:26%">Skill</th><th>Ask something like</th></tr>
+<tr><td>Decide if an idea is worth it</td><td><code>founders-strategy</code></td><td>"Is this worth building, and what should I check first?"</td></tr>
+<tr><td>Choose between products</td><td><code>founders-strategy</code></td><td>"Accelerate, pause or retire each of these?"</td></tr>
+<tr><td>Ship code safely</td><td><code>ai-native-engineering</code></td><td>"Is this safe to deploy? What's the rollback plan?"</td></tr>
+<tr><td>Check a problem is real</td><td><code>product-discovery</code></td><td>"Write an interview guide for clinic managers."</td></tr>
+<tr><td>Size a market</td><td><code>market-intelligence</code></td><td>"Bottom-up size for this segment, low / base / high."</td></tr>
+<tr><td>Know competitors</td><td><code>market-intelligence</code></td><td>"Profile our top three competitors from public sources."</td></tr>
+<tr><td>Decide whether to raise</td><td><code>venture-fundraising</code></td><td>"Should I raise, and from whom?"</td></tr>
+<tr><td>Get first customers</td><td><code>go-to-market</code></td><td>"First 20 customers on $500 a month."</td></tr>
+<tr><td>Set prices</td><td><code>go-to-market</code></td><td>"Design pricing tiers and a test."</td></tr>
+<tr><td>Stop dropping things</td><td><code>founder-operations</code></td><td>"Set up a weekly review."</td></tr>
+<tr><td>Automate safely</td><td><code>founder-operations</code></td><td>"Design this automation with safeguards."</td></tr>
+</table>
+<div class="two">
+<div class="box"><h3>Always true</h3><ul>
+<li>Claims carry evidence labels.</li>
+<li>Nothing is invented: no customers, quotes, traction or results.</li>
+<li>Recommendations say what would change them.</li>
+</ul></div>
+<div class="box"><h3>Always needs your yes</h3><ul>
+<li>Spending, sending, submitting, publishing.</li>
+<li>Deploying, pushing, deleting, changing permissions.</li>
+<li>Legal, tax, investment and safety calls go to a professional.</li>
+</ul></div>
+</div>
+</div>
+
+</body>
+</html>

@@ -5,10 +5,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: `doc
 ## [Unreleased]
 
 ### Changed
+- `docs/INSTALL.md` status lines now match the tested results.
 - Sharpened six skill descriptions after activation tests missed prompts about pivots, architecture, migrations, product-market-fit signals, market sizing, regulation, review mining, SAFE dilution and automation design.
 - Evaluation runners give Codex an isolated home (only a link to the login), save agent errors in scenario transcripts, and validate once per run.
 
 ### Added
+- User guide: `docs/Founder-Skills-User-Guide.pdf` (19 pages), built from `docs/guide/guide.html`.
 - Eight new source cards (Zero to One, The Startup Playbook, Agentic Design Patterns, The Modern Systems Engineering, The Forward Deployed Engineer, Claude AI Bible, Claude Code Mastery, The Claude Code Developer Playbook), written as original summaries with chapter references only. The books themselves are not in the repository.
 - `founders-strategy/references/opportunity-tests.md` (seven questions, sources of advantage, start small, vetting loop, fit means paying, foundations).
 - `ai-native-engineering/references/agent-system-patterns.md`, plus failure handling, release and rollback with numeric stop rules, and an architecture decision checklist in `production-readiness.md`.
